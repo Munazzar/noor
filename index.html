@@ -67,6 +67,19 @@
   --bar-tint:rgba(255,255,255,.45);
 }
 
+/* ---------- Sukoon: calm, matte surfaces instead of liquid glass ---------- */
+:root.flat{--glass:linear-gradient(#fbfaf6,#fbfaf6);--glass-strong:linear-gradient(#fff,#fff);--glass-border:rgba(52,60,52,.09);--field:rgba(52,60,52,.05);--field-border:rgba(52,60,52,.1);
+  --shadow:0 1px 2px rgba(40,44,36,.05),0 8px 24px -14px rgba(40,44,36,.2);--inset:0 0 0 0 transparent;--rim-a:transparent;--rim-b:transparent;--rim-c:transparent;
+  --text:#22302b;--text-2:rgba(34,48,43,.7);--text-3:rgba(34,48,43,.48);--bar-tint:rgba(251,250,246,.94);--dim:rgba(30,36,32,.28)}
+:root.flat:not(.light){--glass:linear-gradient(#1a2220,#1a2220);--glass-strong:linear-gradient(#232d2a,#232d2a);--glass-border:rgba(230,240,234,.07);--field:rgba(230,240,234,.05);--field-border:rgba(230,240,234,.09);
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 10px 28px -16px rgba(0,0,0,.6);--text:#e4ebe7;--text-2:rgba(228,235,231,.68);--text-3:rgba(228,235,231,.44);--bar-tint:rgba(22,29,27,.95);--dim:rgba(5,8,7,.55)}
+:root.flat *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root.flat .glass::before,:root.flat .glass::after{display:none}
+:root.flat .bg .blob{display:none}
+:root.flat .sheet.glass{background:var(--glass)}
+:root.flat .reader,:root.flat .player,:root.flat .tour{background:var(--bg)}
+:root.flat .switch.on{background:#5f9c80}
+
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);overflow:hidden}
 body{font-family:"Inter","Noor Salawat",system-ui,-apple-system,Roboto,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
@@ -145,7 +158,7 @@ textarea,input{font:inherit;color:inherit;user-select:text;-webkit-user-select:t
 .search input::placeholder{color:var(--text-3)}
 .search svg{width:18px;height:18px;color:var(--text-3)}
 .seg{display:flex;padding:4px;border-radius:99px;position:relative;margin-bottom:16px}
-.seg button{flex:1;height:36px;border-radius:99px;font-size:13.5px;font-weight:620;color:var(--text-2);position:relative;z-index:1;transition:color .3s}
+.seg button{flex:1;min-width:0;padding:0 14px;white-space:nowrap;height:36px;border-radius:99px;font-size:13.5px;font-weight:620;color:var(--text-2);position:relative;z-index:1;transition:color .3s}
 .seg button.on{color:var(--text)}
 .seg .lens{position:absolute;top:4px;bottom:4px;border-radius:99px;background:var(--glass-strong);box-shadow:var(--inset),0 4px 14px -4px rgba(0,0,0,.35),inset 0 0 0 1px var(--glass-border);transition:left .45s cubic-bezier(.34,1.4,.64,1),width .45s cubic-bezier(.34,1.4,.64,1)}
 
@@ -154,6 +167,15 @@ textarea,input{font:inherit;color:inherit;user-select:text;-webkit-user-select:t
 .composer textarea::placeholder,.composer input::placeholder{color:var(--text-3)}
 .composer .note{width:100%;background:var(--field);border:0;outline:0;border-radius:14px;height:42px;padding:0 14px;font-size:14.5px;box-shadow:inset 0 0 0 1px var(--field-border)}
 .composer .row{display:flex;align-items:center;gap:10px;margin-top:12px}
+.section-h .pr-src{display:block;margin-top:3px;font-size:12px;font-weight:550;letter-spacing:0;text-transform:none;color:var(--text-3)}
+.pr-list{padding:4px 0;border-radius:24px}
+.pr-list button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 16px 12px 18px}
+.pr-list button+button{box-shadow:inset 0 1px 0 var(--field-border)}
+.pr-list .pr-t{flex:1;min-width:0}
+.pr-list .pr-w{font-size:12px;font-weight:650;color:var(--accent)}
+.pr-list b{display:block;font-size:15px;font-weight:650;margin:1px 0}
+.pr-list small{display:block;font-size:12px;color:var(--text-3)}
+.pr-list svg{width:16px;height:16px;flex:none;color:var(--text-3)}
 .suggest{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 0;padding:2px 16px 4px;scrollbar-width:none}
 .suggest::-webkit-scrollbar{display:none}
 .suggest button{flex:none;height:34px;padding:0 13px;border-radius:99px;font-size:13px;font-weight:560;color:var(--text-2);background:var(--field);box-shadow:inset 0 0 0 1px var(--field-border)}
@@ -175,8 +197,9 @@ textarea,input{font:inherit;color:inherit;user-select:text;-webkit-user-select:t
 .set-block+.set-row,.set-row+.set-block{border-top:1px solid var(--field-border)}
 .set-block .lbl{font-weight:560;margin-bottom:10px}
 .set-block .seg{margin:0}
-.switch{width:52px;height:32px;border-radius:99px;background:var(--field);box-shadow:inset 0 0 0 1px var(--field-border);position:relative;transition:background .3s;flex:none}
-.switch::after{content:"";position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.3);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.switch{width:52px;height:32px;border-radius:99px;background:color-mix(in srgb,var(--text) 14%,transparent);box-shadow:inset 0 0 0 1px var(--field-border);position:relative;transition:background .25s ease;flex:none;cursor:pointer}
+.switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25),0 0 0 .5px rgba(0,0,0,.06);transition:transform .3s cubic-bezier(.3,1.25,.5,1)}
 .switch.on{background:#34c759}
 .switch.on::after{transform:translateX(20px)}
 .swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -352,7 +375,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 :root.light .n-item input[type=time]{color-scheme:light}
 .n-item select{width:100%;min-width:0;background:var(--field);border:0;outline:0;border-radius:12px;height:36px;padding:0 8px;font:inherit;font-size:14px;font-weight:560;color:var(--text);box-shadow:inset 0 0 0 1px var(--field-border)}
 .n-item select option{color:#111}
-.n-item .switch{transform:scale(.8);margin:0 -4px}
+.n-item .switch{margin:0 2px}
 .n-item .del{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--text-3);flex:none}
 .n-presets{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
 .n-presets button{height:34px;padding:0 12px;border-radius:99px;font-size:13px;font-weight:580;color:var(--text-2);background:var(--field);box-shadow:inset 0 0 0 1px var(--field-border)}
@@ -1125,6 +1148,31 @@ select.name-in option{color:#111}
 .r-prog .ok b{color:#22c58b}
 .r-focus{margin-left:auto;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:99px;flex:none;font-size:12.5px;font-weight:650;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent)}
 .r-focus svg{width:17px;height:17px}
+.r-recite{margin-left:auto}.r-recite+.r-focus{margin-left:0}
+.r-recite.on{color:#fff;background:#e0525a;box-shadow:none}
+.tl-bar{position:absolute;left:12px;right:12px;bottom:calc(var(--sab) + 14px);z-index:6;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;
+  padding:8px 8px 8px 16px;border-radius:99px;background:var(--glass-strong),linear-gradient(var(--bar-tint),var(--bar-tint));box-shadow:inset 0 0 0 1px var(--glass-border),var(--shadow);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);font-size:14px;font-weight:600}
+.tl-bar .tl-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-bar .tl-t small{display:block;font-size:12px;font-weight:550;color:var(--text-2)}
+.tl-bar .pill-btn{height:38px;flex:none}
+.tl-bar .tl-x{width:38px;padding:0;justify-content:center}
+.tl-dot{width:10px;height:10px;border-radius:50%;background:#e0525a;flex:none;animation:tlPulse 1.4s ease-in-out infinite}
+.tl-dot.wait{background:var(--text-3);animation:none}
+@keyframes tlPulse{0%,100%{box-shadow:0 0 0 0 rgba(224,82,90,.45)}50%{box-shadow:0 0 0 7px rgba(224,82,90,0)}}
+.tl-now{box-shadow:inset 3px 0 0 var(--accent)}
+.mv.tl-now{box-shadow:none;background:color-mix(in srgb,var(--accent) 14%,transparent);border-radius:8px}
+.tl-err{position:relative}
+.tl-err::after{content:attr(data-tl);position:absolute;top:6px;left:6px;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#e0525a;color:#fff;font:700 11.5px/20px Inter,system-ui,sans-serif;text-align:center;pointer-events:none}
+.mv.tl-err{text-decoration:underline wavy #e0525a;text-underline-offset:10px;text-decoration-thickness:1.5px}
+.mv.tl-err::after{display:none}
+.tl-list{display:flex;flex-direction:column;gap:8px;margin:4px 0 14px}
+.tl-list button{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:18px;background:var(--field);box-shadow:inset 0 0 0 1px var(--field-border)}
+.tl-list .tl-w{font-family:"Amiri Quran",serif;font-size:24px;line-height:1.6;flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl-list .tl-k{flex:1;min-width:0}
+.tl-list b{display:block;font-size:14.5px}
+.tl-list small{display:block;font-size:12.5px;color:var(--text-2)}
+.tl-note{font-size:13px;color:var(--text-2);padding:10px 14px;border-radius:14px;background:var(--field);margin-bottom:14px}
 :root{--paper:#fbf8f1;--paper-2:#f3eee2;--ink:#1b1a17;--ink-2:rgba(27,26,23,.62);--rule:rgba(27,26,23,.09)}
 :root:not(.light){--paper:#14171f;--paper-2:#0f121a;--ink:#eef0f5;--ink-2:rgba(238,240,245,.62);--rule:rgba(238,240,245,.08)}
 .r-book{position:relative;flex:1;margin:10px 12px calc(var(--sab) + 12px);overflow:hidden;border-radius:22px;touch-action:none;user-select:none;-webkit-user-select:none;
@@ -1915,6 +1963,8 @@ select.name-in option{color:#111}
     <div class="stats" id="qStats"></div>
     <div class="section-h">Quick read</div>
     <div class="chips" id="qQuick" data-noswipe></div>
+    <div class="section-h">With the prayers<small class="pr-src">From authentic hadith</small></div>
+    <div class="glass pr-list" id="qPrayer"></div>
     <div class="glass map"><div class="map-h"><span>Progress map</span>
       <span class="legend"><span><i style="background:var(--field);box-shadow:inset 0 0 0 1px var(--field-border)"></i>Not yet</span><span><i style="background:linear-gradient(90deg,#f0a53a,#3cc3a0)"></i>Reading</span><span><i style="background:#22c58b"></i>Done</span></span></div>
       <div class="tiles" id="qTiles"></div></div>
@@ -2178,6 +2228,7 @@ select.name-in option{color:#111}
   <div class="r-book" id="rBook" hidden></div>
   <button class="f-gear" id="fGear" aria-label="Focus settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <button class="f-unlock" id="fUnlock" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 6.8-1.2"/></svg>Unlock</button>
+  <div class="tl-bar" id="tlBar" hidden></div>
   <div class="f-bar" id="fBar"><div class="f-line"><i id="fLine"></i></div><span id="fInfo"></span><button class="pill-btn" id="fExit">Exit focus</button></div>
 </div>
 <div class="player" id="player">
@@ -3244,6 +3295,11 @@ function placeLens(container, btn) {
   const lens = container.querySelector('.lens'); if (!lens || !btn) return;
   lens.style.left = btn.offsetLeft + 'px'; lens.style.width = btn.offsetWidth + 'px';
 }
+/* every .switch tells screen readers whether it is on */
+const syncSw = el => { el.setAttribute('role', 'switch'); el.setAttribute('aria-checked', el.classList.contains('on')); };
+new MutationObserver(ms => { for (const m of ms) { if (m.type === 'attributes') { if (m.target.classList.contains('switch')) syncSw(m.target); } else m.addedNodes.forEach(n => { if (n.nodeType !== 1) return; if (n.classList.contains('switch')) syncSw(n); n.querySelectorAll('.switch').forEach(syncSw); }); } })
+  .observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+document.querySelectorAll('.switch').forEach(syncSw);
 function segSet(sel, v) {
   const el = $(sel); let on;
   el.querySelectorAll('button').forEach(b => { const m = b.dataset.v === v; b.classList.toggle('on', m); if (m) on = b; });
@@ -3541,7 +3597,20 @@ const starSvg = (fill, stroke) => `<svg viewBox="0 0 42 42"><path d="M21 2l5.4 6
 
 const QREAD = [['2:255', 'Ayat al-Kursi'], ['2:285', 'End of Al-Baqarah'], ['18:1', 'Al-Kahf'], ['36:1', 'Ya-Sin'], ['55:1', 'Ar-Rahman'], ['56:1', "Al-Waqi'ah"], ['67:1', 'Al-Mulk'], ['32:1', 'As-Sajdah'], ['78:1', "Juz 'Amma"], ['112:1', 'Last three surahs'], ['1:1', 'Al-Fatihah']];
 document.addEventListener('click', e => { const b = e.target.closest('[data-qread]'); if (!b) return; haptic(); const [s, a] = b.dataset.qread.split(':').map(Number); openReader(s, a); });
+/* surahs the Prophet read with particular prayers: Bukhari, Muslim, or graded sahih/hasan, each with its reference */
+const PRAYER_READS = [
+  ["Two rak'ahs before Fajr", "Al-Kafirun and Al-Ikhlas", "109:1", "Muslim 726"],
+  ["Fajr on Friday", "As-Sajdah and Al-Insan", "32:1", "Bukhari 891, Muslim 880"],
+  ["After every obligatory prayer", "Ayat al-Kursi", "2:255", "an-Nasa'i, as-Sunan al-Kubra · sahih (al-Albani, as-Sahihah 972)"],
+  ["After every prayer", "Al-Falaq and An-Nas", "113:1", "Abu Dawud 1523, at-Tirmidhi 2903 · sahih"],
+  ["The Friday prayer", "Al-Jumu'ah and Al-Munafiqun", "62:1", "Muslim 877 · or Al-A'la and Al-Ghashiyah, Muslim 878"],
+  ["Two rak'ahs after Maghrib", "Al-Kafirun and Al-Ikhlas", "109:1", "at-Tirmidhi 431 · hasan"],
+  ["Witr", "Al-A'la, Al-Kafirun and Al-Ikhlas", "87:1", "Abu Dawud 1423 · sahih"],
+  ["At night, before sleeping", "As-Sajdah and Al-Mulk", "32:1", "at-Tirmidhi 2892 · sahih"],
+  ["At night", "The last two verses of Al-Baqarah", "2:285", "Bukhari 5009, Muslim 807"],
+  ["On Friday", "Al-Kahf", "18:1", "al-Hakim · sahih (al-Albani, Sahih al-Jami' 6470)"]];
 function renderRead() {
+  { const el = $('#qPrayer'); if (el && !el.childElementCount) el.innerHTML = PRAYER_READS.map(([w, t, k, ref]) => `<button data-qread="${k}"><div class="pr-t"><div class="pr-w">${esc(w)}</div><b>${esc(t)}</b><small>${esc(ref)}</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`).join(''); }
   { const el = $('#qQuick'); if (el) el.innerHTML = QREAD.map(([k, l]) => `<button data-qread="${k}">${esc(l)}</button>`).join(''); }
   const done = readCount(), pct = done / QTOTAL;
   const [cs, cv] = locate(Q.pos);
@@ -3650,7 +3719,7 @@ let rSurah = null, rObserver = null, rSeen = new Set(), rPosT;
 function openReader(n, verse) {
   const s = QMETA[n - 1]; if (!s) return;
   if (set.tajweed && !tjReady()) { tjEnsure(() => openReader(n, verse)); return; }
-  rSurah = s;
+  tlEnd(); rSurah = s;
   tjBar();
   let verses = [];
   try { verses = JSON.parse(B.getSurah(n)); } catch (e) {}
@@ -3724,6 +3793,7 @@ function updateReaderBar() {
   const pc = x => x >= 1 ? '100%' : (x > 0 && x < .1 ? (x * 100).toFixed(1) : Math.floor(x * 100)) + '%';
   $('#rProg').innerHTML = `<span><b>${pc(f)}</b> surah</span><span><b>${pc(jf)}</b> juz ${j}</span><span><b>${pc(qf)}</b> Qur'an</span>`
     + (gl ? `<span class="${today >= gl ? 'ok' : ''}"><b>${Math.min(today, 9999)}/${gl}</b> today</span>` : '')
+    + `<button class="r-focus r-recite ${TL.s ? 'on' : ''}" id="rRecite" aria-label="Check my recitation">${MI(TL_MIC)}</button>`
     + `<button class="r-focus" id="rFocus" aria-label="Focus mode">${MI('<circle cx="12" cy="12" r="3.2"/><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"/>')}</button>`;
   const fl = $('#fLine'); if (fl) fl.style.width = (f * 100).toFixed(1) + '%';
   if (BK.on) bookFoot(); else { const fi = $('#fInfo'); if (fi) fi.textContent = `${rSurah.tr} · ${pc(f)}`; }
@@ -3752,6 +3822,7 @@ $('#rInner').addEventListener('click', e => {
 });
 function closeReader() {
   if (FOCUS.on) focusStop(true);
+  tlEnd();
   bookClose();
   $('#reader').classList.remove('on'); $('#tabbar').classList.remove('hide');
   if (rObserver) rObserver.disconnect();
@@ -3838,7 +3909,7 @@ const rHdr = (() => {
 const MUSHAF_PAGES = [0, 1, 8, 13, 24, 32, 37, 45, 56, 65, 69, 77, 84, 91, 96, 101, 109, 113, 120, 127, 134, 142, 149, 153, 161, 171, 177, 184, 189, 194, 198, 204, 210, 218, 223, 227, 232, 238, 241, 245, 253, 256, 260, 264, 267, 272, 277, 282, 289, 290, 294, 303, 309, 316, 323, 331, 339, 346, 355, 364, 371, 377, 385, 394, 402, 409, 415, 426, 434, 442, 447, 451, 459, 467, 474, 480, 488, 494, 500, 505, 508, 513, 517, 520, 527, 531, 538, 545, 553, 559, 568, 573, 580, 585, 588, 595, 599, 607, 615, 621, 628, 634, 641, 648, 656, 664, 669, 672, 675, 679, 683, 687, 693, 701, 706, 711, 715, 720, 727, 734, 740, 746, 752, 759, 765, 773, 778, 783, 790, 798, 808, 817, 825, 834, 842, 849, 858, 863, 871, 880, 884, 891, 900, 908, 914, 921, 927, 932, 936, 941, 947, 955, 966, 977, 985, 992, 998, 1006, 1012, 1022, 1028, 1036, 1042, 1050, 1059, 1075, 1085, 1092, 1098, 1104, 1110, 1114, 1118, 1125, 1133, 1142, 1150, 1161, 1169, 1177, 1186, 1194, 1201, 1206, 1213, 1222, 1230, 1236, 1242, 1249, 1256, 1262, 1267, 1272, 1276, 1283, 1290, 1297, 1304, 1308, 1315, 1322, 1329, 1335, 1342, 1347, 1353, 1358, 1365, 1371, 1379, 1385, 1390, 1398, 1407, 1418, 1426, 1435, 1443, 1453, 1462, 1471, 1479, 1486, 1493, 1502, 1511, 1519, 1527, 1536, 1545, 1555, 1562, 1571, 1582, 1591, 1601, 1611, 1619, 1627, 1634, 1640, 1649, 1660, 1666, 1675, 1683, 1692, 1700, 1708, 1713, 1721, 1726, 1736, 1742, 1750, 1756, 1761, 1769, 1775, 1784, 1793, 1803, 1818, 1834, 1854, 1873, 1893, 1908, 1916, 1928, 1936, 1944, 1956, 1966, 1974, 1981, 1989, 1995, 2004, 2012, 2020, 2030, 2037, 2047, 2057, 2068, 2079, 2088, 2096, 2105, 2116, 2126, 2134, 2145, 2156, 2161, 2168, 2175, 2186, 2194, 2202, 2215, 2224, 2238, 2251, 2262, 2276, 2289, 2302, 2315, 2327, 2346, 2361, 2386, 2400, 2413, 2425, 2436, 2447, 2462, 2474, 2484, 2494, 2508, 2519, 2528, 2541, 2556, 2565, 2574, 2585, 2596, 2601, 2611, 2619, 2626, 2634, 2642, 2651, 2660, 2668, 2674, 2691, 2701, 2716, 2733, 2748, 2763, 2778, 2792, 2802, 2812, 2819, 2823, 2828, 2835, 2845, 2850, 2853, 2858, 2867, 2876, 2888, 2899, 2911, 2923, 2933, 2952, 2972, 2993, 3016, 3044, 3069, 3092, 3116, 3139, 3160, 3173, 3182, 3195, 3204, 3215, 3223, 3236, 3248, 3258, 3266, 3274, 3281, 3288, 3296, 3303, 3312, 3323, 3330, 3337, 3347, 3355, 3364, 3371, 3379, 3386, 3393, 3404, 3415, 3425, 3434, 3442, 3451, 3460, 3470, 3481, 3489, 3498, 3504, 3515, 3524, 3534, 3540, 3549, 3556, 3564, 3569, 3577, 3584, 3588, 3596, 3607, 3614, 3621, 3629, 3638, 3646, 3655, 3664, 3672, 3679, 3691, 3699, 3705, 3718, 3733, 3746, 3760, 3776, 3789, 3813, 3840, 3865, 3891, 3915, 3942, 3971, 3987, 3997, 4013, 4032, 4054, 4064, 4069, 4080, 4090, 4099, 4106, 4115, 4126, 4133, 4141, 4150, 4159, 4167, 4174, 4183, 4192, 4200, 4211, 4219, 4230, 4239, 4248, 4257, 4265, 4273, 4283, 4288, 4295, 4304, 4317, 4324, 4336, 4348, 4359, 4373, 4386, 4399, 4415, 4433, 4454, 4474, 4487, 4496, 4506, 4516, 4525, 4531, 4539, 4546, 4557, 4565, 4575, 4584, 4593, 4599, 4607, 4612, 4617, 4624, 4631, 4646, 4666, 4682, 4706, 4727, 4750, 4767, 4785, 4811, 4829, 4853, 4874, 4896, 4918, 4942, 4969, 4996, 5030, 5056, 5079, 5087, 5094, 5100, 5105, 5111, 5116, 5126, 5130, 5136, 5143, 5151, 5156, 5162, 5169, 5178, 5186, 5193, 5200, 5209, 5218, 5223, 5230, 5237, 5242, 5254, 5268, 5287, 5314, 5332, 5358, 5386, 5415, 5430, 5448, 5461, 5476, 5495, 5513, 5543, 5571, 5597, 5617, 5642, 5673, 5703, 5728, 5759, 5801, 5830, 5855, 5883, 5910, 5932, 5964, 5994, 6017, 6044, 6073, 6099, 6126, 6138, 6156, 6177, 6194, 6208, 6222, 6237];
 function mushafPage(g) { let lo = 1, hi = MUSHAF_PAGES.length - 2; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (MUSHAF_PAGES[m] - 1 <= g) lo = m; else hi = m - 1; } return lo; }
 const JUZ_AR = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر', 'الحادي عشر', 'الثاني عشر', 'الثالث عشر', 'الرابع عشر', 'الخامس عشر', 'السادس عشر', 'السابع عشر', 'الثامن عشر', 'التاسع عشر', 'العشرون', 'الحادي والعشرون', 'الثاني والعشرون', 'الثالث والعشرون', 'الرابع والعشرون', 'الخامس والعشرون', 'السادس والعشرون', 'السابع والعشرون', 'الثامن والعشرون', 'التاسع والعشرون', 'الثلاثون'];
-const madinah = () => set.pageStyle !== 'plain';
+const madinah = () => set.pageStyle === 'madinah'; // plain is the default
 /* ---------- 3.20: page view — the page folds and follows your finger ---------- */
 const BK = { on: false, s: null, pages: 1, p: 0, W: 0, H: 0, G: 48, vs: {}, ve: {}, top: null, under: null, flap: null, sh: null, drag: null, raf: 0, gs: [] };
 const bkRtl = () => set.pageDir !== 'ltr';
@@ -4124,6 +4195,136 @@ function focusSheet(first) {
   if ($('#fDndAllow')) $('#fDndAllow').onclick = () => { haptic(); try { B.focusOpenDnd(); } catch (e) {} };
   $('#fGo').onclick = () => { haptic(); set.focusSeen = true; saveSet(); closeSheet(); if (FOCUS.on) { focusStop(true); setTimeout(() => focusStart(true), 120); } else focusStart(true); };
 }
+/* ---------- Check my recitation: Tilawa (github.com/yazinsai/tilawa, MIT) follows the reciter on the device ----------
+   The model, runtime and Qur'an reference ship in assets/tilawa. Nothing is recorded or sent. On Android the page is a
+   file:// URL, which can't fetch, so the app serves assets/tilawa at https://noor.assets/tilawa/ (Tilawa.java). */
+const TL_MIC = '<rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>';
+const TL_BASE = location.protocol === 'file:' ? 'https://noor.assets/tilawa/' : new URL('tilawa/', location.href).href;
+const TL_ERR = { wrong_word: 'Wrong word', omitted_word: 'Missed word', added_word: 'Extra word', skipped_passage: 'Skipped part' };
+const TL = { lib: null, t: null, loading: null, s: null, mic: null, sn: null, g: -1, marks: {}, last: null, ref: null, words: null, pct: 0, state: null };
+// Tilawa caches nothing here: the files are already on the phone. The reference bytes are kept to show the words.
+const TL_STORE = { get: async () => null, put: async (k, b) => { if (/^reference\//.test(k)) TL.ref = b; }, delete: async () => {}, keys: async () => [] };
+function tlScript() {
+  return TL.lib || (TL.lib = new Promise((ok, no) => {
+    if (window.NoorTilawa) return ok(window.NoorTilawa);
+    const s = document.createElement('script'); s.src = 'tilawa/tilawa.js';
+    s.onload = () => window.NoorTilawa ? ok(window.NoorTilawa) : no(new Error('Tilawa did not load'));
+    s.onerror = () => { TL.lib = null; s.remove(); no(new Error('Tilawa did not load')); };
+    document.head.appendChild(s);
+  }));
+}
+function tlLoad() {
+  if (TL.t) return Promise.resolve(TL.t);
+  if (!TL.loading) TL.loading = tlScript().then(T => T.createTilawa({
+    tier: 'lite', assetBase: TL_BASE, wasmPaths: { wasm: TL_BASE + 'runtime/ort/1.30.0/ort-wasm-simd-threaded.wasm' }, storage: TL_STORE,
+    onProgress: p => { const w = { reference: [0, .2], model: [.2, .85], warmup: [.85, 1] }[p.stage] || [0, 1]; TL.pct = w[0] + (w[1] - w[0]) * (p.fraction || 0); if (TL.state === 'load') tlBar('load'); }
+  })).then(t => (TL.t = t), e => { TL.loading = null; throw e; });
+  return TL.loading;
+}
+const tlEl = g => $(`#rInner [data-g="${g}"]`) || $(`#rBook [data-g="${g}"]`);
+function tlFrom() {
+  const s = rSurah; let g = BK.on ? (s.start + (bookCurVerse() || 1) - 1) : Q.pos;
+  if (g < s.start || g >= s.start + s.count) g = s.start;
+  return g - s.start + 1;
+}
+function tlSheet() {
+  const s = rSurah; if (!s) return;
+  if (TL.s) { tlStop(); return; }
+  const from = tlFrom();
+  tlScript().catch(() => {});   // load the code now so the mic can open inside the tap
+  openSheet(`<h3>Check my recitation</h3>
+    <div class="about" style="padding:0 0 12px">Recite aloud from <b>${esc(s.tr)} ${s.n}:${from}</b>, at your normal pace. Noor follows you word by word and marks a missed, wrong or extra word on its verse.</div>
+    <div class="tl-note">It listens on this phone only: nothing is recorded or sent. It checks the words, not tajweed or pronunciation, and isn't made for very fast recitation or children's voices.</div>
+    <button class="pill-btn primary" id="tlGo" style="width:100%;justify-content:center">${MI(TL_MIC)} Start listening</button>`);
+  $('#tlGo').onclick = () => {
+    haptic();
+    let prep = null; try { if (window.NoorTilawa) prep = NoorTilawa.prepareMicrophone(); } catch (e) {}
+    closeSheet(); tlStart(s, from, prep);
+  };
+}
+async function tlStart(s, from, prep) {
+  if (TL.s) return;
+  TL.state = 'load'; TL.pct = 0; tlBar('load'); tlClear();
+  let t;
+  try { t = await tlLoad(); }
+  catch (e) {
+    if (prep) prep.release(); TL.state = null; tlBar(null);
+    toast(e && e.name === 'ModelBudgetError' ? 'Not enough free memory on this phone for recitation checking' : "Couldn't start recitation checking. Please try again.");
+    return;
+  }
+  if (rSurah !== s || TL.state !== 'load') { if (prep) prep.release(); return; }
+  const sess = t.startMemorization({ surah: s.n, fromAyah: from, toAyah: s.count }, { confirm: { after: 'next-word' } });
+  TL.s = sess; TL.sn = s; TL.g = -1; TL.marks = {};
+  sess.subscribe(e => { if (TL.s === sess) tlEvent(e, s); });
+  try { TL.mic = await t.listen(sess, prep ? { prepared: prep } : undefined); }
+  catch (e) {
+    TL.s = null; TL.state = null; try { await sess.end(); } catch (x) {} tlBar(null); updateReaderBar();
+    toast(e && e.reason === 'denied' ? 'Allow the microphone for Noor to check your recitation' : "Couldn't open the microphone");
+    return;
+  }
+  TL.state = 'on'; tlBar('on'); updateReaderBar();
+}
+function tlEvent(e, s) {
+  if (e.type === 'position') {
+    const c = e.state === 'locked' && e.observed[0] && e.observed[0].word;
+    if (!c || c.surah !== s.n) return;
+    const g = s.start + c.ayah - 1; if (g === TL.g) return;
+    TL.g = g; $$('.tl-now').forEach(x => x.classList.remove('tl-now'));
+    const el = tlEl(g);
+    if (el) { el.classList.add('tl-now'); if (!BK.on) { const r = el.getBoundingClientRect(); if (r.top < 140 || r.bottom > innerHeight - 110) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
+    tlBar('on');
+  } else if (e.type === 'checker') {
+    if (e.state === 'confirmed') { TL.marks[e.id] = e; haptic(); } else delete TL.marks[e.id];
+    tlPaint(Object.values(TL.marks)); tlBar('on');
+  }
+}
+function tlPaint(list) {
+  const s = TL.sn; if (!s) return;
+  $$('.tl-err').forEach(x => { x.classList.remove('tl-err'); x.removeAttribute('data-tl'); });
+  const n = {}; list.forEach(m => { if (m.location.surah === s.n) { const g = s.start + m.location.ayah - 1; n[g] = (n[g] || 0) + 1; } });
+  Object.entries(n).forEach(([g, k]) => { const el = tlEl(+g); if (el) { el.classList.add('tl-err'); el.dataset.tl = k; } });
+}
+function tlClear() { $$('.tl-now').forEach(x => x.classList.remove('tl-now')); TL.marks = {}; TL.last = null; tlPaint([]); }
+async function tlStop() {
+  const s = TL.s, m = TL.mic; if (!s) return;
+  TL.mic = null; TL.state = 'stopping'; tlBar('stopping');
+  try { if (m) await m.stop(); else await s.end(); } catch (e) {}
+  TL.last = s.mistakes().slice().sort((a, b) => a.location.ayah - b.location.ayah || a.location.word - b.location.word);
+  TL.s = null; TL.state = 'done'; $$('.tl-now').forEach(x => x.classList.remove('tl-now'));
+  tlPaint(TL.last); tlBar('done'); updateReaderBar();
+}
+function tlEnd() { if (TL.s) { const s = TL.s, m = TL.mic; TL.s = TL.mic = null; (m ? m.stop() : s.end()).catch(() => {}); } TL.state = null; tlClear(); tlBar(null); }
+const tlCount = n => n ? `${n} ${n === 1 ? 'mistake' : 'mistakes'}` : 'No mistakes so far';
+function tlBar(mode) {
+  const b = $('#tlBar'); if (!b) return;
+  if (!mode) { b.hidden = true; b.innerHTML = ''; return; }
+  b.hidden = false;
+  const s = TL.sn || rSurah, ay = TL.g >= 0 && s ? TL.g - s.start + 1 : 0;
+  if (mode === 'load') b.innerHTML = `<span class="tl-dot wait"></span><div class="tl-t">Getting ready<small>${TL.pct ? Math.round(TL.pct * 100) + '%' : 'Loading on this phone'}</small></div><button class="pill-btn tl-x" data-tl="cancel" aria-label="Cancel">${MI('<path d="M6 6l12 12M18 6L6 18"/>')}</button>`;
+  else if (mode === 'on') b.innerHTML = `<span class="tl-dot"></span><div class="tl-t">${ay ? `Listening · ${s.n}:${ay}` : 'Listening: start reciting'}<small>${tlCount(Object.keys(TL.marks).length)}</small></div><button class="pill-btn primary" data-tl="stop">Stop</button>`;
+  else if (mode === 'stopping') b.innerHTML = `<span class="tl-dot wait"></span><div class="tl-t">Checking the last words…</div>`;
+  else if (mode === 'done') { const n = TL.last.length; b.innerHTML = `<div class="tl-t">${n ? `${n} ${n === 1 ? 'mistake' : 'mistakes'} to review` : 'No mistakes. Masha\'Allah!'}<small>Recitation check finished</small></div>${n ? '<button class="pill-btn primary" data-tl="review">Review</button>' : ''}<button class="pill-btn tl-x" data-tl="close" aria-label="Close">${MI('<path d="M6 6l12 12M18 6L6 18"/>')}</button>`; }
+}
+function tlWord(l) {   // the Arabic word Tilawa means, from its reference (Tanzil Uthmani)
+  try {
+    if (!TL.words && TL.ref) { const r = JSON.parse(new TextDecoder().decode(TL.ref)); TL.words = {}; r.ayahs.forEach(a => { TL.words[a.s + ':' + a.a] = a.w; }); TL.ref = null; }
+    const w = TL.words && TL.words[l.surah + ':' + l.ayah]; return w ? w[l.word - 1] || '' : '';
+  } catch (e) { return ''; }
+}
+function tlReview() {
+  const list = TL.last || []; if (!list.length) return;
+  openSheet(`<h3>Your recitation</h3><div class="about" style="padding:0 0 10px">Tap a mistake to go to its verse.</div>
+    <div class="tl-list">${list.map((m, i) => { const w = tlWord(m.location); return `<button data-tli="${i}">${w ? `<span class="tl-w" dir="rtl">${esc(w)}</span>` : ''}<span class="tl-k"><b>${esc(TL_ERR[m.errorClass] || 'Check this word')}</b><small>Verse ${m.location.surah}:${m.location.ayah}, word ${m.location.word}</small></span></button>`; }).join('')}</div>
+    <div class="actions"><button class="pill-btn" id="tlAgain" style="flex:1;justify-content:center">Recite again</button></div>`);
+  $('.tl-list').onclick = e => { const x = e.target.closest('[data-tli]'); if (!x) return; haptic(); const m = list[+x.dataset.tli]; closeSheet(); const el = tlEl(TL.sn.start + m.location.ayah - 1); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+  $('#tlAgain').onclick = () => { haptic(); closeSheet(); tlBar(null); TL.state = null; tlClear(); setTimeout(tlSheet, 250); };
+}
+document.addEventListener('click', e => {
+  const r = e.target.closest('#rRecite'); if (r) { haptic(); tlSheet(); return; }
+  const b = e.target.closest('#tlBar [data-tl]'); if (!b) return; haptic();
+  const a = b.dataset.tl;
+  if (a === 'stop') tlStop(); else if (a === 'review') tlReview(); else { TL.state = null; tlEnd(); }
+});
 document.addEventListener('click', e => {
   if (e.target.closest('#rFocus')) { haptic(); if (FOCUS.on) focusStop(); else if (!set.focusSeen) focusSheet(true); else focusStart(); return; }
   if (e.target.closest('#fExit') || e.target.closest('#fUnlock')) { haptic(); focusStop(); return; }
@@ -5748,6 +5949,7 @@ function hbAfter(id, k) { hbRefresh(); const sb = $('#sheetBody'); if ($('#sheet
 /* ---------- app look: background, accent, name ---------- */
 const APP_BG = {
   noor: { l: 'Noor', dark: ['#060a17', '#0f8f86', '#3f46b8', '#14506e', '#2b2f7a'], light: ['#eef1f7', '#a9e6dd', '#c3c3f5', '#bfdcef', '#d6d3f7'] },
+  sukoon: { l: 'Sukoon', flat: true, dark: ['#111816', '#1f2b27', '#2a3029', '#1b2523', '#28322d'], light: ['#f1efe9', '#dfe8e0', '#ece4d6', '#e2eae7', '#efe6dc'] },
   emerald: { l: 'Emerald', dark: ['#03110d', '#0f9a68', '#12b5a4', '#0b5d45', '#c9a53a'], light: ['#e8f4ef', '#7fe0bd', '#9fe8d8', '#bfe3a8', '#ffe29a'] },
   ocean: { l: 'Ocean', dark: ['#040b1a', '#1f6fd6', '#11b5a4', '#3a2f9e', '#0b5d8a'], light: ['#e8f0fa', '#8cc4ff', '#7fe0e0', '#b4b0ff', '#a8d8ff'] },
   amethyst: { l: 'Amethyst', dark: ['#0b0718', '#6a4bd8', '#b04bd8', '#3a2f9e', '#c93f7a'], light: ['#efeaf8', '#c4b0ff', '#e3a8ff', '#b4b0ff', '#ffb0d0'] },
@@ -5760,7 +5962,8 @@ const APP_BG = {
   paper: { l: 'Mushaf', force: 'light', painted: true, light: ['#f3e7cc', '#000', '#000', '#000', '#000'] },
   journal: { l: 'Journal', force: 'light', painted: true, light: ['#e6d3a8', '#000', '#000', '#000', '#000'] }
 };
-const ACCENTS = { sky: ['Sky', '#7cc4ff', '#1f6fd6'], emerald: ['Emerald', '#35d399', '#0f9a68'], gold: ['Gold', '#f5c451', '#a87400'], rose: ['Rose', '#ff8fb1', '#d63f74'], violet: ['Violet', '#b49cff', '#6a4bd8'], teal: ['Teal', '#4fd6c8', '#0b8a80'] };
+const ACCENTS = { sky: ['Sky', '#7cc4ff', '#1f6fd6'], emerald: ['Emerald', '#35d399', '#0f9a68'], gold: ['Gold', '#f5c451', '#a87400'], rose: ['Rose', '#ff8fb1', '#d63f74'], violet: ['Violet', '#b49cff', '#6a4bd8'], teal: ['Teal', '#4fd6c8', '#0b8a80'], sage: ['Sage', '#9cc7b3', '#4f7d6b'] };
+const accentKey = () => ACCENTS[set.accent] ? set.accent : ((APP_BG[set.appBg] || {}).flat ? 'sage' : 'sky');
 const pageBgCache = {};
 function paintPage(style) {
   const w = 540, h = 1080, key = style;
@@ -5789,9 +5992,10 @@ function applyLook() {
   const th = APP_BG[set.appBg] || APP_BG.noor, light = lookIsLight(), r = document.documentElement.style;
   const pal = (light ? th.light : th.dark) || th.light || th.dark;
   r.setProperty('--bg', pal[0]); for (let i = 1; i <= 4; i++) r.setProperty('--blob' + i, pal[i]);
-  const ac = ACCENTS[set.accent] || ACCENTS.sky; r.setProperty('--accent', light ? ac[2] : ac[1]);
+  const ac = ACCENTS[accentKey()]; r.setProperty('--accent', light ? ac[2] : ac[1]);
   const bg = $('.bg'); bg.classList.toggle('calm', !!set.calm); bg.classList.toggle('painted', !!th.painted);
   document.documentElement.classList.toggle('mushaf-bg', set.appBg === 'paper');
+  document.documentElement.classList.toggle('flat', !!th.flat);
   if (th.painted) $('#paperBg').style.backgroundImage = `url(${paintPage(set.appBg)})`;
   if (th.painted) r.setProperty('--pattern', 'rgba(120,85,40,.05)'); else r.removeProperty('--pattern');
   applyPattern();
@@ -5826,7 +6030,7 @@ function renderLook() {
     return `<button class="swatch app ${(set.appBg || 'noor') === k ? 'on' : ''}" data-v="${k}" style="${style};${dark ? '' : 'color:#1b1f2a;text-shadow:none'}">${t.painted ? `<canvas data-paint="${k}" width="220" height="112" style="inset:0;width:100%;height:100%;border-radius:20px"></canvas>` : ''}<span>${t.l}${t.force ? ` <small style="opacity:.7">(${t.force})</small>` : ''}</span></button>`;
   }).join('');
   $$('#appBgPick canvas[data-paint]').forEach(cv => paintBg(cv, cv.dataset.paint));
-  $('#accentPick').innerHTML = Object.entries(ACCENTS).map(([k, a]) => `<button data-v="${k}" class="${(set.accent || 'sky') === k ? 'on' : ''}" style="background:${lookIsLight() ? a[2] : a[1]};color:${lookIsLight() ? a[2] : a[1]}" aria-label="${a[0]}"></button>`).join('');
+  $('#accentPick').innerHTML = Object.entries(ACCENTS).map(([k, a]) => `<button data-v="${k}" class="${accentKey() === k ? 'on' : ''}" style="background:${lookIsLight() ? a[2] : a[1]};color:${lookIsLight() ? a[2] : a[1]}" aria-label="${a[0]}"></button>`).join('');
   $('#calmSwitch').classList.toggle('on', !!set.calm);
 }
 $('#appBgPick').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; haptic(); set.appBg = b.dataset.v; saveSet(); applyTheme(); renderLook(); toast('Background: ' + APP_BG[set.appBg].l); };

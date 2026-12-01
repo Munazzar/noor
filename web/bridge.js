@@ -770,7 +770,8 @@
     copy: t => { try { navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); } },
     haptic: () => { try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} },
     toast: m => window.toast ? window.toast(m) : console.log(m),
-    setLightBars: light => { const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = light ? '#e9edf5' : '#060a17'; document.body && (document.body.style.background = light ? '#e9edf5' : '#060a17'); },
+    // the page background comes from the theme (--bg on <html>, set right after this call), so read it once this call returns
+    setLightBars: light => { if (document.body) document.body.style.background = ''; setTimeout(() => { const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || (light ? '#e9edf5' : '#060a17'); }, 0); },
     syncNow: () => runSync(true).then(r => call('onSynced', r)),
     getQuranMeta: () => JSON.stringify(qMeta()),
     getSurah: n => syncGet('quran/' + n + '.json') || '[]',

@@ -2,6 +2,8 @@
 
 Noor for the web: the Noor Android app (v3.34) running in the browser. It has daily Qur'an and Sunnah cards, prayer times with adhan and alerts, Qibla, the Qur'an reader with progress and tajweed colours, Tafsir Ibn Kathir under every verse (read it, or listen in a voice you choose), the Seerah (eight books to read or listen to, and the great battles with narration and maps), recitation with 27 reciters, Sahih al-Bukhari and Sahih Muslim offline, adhkar, the "In times of…" topics, the progress tracker, focus mode and the dock clock.
 
+**Check my recitation** (in the Qur'an reader, the microphone button) uses [Tilawa](https://github.com/yazinsai/tilawa) (MIT) to follow your recitation word by word and mark missed, wrong or extra words. It runs entirely in the browser: the model (25 MB, downloaded once from this site and then kept offline), the ONNX Runtime WASM and the Qur'an reference are in `tilawa/`, and no audio leaves the device. The Read tab also lists the surahs to read **with the prayers**, from authentic hadith with references, and Settings has a calm, non-glass theme, **Sukoon**.
+
 **Live:** https://munazzar.github.io/noor/
 
 ## How it is built
