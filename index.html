@@ -167,10 +167,15 @@ textarea,input{font:inherit;color:inherit;user-select:text;-webkit-user-select:t
 .composer textarea::placeholder,.composer input::placeholder{color:var(--text-3)}
 .composer .note{width:100%;background:var(--field);border:0;outline:0;border-radius:14px;height:42px;padding:0 14px;font-size:14.5px;box-shadow:inset 0 0 0 1px var(--field-border)}
 .composer .row{display:flex;align-items:center;gap:10px;margin-top:12px}
-.section-h .pr-src{display:block;margin-top:3px;font-size:12px;font-weight:550;letter-spacing:0;text-transform:none;color:var(--text-3)}
-.pr-list{padding:4px 0;border-radius:24px}
-.pr-list button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 16px 12px 18px}
-.pr-list button+button{box-shadow:inset 0 1px 0 var(--field-border)}
+.pr-list{padding:0;border-radius:24px;margin:14px 0;overflow:hidden}
+.pr-list .pr-head{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px 14px 18px}
+.pr-list .pr-head b{font-size:15.5px}
+.pr-list .pr-head svg{transition:transform .3s}
+.pr-list.open .pr-head svg{transform:rotate(90deg)}
+.pr-list .pr-rows{display:none;padding-bottom:4px;box-shadow:inset 0 1px 0 var(--field-border)}
+.pr-list.open .pr-rows{display:block}
+.pr-list .pr-rows button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 16px 12px 18px}
+.pr-list .pr-rows button+button{box-shadow:inset 0 1px 0 var(--field-border)}
 .pr-list .pr-t{flex:1;min-width:0}
 .pr-list .pr-w{font-size:12px;font-weight:650;color:var(--accent)}
 .pr-list b{display:block;font-size:15px;font-weight:650;margin:1px 0}
@@ -1963,7 +1968,6 @@ select.name-in option{color:#111}
     <div class="stats" id="qStats"></div>
     <div class="section-h">Quick read</div>
     <div class="chips" id="qQuick" data-noswipe></div>
-    <div class="section-h">With the prayers<small class="pr-src">From authentic hadith</small></div>
     <div class="glass pr-list" id="qPrayer"></div>
     <div class="glass map"><div class="map-h"><span>Progress map</span>
       <span class="legend"><span><i style="background:var(--field);box-shadow:inset 0 0 0 1px var(--field-border)"></i>Not yet</span><span><i style="background:linear-gradient(90deg,#f0a53a,#3cc3a0)"></i>Reading</span><span><i style="background:#22c58b"></i>Done</span></span></div>
@@ -2190,12 +2194,13 @@ select.name-in option{color:#111}
       <p><b>Adhkar &amp; Ruqyah</b>: morning and evening adhkar from the Morning-and-Evening-Adhkar-DB (MIT), which follows Hisn al-Muslim with each source and grading; one narration graded weak there is left out. The other adhkar and the ruqyah are only from the Qur'an, Bukhari and Muslim, or narrations graded sahih or hasan, each shown with its reference. References to Bukhari or Muslim open the full hadith in the app.</p>
       <p><b>Recitations</b> stream from everyayah.com (verse by verse) and mp3quran.net (whole surahs, with their verse timings), and are saved on this device only if you download them. <b>Tajweed colours</b>: the colour scheme of the King Fahd Complex tajweed mushaf, as on quran.com. Rule positions from quran.com's tajweed text (via the MIT-licensed react-native-quran-tajweed package), checked against that mushaf. <b>Madinah page numbers</b>: the quran-meta package (MIT).</p>
       <p><b>Seerah</b>: <i>Seerah in Sahih al-Bukhari</i>, the biography chapters of Sahih al-Bukhari arranged by event, in Arabic, English (Muhsin Khan) and Urdu from the open hadith-api (fawazahmed0), numbered as on sunnah.com, with the chapter order taken from the OpenITI text of Bukhari. <i>Shama'il al-Tirmidhi</i> in Arabic and English from the open hadith-json database (sunnah.com), via the islamic-library-data project. <i>The Great Battles</i>: scenes, maps, questions and recorded narration from the open islamic-library-data project (github.com/mohammed-2-5/islamic-library-data), written from Ibn Hisham, al-Waqidi and the Musnad of Ahmad; the narration is downloaded from the jsDelivr CDN when you first play a battle. Classical biographies in Arabic from the OpenITI corpus (CC BY-NC-SA 4.0, via al-Maktaba al-Shamila), all in the public domain, with the modern editors' footnotes and prefaces left out: <i>Nur al-Yaqin</i> by Muhammad al-Khudari (d. 1927), <i>al-Fusul fi Sirat al-Rasul</i> by Ibn Kathir (d. 1373), <i>Jawami' al-Sira</i> by Ibn Hazm (d. 1064), <i>Mukhtasar Sirat al-Rasul</i> by Muhammad ibn Abd al-Wahhab (d. 1792) and the <i>Sirah</i> of Ibn Hisham (d. 833). Apart from Bukhari, these include some reports graded weak. Reading aloud uses the text-to-speech voice on your device.</p>
+      <p><b>Check my recitation</b> uses Tilawa (github.com/yazinsai/tilawa, MIT licence), which runs entirely on your phone. Its speech model is trained on Tarteel's tlog dataset (CC BY 4.0) and the other datasets in its NOTICE, and its Qur'an reference is from Tanzil (Uthmani). It checks the words recited, not tajweed.</p>
       <p><b>Fonts</b>: Amiri Quran, Inter, Playfair Display, Cormorant Garamond, Dancing Script, Great Vibes, Caveat, Quicksand, Bebas Neue and DSEG7, all under the SIL Open Font License.</p>
       <p><button class="pill-btn" id="openSunnah">Open sunnah.com</button> <button class="pill-btn" id="openQuran">Open quran.com</button></p>
     </div>
     <div class="section-h">Your privacy</div>
     <div id="privFull"></div>
-    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.33</div>
+    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.39</div>
   </section>
 </div></main>
 
@@ -3610,7 +3615,12 @@ const PRAYER_READS = [
   ["At night", "The last two verses of Al-Baqarah", "2:285", "Bukhari 5009, Muslim 807"],
   ["On Friday", "Al-Kahf", "18:1", "al-Hakim · sahih (al-Albani, Sahih al-Jami' 6470)"]];
 function renderRead() {
-  { const el = $('#qPrayer'); if (el && !el.childElementCount) el.innerHTML = PRAYER_READS.map(([w, t, k, ref]) => `<button data-qread="${k}"><div class="pr-t"><div class="pr-w">${esc(w)}</div><b>${esc(t)}</b><small>${esc(ref)}</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`).join(''); }
+  { const el = $('#qPrayer'); if (el && !el.childElementCount) {
+    el.innerHTML = `<button class="pr-head" id="qPrayerHead" aria-expanded="false"><div class="pr-t"><b>With the prayers</b><small>What the Prophet read with each prayer, from authentic hadith</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`
+      + `<div class="pr-rows">${PRAYER_READS.map(([w, t, k, ref]) => `<button data-qread="${k}"><div class="pr-t"><div class="pr-w">${esc(w)}</div><b>${esc(t)}</b><small>${esc(ref)}</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`).join('')}</div>`;
+    const tg = open => { el.classList.toggle('open', open); $('#qPrayerHead').setAttribute('aria-expanded', open); };
+    tg(!!set.prOpen); $('#qPrayerHead').onclick = () => { haptic(); set.prOpen = !set.prOpen; saveSet(); tg(set.prOpen); };
+  } }
   { const el = $('#qQuick'); if (el) el.innerHTML = QREAD.map(([k, l]) => `<button data-qread="${k}">${esc(l)}</button>`).join(''); }
   const done = readCount(), pct = done / QTOTAL;
   const [cs, cv] = locate(Q.pos);
@@ -4204,6 +4214,16 @@ const TL_ERR = { wrong_word: 'Wrong word', omitted_word: 'Missed word', added_wo
 const TL = { lib: null, t: null, loading: null, s: null, mic: null, sn: null, g: -1, marks: {}, last: null, ref: null, words: null, pct: 0, state: null };
 // Tilawa caches nothing here: the files are already on the phone. The reference bytes are kept to show the words.
 const TL_STORE = { get: async () => null, put: async (k, b) => { if (/^reference\//.test(k)) TL.ref = b; }, delete: async () => {}, keys: async () => [] };
+/* Android's WebView won't load an AudioWorklet module from a blob: URL in a file:// page (AbortError), and Tilawa's
+   microphone tap is one. The same code passed as a data: URL loads fine. */
+if (location.protocol === 'file:' && window.AudioWorklet && URL.createObjectURL) {
+  const blobs = new Map(), mk = URL.createObjectURL, add = AudioWorklet.prototype.addModule;
+  URL.createObjectURL = function (o) { const u = mk.call(URL, o); if (o instanceof Blob && /javascript/.test(o.type)) blobs.set(u, o); return u; };
+  AudioWorklet.prototype.addModule = function (u, opt) {
+    const b = blobs.get(String(u));
+    return b ? b.text().then(src => add.call(this, 'data:text/javascript;charset=utf-8,' + encodeURIComponent(src), opt)) : add.call(this, u, opt);
+  };
+}
 function tlScript() {
   return TL.lib || (TL.lib = new Promise((ok, no) => {
     if (window.NoorTilawa) return ok(window.NoorTilawa);
@@ -6184,6 +6204,9 @@ const TOUR = [
   { c: ['#11b5a4', '#3a2f9e'], i: TI('<path d="M12 3v2M5.6 7.6 4.2 6.2M18.4 7.6l1.4-1.4M3 15h2m14 0h2M7 15a5 5 0 0 1 10 0"/><path d="M3 19h18"/>'), ar: 'نور',
     h: 'Welcome to Noor', p: "A little light for every day: authentic Qur'an and Sunnah, your own reminders and gentle habits, all in one calm place.",
     pts: [['', "<b>Verse and hadith of the day</b> on the Today page"], ['', '<b>Authentic sources only</b>: Bukhari, Muslim and graded hadith']] },
+  { c: ['#5f9c80', '#2d5f86'], i: TI('<rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>'),
+    h: 'Check your recitation', p: 'Recite from memory and Noor follows you word by word, right on your phone.',
+    pts: [['', '<b>Check my recitation</b>: tap the microphone in the reader. Missed, wrong or extra words are marked on their verse. Nothing is recorded or sent'], ['', '<b>With the prayers</b>: on the Read tab, the surahs read with Fajr, Jumu\'ah, Maghrib, Witr and at night, each with its hadith'], ['', '<b>Sukoon</b>: a calm theme without the glass, in Settings, Make it yours']] },
   { c: ['#6f7fe6', '#11b5a4'], i: TI('<rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/>'),
     h: 'Everything in five tabs', p: 'Today, Read, Listen, Progress and More. Swipe left or right to move between them.',
     pts: [['', '<b>Today</b> opens with <b>Pick up where you left off</b>: back to your verse, or resume the recitation where it stopped'], ['', '<b>Shortcuts</b> for the adhkar of the hour, focus reading, Qibla and how you feel'], ['', '<b>Progress</b>: your prayers, Qur\'an and fasting on a calendar, with each month at a glance'], ['', '<b>More</b>: In Times Of, the Library, Bukhari and Muslim, adhkar, prayer times, reminders and settings']] },
@@ -6244,7 +6267,7 @@ function tourGo(i, instant) {
 function closeTour() {
   const n = $('#tourName'); if (n && n.value.trim() !== (set.name || '')) set.name = n.value.trim().slice(0, 30);
   if (n) n.blur();
-  set.onboarded = true; set.tourV = 9; saveSet();
+  set.onboarded = true; set.tourV = 10; saveSet();
   $('#tour').classList.remove('on'); $('#tour').setAttribute('aria-hidden', 'true');
   if (tab === 'today') renderToday(); if (tab === 'settings') renderSettings();
 }
@@ -9289,7 +9312,7 @@ else {
   document.fonts && document.fonts.ready.then(() => { if (tab !== 'wconfig') go(tab); }); go('today');
   // First launch only: people updating from an older version already have settings, so they skip it.
   // Show the tour once to everyone (new installs and people updating to this version); later from Settings.
-  if ((set.tourV || 0) < 9) setTimeout(openTour, 350);
+  if ((set.tourV || 0) < 10) setTimeout(openTour, 350);
   setTimeout(ptAutoLocate, 1500);
   setTimeout(snWatchCharge, 2500);
   setTimeout(plantAlarmSync, 3000);
