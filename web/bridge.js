@@ -778,7 +778,7 @@
     getQuranProgress: () => JSON.stringify({ pos: +ls('q_pos', 0), read: ls('q_read', ''), khatm: +ls('q_khatm', 0), last: +ls('q_last', 0) }),
     setQuranProgress: (pos, read, khatm) => qSave(pos, b64ToBytes(read), khatm),
     getDailyLog: () => JSON.stringify({ r: lsJ('log_r', {}), l: lsJ('log_l', {}) }),
-    getHeard: () => ls('heard', ''),
+    getHeard: () => ls('heard', ''), setHeard: b => { if (typeof b === 'string' && b.length <= 4096) put('heard', b); },
     clearHeard: (a, b) => { if (a <= 0 && b >= TOTAL) { del('heard'); return; } const x = b64ToBytes(ls('heard', '')); for (let i = Math.max(0, a); i < b && i < TOTAL; i++) x[i >> 3] &= ~(1 << (i & 7)); put('heard', bytesToB64(x)); },
     getKV: k => k === 'tracker' ? ls('kv_tracker', '{}') : '{}',
     setKV: (k, j) => { if (k === 'tracker' && J(j, null)) put('kv_tracker', j); },

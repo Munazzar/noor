@@ -1177,6 +1177,53 @@ select.name-in option{color:#111}
 .tl-list .tl-k{flex:1;min-width:0}
 .tl-list b{display:block;font-size:14.5px}
 .tl-list small{display:block;font-size:12.5px;color:var(--text-2)}
+.r-recite{width:auto;padding:0 12px 0 9px;gap:5px;display:inline-flex}
+.r-recite svg{width:16px;height:16px}
+.r-recite b{font-size:12.5px;font-weight:700}
+.tl-live{font-family:"Amiri Quran",serif;font-size:19px;line-height:1;margin-left:10px;color:var(--text)}
+::highlight(tl-now){background-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+::highlight(tl-sus){background-color:rgba(232,163,61,.38)}
+::highlight(tl-err){background-color:rgba(224,82,90,.3);color:#ff7a81}
+:root.light ::highlight(tl-err){background-color:rgba(214,58,68,.16);color:#c12d38}
+:root.light ::highlight(tl-sus){background-color:rgba(232,150,30,.26)}
+.mv.tl-err.tl-word{text-decoration:none}
+.vh-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tl-field{display:flex;gap:10px;margin:0 0 12px}
+.tl-field label{flex:1;min-width:0;font-size:12.5px;font-weight:650;color:var(--text-2)}
+.tl-field .name-in{margin-top:4px;height:44px;font-size:15px;color:var(--text)}
+.tl-key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--text-2);margin:0 0 12px}
+.tl-key i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px}
+.tl-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 14px}
+.tl-sum div{padding:10px 12px;border-radius:16px;background:var(--field);box-shadow:inset 0 0 0 1px var(--field-border)}
+.tl-sum b{display:block;font-size:20px;font-weight:750;line-height:1.2}
+.tl-sum small{font-size:12px;color:var(--text-2)}
+.tl-v{padding:12px 14px;border-radius:18px;background:var(--field);box-shadow:inset 0 0 0 1px var(--field-border);margin-bottom:10px}
+.tl-v h4{margin:0;font-size:12.5px;font-weight:700;color:var(--text-2);letter-spacing:.02em}
+.tl-ar{font-family:"Amiri Quran",serif;font-size:calc(var(--ar-size) * .9);line-height:2.15;direction:rtl;text-align:right;margin:4px 0 6px}
+.tl-ar mark{background:color-mix(in srgb,#e0525a 20%,transparent);color:inherit;border-radius:7px;padding:0 3px;box-shadow:inset 0 -2px 0 #e0525a}
+.tl-ar mark sup{font:700 10.5px/1 Inter,system-ui,sans-serif;color:#e0525a;margin-inline-start:2px}
+.tl-mi{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:5px 0}
+.tl-mi .n{flex:none;width:19px;height:19px;margin-top:2px;border-radius:50%;background:#e0525a;color:#fff;font:700 11px/19px Inter,system-ui,sans-serif;text-align:center}
+.tl-mi b{font-weight:680}
+.tl-mi .w{font-family:"Amiri Quran",serif;font-size:20px;line-height:1.2;margin-left:10px}
+.tl-mi small{display:block;color:var(--text-2);font-size:12.5px;line-height:1.4}
+.tl-va{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tl-va .pill-btn{flex:1 1 auto;justify-content:center;height:36px;font-size:12.5px;padding:0 10px;gap:5px}
+.tl-va .pill-btn svg{width:13px;height:13px}
+.tl-ok{text-align:center;padding:8px 0 14px;font-size:15px;font-weight:650}
+.prac{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.prac button{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;padding:14px;border-radius:22px;min-width:0}
+.prac .ic{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);margin-bottom:3px}
+.prac .ic svg{width:19px;height:19px}
+.prac b{font-size:15px}
+.prac small{font-size:12.5px;color:var(--text-2);line-height:1.35}
+.prac .last{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;padding:12px 14px}
+.prac .last .ic{margin:0;flex:none}
+.prac .last div{flex:1;min-width:0}
+.prac .last small{display:block}
+.prac .last>svg{width:18px;height:18px;flex:none;color:var(--text-3)}
+.tf-sheet .t-exp{font-size:var(--tf-size,14.5px)}
+.tf-sheet .t-exp h4{font-size:1.04em}
 .tl-note{font-size:13px;color:var(--text-2);padding:10px 14px;border-radius:14px;background:var(--field);margin-bottom:14px}
 :root{--paper:#fbf8f1;--paper-2:#f3eee2;--ink:#1b1a17;--ink-2:rgba(27,26,23,.62);--rule:rgba(27,26,23,.09)}
 :root:not(.light){--paper:#14171f;--paper-2:#0f121a;--ink:#eef0f5;--ink-2:rgba(238,240,245,.62);--rule:rgba(238,240,245,.08)}
@@ -1969,6 +2016,7 @@ select.name-in option{color:#111}
     <div class="section-h">Quick read</div>
     <div class="chips" id="qQuick" data-noswipe></div>
     <div class="glass pr-list" id="qPrayer"></div>
+    <div class="prac" id="qPrac"></div>
     <div class="glass map"><div class="map-h"><span>Progress map</span>
       <span class="legend"><span><i style="background:var(--field);box-shadow:inset 0 0 0 1px var(--field-border)"></i>Not yet</span><span><i style="background:linear-gradient(90deg,#f0a53a,#3cc3a0)"></i>Reading</span><span><i style="background:#22c58b"></i>Done</span></span></div>
       <div class="tiles" id="qTiles"></div></div>
@@ -2177,6 +2225,8 @@ select.name-in option{color:#111}
         <div class="seg" id="hijriSeg" data-key="hijriAdjust"><div class="lens"></div>
           <button data-v="-1">−1 day</button><button data-v="0">None</button><button data-v="1">+1 day</button></div></div>
     </div>
+    <div class="section-h">Move to another phone</div>
+    <div class="glass group" id="xfer"></div>
     <div class="section-h">How to add the widgets</div>
     <div class="glass group about">
       <p>Long-press an empty spot on your home screen → <b>Widgets</b> → <b>Noor</b>. Drag <b>Prayer Times</b>, <b>Prayer Times (row)</b>, <b>Daily Qur'an &amp; Sunnah</b>, <b>My Reminders</b>, <b>Qur'an Reader</b> or <b>Noor Dock</b> onto the screen, then resize it. <b>Noor Dock</b> opens the dock clock with one tap; you can also long-press the Noor icon → <b>Dock</b>.</p>
@@ -2200,7 +2250,7 @@ select.name-in option{color:#111}
     </div>
     <div class="section-h">Your privacy</div>
     <div id="privFull"></div>
-    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.39</div>
+    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.40</div>
   </section>
 </div></main>
 
@@ -2233,7 +2283,7 @@ select.name-in option{color:#111}
   <div class="r-book" id="rBook" hidden></div>
   <button class="f-gear" id="fGear" aria-label="Focus settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <button class="f-unlock" id="fUnlock" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 6.8-1.2"/></svg>Unlock</button>
-  <div class="tl-bar" id="tlBar" hidden></div>
+  <div class="tl-bar" id="tlBar" hidden></div><div class="vh-only" id="tlSay" aria-live="assertive"></div>
   <div class="f-bar" id="fBar"><div class="f-line"><i id="fLine"></i></div><span id="fInfo"></span><button class="pill-btn" id="fExit">Exit focus</button></div>
 </div>
 <div class="player" id="player">
@@ -2341,7 +2391,7 @@ const B = window.Noor || (() => {
         { ref: 'Sahih Muslim, Book 1 Hadith 77', url: 'https://sunnah.com/muslim/1/77', text: `(mock) ${q} ... He who believes in Allah and the Last Day should honour his neighbour.` }];
       window.onOnlineSearch(id, JSON.stringify({ ok: true, total: results.length, results }));
     }, 250),
-    getHeard: () => ls('heard') || '',
+    getHeard: () => ls('heard') || '', setHeard: b => put('heard', b),
     getKV: k => k === 'tracker' ? (ls('kv_tracker') || '{}') : '{}',
     setKV: (k, j) => { if (k === 'tracker') put('kv_tracker', j); },
     prayerStatus: () => JSON.stringify({ exact: ls('mockExact') !== '0', notif: ls('mockDenied') !== '1', have: JSON.parse(ls('mockAdhan') || '[]'), customName: ls('mockCustom') || '', h24: false, playing: false }),
@@ -2504,6 +2554,7 @@ const shareText = c => `${c.ar ? c.ar + '\n\n' : ''}${c.en}\n\n— ${c.type === 
 function saveFavs() { B.setFavorites(JSON.stringify([...favs])); }
 function saveRems() { B.setReminders(JSON.stringify(rems)); }
 function saveSet() { B.setSettings(JSON.stringify(set)); }
+let libNear = [];
 function sunnahUrl(ref) {
   const r = ref.match(/Riyad as-Salihin (\d+)/); if (r) return 'https://sunnah.com/riyadussalihin:' + r[1];
   const m = ref.match(/Sahih (al-Bukhari|Muslim) (\d+[a-z]?)/);
@@ -2737,11 +2788,13 @@ function hcSearch(c, q) {
   if (isAr) {
     if (!h.arN) h.arN = h.ar.map(arNorm);
     const ws = arNorm(q).split(/\s+/).filter(Boolean);
-    const out = []; h.arN.forEach((t, i) => { if (ws.every(w => t.includes(w))) out.push(i); }); return out;
+    const m = fzMatcher(ws, fzVocab('hc-ar-' + c, () => h.arN));
+    const out = []; h.arN.forEach((t, i) => { if (m(t)) out.push(i); }); return out;
   }
   const ws = gWords(q); if (!ws.length) return [];
   if (!h.lc) h.lc = h.en.t.map(t => t.toLowerCase());
-  const out = []; h.lc.forEach((t, i) => { if (ws.every(w => t.includes(w))) out.push(i); }); return out;
+  const m = fzMatcher(ws, fzVocab('hc-en-' + c, () => h.lc)); libNear = m.near;
+  const out = []; h.lc.forEach((t, i) => { if (m(t)) out.push(i); }); return out;
 }
 function renderCollection(c, raw) {
   const h = HC[c], m = hcMeta(c);
@@ -2766,7 +2819,7 @@ function renderCollection(c, raw) {
     seq = true;
     head = k2 >= 0 ? `<div class="eyebrow hc-found">${k >= 0 ? `${esc(h.short)} ${esc(num)}` : `Nearest to ${esc(h.short)} ${esc(num)}`}, then onwards in order</div>` : '';
   } else {
-    items = hcSearch(c, q); libWords = /[؀-ۿ]/.test(q) ? [] : gWords(q);
+    libNear = []; items = hcSearch(c, q); libWords = /[؀-ۿ]/.test(q) ? [] : gWords(q).concat(libNear);
     head = `<div class="eyebrow hc-found">${items.length ? `${items.length.toLocaleString()} hadith with “${esc(q)}”` : ''}</div>`;
   }
   libItems = items.map(i => ['h', c, i]); libShown = 0; libSeqC = seq ? c : null;
@@ -3102,6 +3155,69 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-dkopts]')) { e.stopPropagation(); haptic(); dkAudioSheet(); }
 }, true);
 
+/* ---------- Move to another phone: one backup file, the same on Android, iPhone and the web ----------
+   Everything stays on the device, so moving is by file: save it (Drive, Files, email, WhatsApp to yourself),
+   then open it in Noor on the other device. Qur'an and listening progress are combined, never lost; settings,
+   favourites, reminders, the tracker and Seerah progress come from the backup. */
+function xfBits(s) { try { return atob(s || ''); } catch (e) { return ''; } }
+function xfCount(s) { const t = xfBits(s); let n = 0; for (let i = 0; i < t.length; i++) { let c = t.charCodeAt(i); while (c) { n += c & 1; c >>= 1; } } return n; }
+function xfOr(a, b, n) {
+  const x = new Uint8Array(n);
+  [a, b].forEach(s => { const t = xfBits(s); for (let i = 0; i < t.length && i < n; i++) x[i] |= t.charCodeAt(i); });
+  let s = ''; for (let i = 0; i < n; i++) s += String.fromCharCode(x[i]); return btoa(s);
+}
+function xfData() {
+  const J = (f, d) => { try { return JSON.parse(f()); } catch (e) { return d; } };
+  saveQ(true);
+  return { app: 'noor', kind: 'backup', v: 1, at: new Date().toISOString(), from: window.NoorFiles ? 'android' : /iPhone|iPad/.test(navigator.userAgent) ? 'ios' : 'web',
+    settings: set, favorites: [...favs], reminders: rems,
+    quran: J(() => B.getQuranProgress(), {}), heard: (() => { try { return B.getHeard() || ''; } catch (e) { return ''; } })(),
+    tracker: J(() => B.getKV('tracker') || '{}', {}), seerah: J(() => localStorage.getItem('noor_seerah') || 'null', null) };
+}
+function xfSave() {
+  const dt = new Date(), name = `Noor backup ${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}.json`, txt = JSON.stringify(xfData());
+  if (window.NoorFiles) { try { NoorFiles.save(name, txt); return; } catch (e) {} }
+  const file = new File([txt], name, { type: 'application/json' });
+  if (/iPhone|iPad|Android/i.test(navigator.userAgent) && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: 'Noor backup' }).catch(() => {}); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast('Backup saved to your downloads');
+}
+window.onBackupSaved = r => toast(r === 'ok' ? 'Backup saved. Open it in Noor on your other device.' : r === 'error' ? "Couldn't save the backup" : 'Backup not saved');
+async function xfOpen(file) {
+  let d = null; try { d = JSON.parse(await file.text()); } catch (e) {}
+  if (!d || d.app !== 'noor' || d.kind !== 'backup' || typeof d.settings !== 'object') { toast("That isn't a Noor backup file"); return; }
+  const q = d.quran || {}, when = (() => { try { return new Date(d.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return ''; } })();
+  const dev = { android: 'an Android phone', ios: 'an iPhone or iPad', web: 'the web app' }[d.from] || 'another device';
+  openSheet(`<h3>Restore this backup?</h3><div class="about" style="padding:0 0 12px">Saved ${esc(when)} on ${dev}.</div>
+    <div class="tl-sum"><div><b>${xfCount(q.read)}</b><small>${xfCount(q.read) === 1 ? 'verse' : 'verses'} read</small></div><div><b>${(+q.khatm || 0)}</b><small>${+q.khatm === 1 ? 'khatm' : 'khatms'}</small></div><div><b>${(d.favorites || []).length}</b><small>saved</small></div></div>
+    <div class="tl-note">Your Qur'an reading and listening progress is combined with this device's, so nothing you've read is lost. Settings, saved items, reminders, the prayer tracker and Seerah progress are replaced by the backup's.</div>
+    <div class="actions"><button class="pill-btn" id="xfNo" style="flex:1;justify-content:center">Cancel</button><button class="pill-btn primary" id="xfYes" style="flex:1;justify-content:center">Restore</button></div>`);
+  $('#xfNo').onclick = () => { haptic(); closeSheet(); };
+  $('#xfYes').onclick = () => {
+    haptic();
+    try {
+      const n = Q.bits.length; let cur = ''; for (let i = 0; i < n; i++) cur += String.fromCharCode(Q.bits[i]);
+      B.setQuranProgress(+q.pos || Q.pos || 0, xfOr(btoa(cur), q.read, n), Math.max(Q.khatm || 0, +q.khatm || 0));
+      if (d.heard) { const hb = xfOr((() => { try { return B.getHeard() || ''; } catch (e) { return ''; } })(), d.heard, n); if (window.NoorFiles && NoorFiles.setHeard) NoorFiles.setHeard(hb); else if (B.setHeard) B.setHeard(hb); }
+      B.setSettings(JSON.stringify(Object.assign({}, d.settings, { tourV: set.tourV })));
+      B.setFavorites(JSON.stringify(d.favorites || []));
+      B.setReminders(JSON.stringify(d.reminders || []));
+      if (d.tracker && typeof d.tracker === 'object') B.setKV('tracker', JSON.stringify(d.tracker));
+      if (d.seerah) localStorage.setItem('noor_seerah', JSON.stringify(d.seerah));
+    } catch (e) { toast("Couldn't restore everything from this backup"); return; }
+    closeSheet(); toast('Backup restored'); setTimeout(() => location.reload(), 700);
+  };
+}
+function xfRender() {
+  const el = $('#xfer'); if (!el) return;
+  el.innerHTML = `<div class="set-block"><div class="lbl">Backup file<div class="sub" style="font-size:12.5px;color:var(--text-2);font-weight:450;margin-top:4px;line-height:1.45">Noor keeps everything on this device. To move to a new phone, Android or iPhone, or to the web app, save a backup here and open it in Noor there: your Qur'an and listening progress, khatms, prayer tracker, saved items, reminders, Seerah progress, last recitation check and settings.</div></div>
+    <div class="actions" style="margin-top:12px;gap:8px"><button class="pill-btn primary" id="xfSave" style="flex:1;justify-content:center">Save backup</button><button class="pill-btn" id="xfOpen" style="flex:1;justify-content:center">Restore</button></div>
+    <input type="file" id="xfFile" accept=".json,application/json,text/plain" hidden></div>`;
+  $('#xfSave').onclick = () => { haptic(); xfSave(); };
+  $('#xfOpen').onclick = () => { haptic(); $('#xfFile').value = ''; $('#xfFile').click(); };
+  $('#xfFile').onchange = e => { const f = e.target.files && e.target.files[0]; if (f) xfOpen(f); };
+}
+xfRender();
 /* ---------- Settings: each section folds away under its heading (open ones are remembered) ---------- */
 (function foldSettings() {
   const v = $('#v-settings'); if (!v) return;
@@ -3621,6 +3737,7 @@ function renderRead() {
     const tg = open => { el.classList.toggle('open', open); $('#qPrayerHead').setAttribute('aria-expanded', open); };
     tg(!!set.prOpen); $('#qPrayerHead').onclick = () => { haptic(); set.prOpen = !set.prOpen; saveSet(); tg(set.prOpen); };
   } }
+  pracRender();
   { const el = $('#qQuick'); if (el) el.innerHTML = QREAD.map(([k, l]) => `<button data-qread="${k}">${esc(l)}</button>`).join(''); }
   const done = readCount(), pct = done / QTOTAL;
   const [cs, cv] = locate(Q.pos);
@@ -3647,7 +3764,7 @@ function renderRead() {
 }
 function renderSurahList() {
   const q = ($('#qq').value || '').trim().toLowerCase();
-  $('#qList').innerHTML = QMETA.filter(s => !q || String(s.n) === q || s.tr.toLowerCase().includes(q) || s.en.toLowerCase().includes(q) || s.ar.includes(q))
+  $('#qList').innerHTML = QMETA.filter(s => !q || String(s.n) === q || s.tr.toLowerCase().includes(q) || fzSurah(s, q) || s.en.toLowerCase().includes(q) || s.ar.includes(q))
     .map(s => {
       const d = surahDone(s), f = d / s.count, c = progColor(f);
       return `<div class="glass list-card surah" data-s="${s.n}">
@@ -3729,7 +3846,9 @@ let rSurah = null, rObserver = null, rSeen = new Set(), rPosT;
 function openReader(n, verse) {
   const s = QMETA[n - 1]; if (!s) return;
   if (set.tajweed && !tjReady()) { tjEnsure(() => openReader(n, verse)); return; }
-  tlEnd(); rSurah = s;
+  if (!(TL.state === 'load' && TL.want === n)) tlEnd();
+  rSurah = s;
+  if (!set.tlHint) { set.tlHint = true; saveSet(); setTimeout(() => { if (rSurah === s && !TL.s) toast('New: tap Recite and Noor checks your recitation word by word', 'Try it', () => tlSheet()); }, 1200); }
   tjBar();
   let verses = [];
   try { verses = JSON.parse(B.getSurah(n)); } catch (e) {}
@@ -3794,6 +3913,23 @@ function markVerseEl(g) {
   el.classList.toggle('read', isRead(g));
   const h = el.querySelector('.vhint'); if (h) h.textContent = isRead(g) ? 'Read' : 'Tap the number to mark as read';
 }
+/* Read tab: the recitation check and the tafsir, each a labelled tile, plus the last check to review again */
+function pracRender() {
+  const el = $('#qPrac'); if (!el) return;
+  const I = p => `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  const r = set.tlLast, m = r && QMETA[r.n - 1];
+  const ago = t => { const d = Math.round((Date.now() - t) / 864e5); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; };
+  el.innerHTML = `<button class="glass" data-prac="recite">${I('<rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>')}<b>Check my recitation</b><small>Recite aloud and Noor marks a missed, wrong or extra word as you go</small></button>`
+    + `<button class="glass" data-prac="tafsir">${I('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7.5h8M8 11h6"/>')}<b>Tafsir</b><small>Ibn Kathir's explanation of any verse, to read or listen to</small></button>`
+    + (m && r.m ? `<button class="glass last" data-prac="last">${I('<path d="M5 12l4.5 4.5L19 7"/>')}<div><b>Last check: ${esc(m.tr)} ${r.from}–${r.to}</b><small>${r.m.length ? r.m.length + (r.m.length === 1 ? ' mistake' : ' mistakes') + ' to review' : 'No mistakes'} · ${ago(r.at)}</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>` : '');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-prac]'); if (!b) return; haptic();
+  const k = b.dataset.prac, [s, a] = locate(Q.pos);
+  if (k === 'recite') tlSheet(s.n, a);
+  else if (k === 'tafsir') { const g = Q.pos; openReader(s.n, a); setTimeout(() => tfOpen(g), 380); }
+  else if (k === 'last' && set.tlLast) { const r = set.tlLast; openReader(r.n, r.from); setTimeout(() => { TL.res = r; TL.sn = QMETA[r.n - 1]; tlPaint(); tlBar('done'); tlReview(); }, 420); }
+});
 function updateReaderBar() {
   if (!rSurah) return;
   const f = surahDone(rSurah) / rSurah.count;
@@ -3803,7 +3939,7 @@ function updateReaderBar() {
   const pc = x => x >= 1 ? '100%' : (x > 0 && x < .1 ? (x * 100).toFixed(1) : Math.floor(x * 100)) + '%';
   $('#rProg').innerHTML = `<span><b>${pc(f)}</b> surah</span><span><b>${pc(jf)}</b> juz ${j}</span><span><b>${pc(qf)}</b> Qur'an</span>`
     + (gl ? `<span class="${today >= gl ? 'ok' : ''}"><b>${Math.min(today, 9999)}/${gl}</b> today</span>` : '')
-    + `<button class="r-focus r-recite ${TL.s ? 'on' : ''}" id="rRecite" aria-label="Check my recitation">${MI(TL_MIC)}</button>`
+    + `<button class="r-focus r-recite ${TL.s ? 'on' : ''}" id="rRecite" aria-label="${TL.s ? 'Stop checking my recitation' : 'Check my recitation'}">${MI(TL_MIC)}<b>${TL.s ? 'Stop' : 'Recite'}</b></button>`
     + `<button class="r-focus" id="rFocus" aria-label="Focus mode">${MI('<circle cx="12" cy="12" r="3.2"/><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"/>')}</button>`;
   const fl = $('#fLine'); if (fl) fl.style.width = (f * 100).toFixed(1) + '%';
   if (BK.on) bookFoot(); else { const fi = $('#fInfo'); if (fi) fi.textContent = `${rSurah.tr} · ${pc(f)}`; }
@@ -4211,7 +4347,7 @@ function focusSheet(first) {
 const TL_MIC = '<rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>';
 const TL_BASE = location.protocol === 'file:' ? 'https://noor.assets/tilawa/' : new URL('tilawa/', location.href).href;
 const TL_ERR = { wrong_word: 'Wrong word', omitted_word: 'Missed word', added_word: 'Extra word', skipped_passage: 'Skipped part' };
-const TL = { lib: null, t: null, loading: null, s: null, mic: null, sn: null, g: -1, marks: {}, last: null, ref: null, words: null, pct: 0, state: null };
+const TL = { want: 0, from: 1, w: null, far: null, res: null, V: null, lib: null, t: null, loading: null, s: null, mic: null, sn: null, g: -1, marks: {}, last: null, ref: null, words: null, pct: 0, state: null };
 // Tilawa caches nothing here: the files are already on the phone. The reference bytes are kept to show the words.
 const TL_STORE = { get: async () => null, put: async (k, b) => { if (/^reference\//.test(k)) TL.ref = b; }, delete: async () => {}, keys: async () => [] };
 /* Android's WebView won't load an AudioWorklet module from a blob: URL in a file:// page (AbortError), and Tilawa's
@@ -4247,34 +4383,93 @@ function tlFrom() {
   if (g < s.start || g >= s.start + s.count) g = s.start;
   return g - s.start + 1;
 }
-function tlSheet() {
-  const s = rSurah; if (!s) return;
+/* Words on screen. The app's text and Tilawa's reference split 6,230 of the 6,236 verses into the same words (stop
+   marks and the verse-end sign aside), so a word Tilawa names is marked where it stands. In the other six the whole
+   verse is marked. CSS Custom Highlights paint over the text without touching it (tajweed colours stay). */
+const TL_MARK = /^[ۖ-ۭؕ-ؚ࣓-ࣿ]+$/;
+const TL_ODD = new Set(['2:72', '15:7', '27:20', '36:22', '37:164', '41:47']);
+const TL_HL = !!(window.CSS && CSS.highlights && window.Highlight);
+const TL_SAY = { wrong_word: 'A different word was recited here', omitted_word: 'This word was left out', added_word: 'An extra word was recited here', skipped_passage: 'A part was skipped, starting at this word' };
+const tlTok = t => !!t && !TL_MARK.test(t) && !t.includes('۝');
+const tlM = e => ({ c: e.errorClass, s: e.location.surah, a: e.location.ayah, w: e.location.word });
+function tlTokens(n) {   // the words of each verse of surah n, as the app shows them
+  if (TL.V && TL.V.n === n) return TL.V.t;
+  let v = []; try { v = JSON.parse(B.getSurah(n)); } catch (e) {}
+  TL.V = { n, v, t: v.map(([ar]) => String(ar).split(/\s+/).filter(tlTok)) }; return TL.V.t;
+}
+const tlWordAt = (n, a, w) => TL_ODD.has(n + ':' + a) ? tlWord({ surah: n, ayah: a, word: w }) : ((tlTokens(n)[a - 1] || [])[w - 1] || '');
+function tlRange(g, w) {
+  const s = TL.sn; if (!s || !w || TL_ODD.has(s.n + ':' + (g - s.start + 1))) return null;
+  let k = 0, cur = null, hit = null;
+  const end = () => { if (cur && tlTok(cur.t) && ++k === w) hit = cur; cur = null; };
+  for (const el of $$(`#rInner [data-g="${g}"], #rBook [data-g="${g}"]`)) {
+    const box = el.querySelector('.ar, .bv-ar') || el, tw = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+    let n;
+    while (!hit && (n = tw.nextNode())) {
+      if (n.parentElement.closest('.m-end, .bv-e')) { end(); continue; }
+      const d = n.data;
+      for (let i = 0; i < d.length && !hit; i++) {
+        if (/\s/.test(d[i])) end();
+        else { if (!cur) cur = { sn: n, so: i, t: '' }; cur.en = n; cur.eo = i + 1; cur.t += d[i]; }
+      }
+    }
+    if (!hit) end();
+    if (hit) break;
+  }
+  if (!hit) return null;
+  const r = document.createRange(); r.setStart(hit.sn, hit.so); r.setEnd(hit.en, hit.eo); return r;
+}
+function tlHL() {
+  if (!TL_HL) return;
+  const s = TL.sn, now = new Highlight(), sus = new Highlight(), err = new Highlight();
+  if (s) {
+    const add = (hl, a, w) => { const r = tlRange(s.start + a - 1, w); if (r) hl.add(r); return !!r; };
+    if (TL.s && TL.w) add(now, TL.w.ayah, TL.w.word);
+    if (!TL.res) Object.values(TL.marks).forEach(e => { if (e.state === 'suspected' && e.location.surah === s.n) add(sus, e.location.ayah, e.location.word); });
+    tlList().forEach(m => { if (add(err, m.a, m.w)) $$(`#rInner [data-g="${s.start + m.a - 1}"], #rBook [data-g="${s.start + m.a - 1}"]`).forEach(x => x.classList.add('tl-word')); });
+  }
+  CSS.highlights.set('tl-now', now); CSS.highlights.set('tl-sus', sus); CSS.highlights.set('tl-err', err);
+}
+const tlList = () => TL.res ? TL.res.m : TL.sn ? Object.values(TL.marks).filter(e => e.state === 'confirmed').map(tlM).filter(m => m.s === TL.sn.n) : [];
+
+function tlSheet(n, from) {
   if (TL.s) { tlStop(); return; }
-  const from = tlFrom();
-  tlScript().catch(() => {});   // load the code now so the mic can open inside the tap
+  const cur = rSurah && $('#reader').classList.contains('on') ? rSurah : null;
+  n = n || (cur ? cur.n : locate(Q.pos)[0].n); from = from || (cur && cur.n === n ? tlFrom() : 1);
+  tlLoad().catch(() => {});   // the model loads while this sheet is open, so listening starts sooner
+  const m0 = QMETA[n - 1];
   openSheet(`<h3>Check my recitation</h3>
-    <div class="about" style="padding:0 0 12px">Recite aloud from <b>${esc(s.tr)} ${s.n}:${from}</b>, at your normal pace. Noor follows you word by word and marks a missed, wrong or extra word on its verse.</div>
-    <div class="tl-note">It listens on this phone only: nothing is recorded or sent. It checks the words, not tajweed or pronunciation, and isn't made for very fast recitation or children's voices.</div>
+    <div class="about" style="padding:0 0 10px">Recite aloud at your normal pace, from memory or from the page. Noor follows you word by word and marks each mistake on the word itself. Stop whenever you like for a review.</div>
+    <div class="tl-key" aria-hidden="true"><span><i style="background:color-mix(in srgb,var(--accent) 45%,transparent)"></i>Where you are</span><span><i style="background:rgba(232,163,61,.6)"></i>Checking</span><span><i style="background:rgba(224,82,90,.75)"></i>Mistake</span></div>
+    <div class="tl-field"><label>Surah<select class="name-in" id="tlS">${QMETA.map(m => `<option value="${m.n}" ${m.n === n ? 'selected' : ''}>${m.n}. ${esc(m.tr)}</option>`).join('')}</select></label>
+      <label style="flex:0 0 100px">From verse<input class="name-in" id="tlA" type="number" inputmode="numeric" min="1" max="${m0.count}" value="${Math.min(from, m0.count)}"></label></div>
+    <div class="tl-note">It listens on this device only: nothing is recorded or sent. It checks the words, not tajweed or pronunciation, and isn't made for very fast recitation or children's voices.</div>
     <button class="pill-btn primary" id="tlGo" style="width:100%;justify-content:center">${MI(TL_MIC)} Start listening</button>`);
+  $('#tlS').onchange = () => { const m = QMETA[$('#tlS').value - 1]; $('#tlA').max = m.count; $('#tlA').value = 1; };
   $('#tlGo').onclick = () => {
     haptic();
+    const m = QMETA[(+$('#tlS').value || 1) - 1], a = Math.max(1, Math.min(m.count, parseInt($('#tlA').value, 10) || 1));
     let prep = null; try { if (window.NoorTilawa) prep = NoorTilawa.prepareMicrophone(); } catch (e) {}
-    closeSheet(); tlStart(s, from, prep);
+    closeSheet(); TL.want = m.n; TL.state = 'load';
+    openReader(m.n, a);
+    tlStart(m, a, prep);
   };
 }
 async function tlStart(s, from, prep) {
   if (TL.s) return;
-  TL.state = 'load'; TL.pct = 0; tlBar('load'); tlClear();
+  TL.state = 'load'; TL.want = s.n; TL.pct = 0; tlClear(); tlBar('load');
   let t;
   try { t = await tlLoad(); }
   catch (e) {
     if (prep) prep.release(); TL.state = null; tlBar(null);
-    toast(e && e.name === 'ModelBudgetError' ? 'Not enough free memory on this phone for recitation checking' : "Couldn't start recitation checking. Please try again.");
+    toast(e && e.name === 'ModelBudgetError' ? 'Not enough free memory on this device for recitation checking' : "Couldn't start recitation checking. Please try again.");
     return;
   }
+  if (TL.ending) await TL.ending;
+  for (let i = 0; i < 60 && rSurah !== s && TL.state === 'load'; i++) await new Promise(ok => setTimeout(ok, 50));   // the reader may still be opening (tajweed data)
   if (rSurah !== s || TL.state !== 'load') { if (prep) prep.release(); return; }
   const sess = t.startMemorization({ surah: s.n, fromAyah: from, toAyah: s.count }, { confirm: { after: 'next-word' } });
-  TL.s = sess; TL.sn = s; TL.g = -1; TL.marks = {};
+  Object.assign(TL, { s: sess, sn: s, g: -1, marks: {}, from, w: null, far: null, res: null });
   sess.subscribe(e => { if (TL.s === sess) tlEvent(e, s); });
   try { TL.mic = await t.listen(sess, prep ? { prepared: prep } : undefined); }
   catch (e) {
@@ -4286,44 +4481,78 @@ async function tlStart(s, from, prep) {
 }
 function tlEvent(e, s) {
   if (e.type === 'position') {
-    const c = e.state === 'locked' && e.observed[0] && e.observed[0].word;
-    if (!c || c.surah !== s.n) return;
-    const g = s.start + c.ayah - 1; if (g === TL.g) return;
-    TL.g = g; $$('.tl-now').forEach(x => x.classList.remove('tl-now'));
-    const el = tlEl(g);
-    if (el) { el.classList.add('tl-now'); if (!BK.on) { const r = el.getBoundingClientRect(); if (r.top < 140 || r.bottom > innerHeight - 110) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
-    tlBar('on');
+    // Openings like the basmala or "al-hamdu lillah" occur in many places, so the tracker stays "ambiguous" for a few
+    // seconds before it locks. The passage is known, so follow its candidate inside the passage straight away.
+    const inP = w => !!w && w.surah === s.n && w.ayah >= TL.from;
+    const o = e.state === 'locked' ? e.observed[0] : e.state === 'ambiguous' ? e.observed.find(x => inP(x.word)) : null, c = o && o.word;
+    if (!inP(c) || (TL.w && TL.w.ayah === c.ayah && TL.w.word === c.word)) return;
+    TL.w = c;
+    if (!TL.far || c.ayah > TL.far.ayah || (c.ayah === TL.far.ayah && c.word > TL.far.word)) TL.far = c;
+    const g = s.start + c.ayah - 1;
+    if (g !== TL.g) {
+      TL.g = g; $$('.tl-now').forEach(x => x.classList.remove('tl-now'));
+      const el = tlEl(g);
+      if (el) { el.classList.add('tl-now'); if (!BK.on) { const r = el.getBoundingClientRect(); if (r.top < 140 || r.bottom > innerHeight - 110) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
+    }
+    tlHL(); tlBar('on');
   } else if (e.type === 'checker') {
-    if (e.state === 'confirmed') { TL.marks[e.id] = e; haptic(); } else delete TL.marks[e.id];
-    tlPaint(Object.values(TL.marks)); tlBar('on');
+    if (e.state === 'confirmed' || e.state === 'suspected') {
+      const was = TL.marks[e.id]; TL.marks[e.id] = e;
+      if (e.state === 'confirmed' && (!was || was.state !== 'confirmed')) {
+        haptic();
+        const w = tlWordAt(s.n, e.location.ayah, e.location.word);
+        $('#tlSay').textContent = `${TL_ERR[e.errorClass] || 'Mistake'} in verse ${e.location.ayah}${w ? ': ' + w : ''}`;
+      }
+    } else delete TL.marks[e.id];
+    tlPaint(); tlBar('on');
   }
 }
-function tlPaint(list) {
-  const s = TL.sn; if (!s) return;
-  $$('.tl-err').forEach(x => { x.classList.remove('tl-err'); x.removeAttribute('data-tl'); });
-  const n = {}; list.forEach(m => { if (m.location.surah === s.n) { const g = s.start + m.location.ayah - 1; n[g] = (n[g] || 0) + 1; } });
-  Object.entries(n).forEach(([g, k]) => { const el = tlEl(+g); if (el) { el.classList.add('tl-err'); el.dataset.tl = k; } });
+function tlPaint() {
+  const s = TL.sn;
+  $$('.tl-err').forEach(x => { x.classList.remove('tl-err', 'tl-word'); x.removeAttribute('data-tl'); });
+  if (s) {
+    const n = {}; tlList().forEach(m => { const g = s.start + m.a - 1; n[g] = (n[g] || 0) + 1; });
+    Object.entries(n).forEach(([g, k]) => $$(`#rInner [data-g="${g}"], #rBook [data-g="${g}"]`).forEach(el => { el.classList.add('tl-err'); el.dataset.tl = k; }));
+  }
+  tlHL();
 }
-function tlClear() { $$('.tl-now').forEach(x => x.classList.remove('tl-now')); TL.marks = {}; TL.last = null; tlPaint([]); }
+function tlClear() { $$('.tl-now').forEach(x => x.classList.remove('tl-now')); TL.marks = {}; TL.res = null; TL.w = null; tlPaint(); }
 async function tlStop() {
   const s = TL.s, m = TL.mic; if (!s) return;
   TL.mic = null; TL.state = 'stopping'; tlBar('stopping');
-  try { if (m) await m.stop(); else await s.end(); } catch (e) {}
-  TL.last = s.mistakes().slice().sort((a, b) => a.location.ayah - b.location.ayah || a.location.word - b.location.word);
-  TL.s = null; TL.state = 'done'; $$('.tl-now').forEach(x => x.classList.remove('tl-now'));
-  tlPaint(TL.last); tlBar('done'); updateReaderBar();
+  TL.ending = (m ? m.stop() : s.end()).catch(() => {}); await TL.ending; TL.ending = null;
+  const sn = TL.sn, far = TL.far;
+  TL.res = { n: sn.n, from: TL.from, to: far ? Math.max(TL.from, far.ayah) : TL.from, far: far ? [far.ayah, far.word] : null, at: Date.now(),
+    m: s.mistakes().map(tlM).filter(x => x.s === sn.n).sort((a, b) => a.a - b.a || a.w - b.w) };
+  if (far) { set.tlLast = TL.res; saveSet(); pracRender(); }
+  TL.s = null; TL.w = null; TL.state = 'done'; $$('.tl-now').forEach(x => x.classList.remove('tl-now'));
+  tlPaint(); tlBar('done'); updateReaderBar();
+  if (far) tlReview();
 }
-function tlEnd() { if (TL.s) { const s = TL.s, m = TL.mic; TL.s = TL.mic = null; (m ? m.stop() : s.end()).catch(() => {}); } TL.state = null; tlClear(); tlBar(null); }
+// One session at a time on the shared model: a new one waits until the last has finished (ONNX Runtime fails otherwise)
+function tlEnd() { if (TL.s) { const s = TL.s, m = TL.mic; TL.s = TL.mic = null; TL.ending = (m ? m.stop() : s.end()).catch(() => {}).then(() => { TL.ending = null; }); } TL.state = null; tlClear(); tlBar(null); }
 const tlCount = n => n ? `${n} ${n === 1 ? 'mistake' : 'mistakes'}` : 'No mistakes so far';
+function tlWords(r) {   // words recited: from the first declared verse to the furthest word Noor followed
+  if (!r.far) return 0; const t = tlTokens(r.n); let k = 0;
+  for (let a = r.from; a < r.far[0]; a++) k += (t[a - 1] || []).length;
+  return Math.max(0, k + (r.far[0] >= r.from ? r.far[1] : 0));
+}
 function tlBar(mode) {
   const b = $('#tlBar'); if (!b) return;
   if (!mode) { b.hidden = true; b.innerHTML = ''; return; }
   b.hidden = false;
-  const s = TL.sn || rSurah, ay = TL.g >= 0 && s ? TL.g - s.start + 1 : 0;
-  if (mode === 'load') b.innerHTML = `<span class="tl-dot wait"></span><div class="tl-t">Getting ready<small>${TL.pct ? Math.round(TL.pct * 100) + '%' : 'Loading on this phone'}</small></div><button class="pill-btn tl-x" data-tl="cancel" aria-label="Cancel">${MI('<path d="M6 6l12 12M18 6L6 18"/>')}</button>`;
-  else if (mode === 'on') b.innerHTML = `<span class="tl-dot"></span><div class="tl-t">${ay ? `Listening · ${s.n}:${ay}` : 'Listening: start reciting'}<small>${tlCount(Object.keys(TL.marks).length)}</small></div><button class="pill-btn primary" data-tl="stop">Stop</button>`;
+  const s = TL.sn || rSurah, ay = TL.g >= 0 && s ? TL.g - s.start + 1 : 0, X = MI('<path d="M6 6l12 12M18 6L6 18"/>');
+  if (mode === 'load') b.innerHTML = `<span class="tl-dot wait"></span><div class="tl-t">Getting ready<small>${TL.pct ? Math.round(TL.pct * 100) + '%' : 'Loading on this device'}</small></div><button class="pill-btn tl-x" data-tl="cancel" aria-label="Cancel">${X}</button>`;
+  else if (mode === 'on') {
+    const w = TL.w ? tlWordAt(s.n, TL.w.ayah, TL.w.word) : '';
+    b.innerHTML = `<span class="tl-dot"></span><div class="tl-t">${ay ? `Listening · ${s.n}:${ay}` : 'Listening: start reciting'}${w ? `<span class="tl-live" dir="rtl" lang="ar">${esc(w)}</span>` : ''}<small>${tlCount(tlList().length)}</small></div><button class="pill-btn primary" data-tl="stop">Stop</button>`;
+  }
   else if (mode === 'stopping') b.innerHTML = `<span class="tl-dot wait"></span><div class="tl-t">Checking the last words…</div>`;
-  else if (mode === 'done') { const n = TL.last.length; b.innerHTML = `<div class="tl-t">${n ? `${n} ${n === 1 ? 'mistake' : 'mistakes'} to review` : 'No mistakes. Masha\'Allah!'}<small>Recitation check finished</small></div>${n ? '<button class="pill-btn primary" data-tl="review">Review</button>' : ''}<button class="pill-btn tl-x" data-tl="close" aria-label="Close">${MI('<path d="M6 6l12 12M18 6L6 18"/>')}</button>`; }
+  else if (mode === 'done') {
+    const r = TL.res; if (!r) { tlBar(null); return; }
+    const n = r.m.length;
+    b.innerHTML = `<div class="tl-t">${!r.far ? 'No recitation was heard' : n ? `${n} ${n === 1 ? 'mistake' : 'mistakes'} to review` : 'No mistakes. Masha\'Allah!'}<small>${r.far ? `${tlWords(r)} words checked · verses ${r.from}–${r.to}` : 'Check the microphone and recite a little louder'}</small></div>${r.far ? '<button class="pill-btn primary" data-tl="review">Review</button>' : ''}<button class="pill-btn tl-x" data-tl="close" aria-label="Close">${X}</button>`;
+  }
 }
 function tlWord(l) {   // the Arabic word Tilawa means, from its reference (Tanzil Uthmani)
   try {
@@ -4331,16 +4560,42 @@ function tlWord(l) {   // the Arabic word Tilawa means, from its reference (Tanz
     const w = TL.words && TL.words[l.surah + ':' + l.ayah]; return w ? w[l.word - 1] || '' : '';
   } catch (e) { return ''; }
 }
+/* The review: what was covered, then each verse with a mistake, its words marked in place, what each mark means,
+   and buttons to hear the verse, go to it, or recite again from it. */
 function tlReview() {
-  const list = TL.last || []; if (!list.length) return;
-  openSheet(`<h3>Your recitation</h3><div class="about" style="padding:0 0 10px">Tap a mistake to go to its verse.</div>
-    <div class="tl-list">${list.map((m, i) => { const w = tlWord(m.location); return `<button data-tli="${i}">${w ? `<span class="tl-w" dir="rtl">${esc(w)}</span>` : ''}<span class="tl-k"><b>${esc(TL_ERR[m.errorClass] || 'Check this word')}</b><small>Verse ${m.location.surah}:${m.location.ayah}, word ${m.location.word}</small></span></button>`; }).join('')}</div>
-    <div class="actions"><button class="pill-btn" id="tlAgain" style="flex:1;justify-content:center">Recite again</button></div>`);
-  $('.tl-list').onclick = e => { const x = e.target.closest('[data-tli]'); if (!x) return; haptic(); const m = list[+x.dataset.tli]; closeSheet(); const el = tlEl(TL.sn.start + m.location.ayah - 1); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
-  $('#tlAgain').onclick = () => { haptic(); closeSheet(); tlBar(null); TL.state = null; tlClear(); setTimeout(tlSheet, 250); };
+  const r = TL.res; if (!r) return;
+  const m0 = QMETA[r.n - 1], T = tlTokens(r.n), V = TL.V.v, by = {};
+  r.m.forEach(m => (by[m.a] = by[m.a] || []).push(Object.assign({}, m)));
+  let num = 0;
+  const verses = Object.keys(by).map(Number).sort((a, b) => a - b).map(a => {
+    const ms = by[a], odd = TL_ODD.has(r.n + ':' + a), ar = String((V[a - 1] || [])[0] || ''), idx = {};
+    ms.forEach(m => { m.k = ++num; if (!idx[m.w]) idx[m.w] = []; idx[m.w].push(m.k); });
+    let k = 0;
+    const text = odd ? esc(ar) : ar.split(/(\s+)/).map(t => { if (/^\s*$/.test(t) || !tlTok(t)) return esc(t); k++; return idx[k] ? `<mark>${esc(t)}<sup>${idx[k].join(',')}</sup></mark>` : esc(t); }).join('');
+    const items = ms.map(m => { const w = odd ? tlWord({ surah: r.n, ayah: a, word: m.w }) : (T[a - 1] || [])[m.w - 1] || '';
+      return `<div class="tl-mi"><span class="n" aria-hidden="true">${m.k}</span><div><b>${esc(TL_ERR[m.c] || 'Check this word')}</b>${w ? `<span class="w" dir="rtl" lang="ar">${esc(w)}</span>` : ''}<small>${esc(TL_SAY[m.c] || 'Noor flagged this word')}${odd ? '' : ` (word ${m.w})`}</small></div></div>`; }).join('');
+    return `<section class="tl-v"><h4>Verse ${r.n}:${a}</h4><div class="tl-ar" dir="rtl" lang="ar">${text}</div>${items}
+      <div class="tl-va"><button class="pill-btn" data-tlp="${a}">${AIC.play}Listen</button><button class="pill-btn" data-tlg="${a}">Go to verse</button><button class="pill-btn" data-tlr="${a}">Recite from here</button></div></section>`;
+  }).join('');
+  const n = r.m.length, words = tlWords(r);
+  openSheet(`<h3>Your recitation</h3><div class="about" style="padding:0 0 10px">${esc(m0.tr)} · ${new Date(r.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}</div>
+    <div class="tl-sum"><div><b>${n}</b><small>${n === 1 ? 'mistake' : 'mistakes'}</small></div><div><b>${words}</b><small>words checked</small></div><div><b>${r.from}–${r.to}</b><small>verses</small></div></div>
+    ${n ? verses : `<div class="tl-ok">No mistakes. Masha'Allah!</div>`}
+    <div class="tl-note" style="margin-top:4px">Noor checks the words only. A mark can now and then be wrong, especially with background noise; listen to the verse to be sure.</div>
+    <div class="actions"><button class="pill-btn" id="tlDone" style="flex:1;justify-content:center">Done</button><button class="pill-btn primary" id="tlAgain" style="flex:1;justify-content:center">Recite again</button></div>`);
+  const go = a => { const el = tlEl(m0.start + a - 1); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+  $$('[data-tlp],[data-tlg],[data-tlr]').forEach(b => b.onclick = () => {
+    haptic(); const a = +(b.dataset.tlp || b.dataset.tlg || b.dataset.tlr);
+    if (b.dataset.tlp) { playFrom(r.n, a, a, a); return; }
+    closeSheet();
+    if (b.dataset.tlg) { if (!rSurah || rSurah.n !== r.n) openReader(r.n, a); else go(a); }
+    else setTimeout(() => tlSheet(r.n, a), 250);
+  });
+  $('#tlDone').onclick = () => { haptic(); closeSheet(); };
+  $('#tlAgain').onclick = () => { haptic(); closeSheet(); tlBar(null); TL.state = null; tlClear(); setTimeout(() => tlSheet(r.n, r.from), 250); };
 }
 document.addEventListener('click', e => {
-  const r = e.target.closest('#rRecite'); if (r) { haptic(); tlSheet(); return; }
+  const rr = e.target.closest('#rRecite'); if (rr) { haptic(); tlSheet(); return; }
   const b = e.target.closest('#tlBar [data-tl]'); if (!b) return; haptic();
   const a = b.dataset.tl;
   if (a === 'stop') tlStop(); else if (a === 'review') tlReview(); else { TL.state = null; tlEnd(); }
@@ -4923,7 +5178,7 @@ function renderLsList() {
   const q = ($('#lsq').value || '').trim().toLowerCase();
   try { lsCache = JSON.parse(B.audioCacheInfo(curRid())); } catch (e) { lsCache = { surahs: [] }; }
   const saved = new Set(lsCache.surahs || []);
-  $('#lsList').innerHTML = QMETA.filter(s => !q || String(s.n) === q || s.tr.toLowerCase().includes(q) || s.en.toLowerCase().includes(q) || s.ar.includes(q)).map(s => {
+  $('#lsList').innerHTML = QMETA.filter(s => !q || String(s.n) === q || s.tr.toLowerCase().includes(q) || fzSurah(s, q) || s.en.toLowerCase().includes(q) || s.ar.includes(q)).map(s => {
     const cur = AU.active && AU.s === s.n, pl = cur && isPlayingNow();
     return `<div class="glass list-card ls-row" data-ls="${s.n}"><div class="star">${starSvg(cur ? 'var(--accent)' : 'none', cur ? 'var(--accent)' : 'var(--text-3)')}<span style="position:relative;${cur ? 'color:#fff' : ''}">${s.n}</span></div>
       <div class="nm"><b>${esc(s.tr)}</b>${saved.has(s.n) ? '<span class="dl-badge">SAVED</span>' : ''}<small>${esc(s.en)} · ${s.count} verses</small>${(() => { const h = heardCount(s.start, s.start + s.count), fr = h / s.count; return h ? `<div class="ls-h"><span class="bar"><i style="${barStyle(fr)}"></i></span><span class="ls-hp ${fr >= 1 ? 'done' : ''}">${fr >= 1 ? '✓ Listened' : Math.floor(fr * 100) + '%'}</span></div>` : ''; })()}</div>
@@ -6061,6 +6316,55 @@ $('#userName').addEventListener('change', e => { set.name = e.target.value.trim(
 
 /* ---------- search everything: the app's own data first, online only when nothing is found ---------- */
 let QALL = null, gTimer = null, gSeq = 0, gLastOnline = '';
+/* Close-word search. A query word found in the text as typed matches as before. A word that appears nowhere in
+   what is being searched (a typo, another spelling, another form of the word) stands for the words of the text
+   that are a letter or two away: "pateince" finds patience, "mercyful" merciful, "forgivness" forgiveness,
+   "moosa" Musa; in Arabic, a missing or wrong letter. A surah name also matches its usual spellings ("yaseen",
+   "rehman", "baqra"). */
+function fzSplit(t) { return String(t).split(/[^\p{L}\p{M}\p{N}']+/u); }
+function fzT(w) { return w.replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/ou/g, 'u').replace(/(.)\1/g, '$1'); }
+function fzStem(w) { w = fzT(w); return w.length > 5 ? w.replace(/(ings?|edly|ed|es|ers?|ful|ness|ly|s)$/, '') : w.length > 3 ? w.replace(/s$/, '') : w; }
+function fzLev(a, b, k) {   // edit distance, or k + 1 as soon as it is over k
+  if (Math.abs(a.length - b.length) > k) return k + 1;
+  let p = []; for (let j = 0; j <= b.length; j++) p[j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    const c = [i]; let lo = i;
+    for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (c[j] < lo) lo = c[j]; }
+    if (lo > k) return k + 1; p = c;
+  }
+  return p[b.length];
+}
+function fzNear(q, t) {   // q: a query word that isn't in the text; t: a word of the text
+  if (q.length < 4 || t.length < 3) return false;
+  const a = fzStem(q), b = fzStem(t);
+  if (a === b) return true;
+  const ar = /[؀-ۿ]/.test(a), k = !ar && a.length >= 7 ? 2 : 1;
+  if (!ar && a[0] !== b[0]) return false;   // a typo seldom hits the first letter; this keeps "baqra" from finding "aqra"
+  if (a.length < 6 && a.length === b.length && fzLev(a, b, 1) <= 1) return false;   // short words: a swapped letter ("must" for "musa") is another word, not a typo
+  return fzLev(a, b, k) <= k || (a.length === b.length && [...a].sort().join('') === [...b].sort().join('') && fzLev(a, b, 2) <= 2);
+}
+const FZV = new Map();
+function fzVocab(key, texts) {   // the words of what is searched, once per key (null: not kept)
+  if (key && FZV.has(key)) return FZV.get(key);
+  const v = new Set(); for (const t of texts()) for (const w of fzSplit(t)) if (w.length >= 3) v.add(w);
+  if (key) FZV.set(key, v); return v;
+}
+function fzMatcher(words, vocab) {   // m(text): every word is in the text, as typed or as a close word
+  const exp = words.map(w => {
+    for (const t of vocab) if (t.includes(w)) return null;
+    const s = new Set(); if (w.length >= 4) for (const t of vocab) if (fzNear(w, t)) s.add(t);
+    return s;
+  });
+  const m = text => exp.every((s, i) => s ? s.size > 0 && fzSplit(text).some(t => s.has(t)) : text.includes(words[i]));
+  m.fuzzy = exp.some(s => s && s.size); m.near = [].concat(...exp.map(s => s ? [...s].slice(0, 12) : [])); return m;
+}
+function fzName(x) { return fzT(String(x).toLowerCase().replace(/[^a-z]/g, '')).replace(/^(al|an|ar|as|ad|at|az|ash)(?=[a-z]{3})/, '').replace(/h$/, ''); }
+function fzSurah(m, q) {
+  const a = fzName(q); if (a.length < 3 || /\d/.test(q)) return false;
+  const b = fzName(m.tr); if (b.includes(a)) return true;
+  if (a.length < 4) return false;
+  return fzLev(a, b, a.length >= 6 ? 2 : 1) <= (a.length >= 6 ? 2 : 1);
+}
 const arNorm = t => String(t).normalize('NFKD').replace(/[ً-ٰٟۖ-ۭـ]/g, '').replace(/[ٱأإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
 function loadAllQuran() {
   if (QALL) return QALL;
@@ -6078,7 +6382,9 @@ const FEATURES = [
   ['Prayer tracker & calendar', 'Log prayers, see streaks and the month', 'prayer prayers salah salat namaz fajr dhuhr asr maghrib isha calendar streak tracker jamaah', () => go('tracker')],
   ['Listen to the Qur\'an', 'Reciters, repeat, speed, sleep timer', 'listen audio recitation reciter play husary minshawi sudais balushi alafasy repeat memorise memorize sleep timer', () => go('listen')],
   ['Read the Qur\'an', 'All 114 surahs with your progress', 'read reader quran progress khatm surah', () => go('read')],
-  ['Tafsir Ibn Kathir', 'Read or listen to the tafsir of any verse', 'tafsir tafseer tafsiir ibn kathir kaseer katheer explanation commentary meaning listen audio read aloud', () => go('read')],
+  ['Tafsir Ibn Kathir', 'Read or listen to the tafsir of any verse', 'tafsir tafseer tafsiir ibn kathir kaseer katheer explanation commentary meaning listen audio read aloud', () => { const [s, a] = locate(Q.pos), g = Q.pos; openReader(s.n, a); setTimeout(() => tfOpen(g), 380); }],
+  ['Check my recitation', 'Recite and Noor marks a missed, wrong or extra word', 'recite recitation check mistakes mistake memorise memorize memorisation hifz hifdh tilawa tilawah microphone mic test revise revision', () => tlSheet()],
+  ['Move to another phone', 'Back up your progress and restore it on a new phone', 'backup back up restore transfer move new phone export import sync iphone ios android web progress', () => goSettings('#xfer')],
   ['In Times Of…', 'Verses and hadith for how you feel', 'feel feeling emotion help anxious sad depressed grief stress anger', () => go('times')],
   ['My reminders', 'Your own reminders for the widget', 'reminder reminders note notes my mine', () => go('mine')],
   ['Library', 'Saved verses and hadith', 'library saved favourites favorites bookmarks', () => go('library')],
@@ -6116,30 +6422,44 @@ function runSearch(now) {
     return;
   }
   const ql = q.toLowerCase(), words = gWords(q), isAr = /[؀-ۿ]/.test(q);
+  const fzOf = (key, texts) => fzMatcher(words, fzVocab(key, texts));
+  let near = [];
+  const use = m => { near = near.concat(m.near); return m; };
   const has = t => words.length > 0 && words.every(w => t.includes(w));
   gHits = { verses: [], hadith: [], topics: [], surahs: [], rems: [], feats: [] };
   const ref = q.match(/^(\d{1,3})\s*[:.]\s*(\d{1,3})$/);
   const all = loadAllQuran();
   if (ref) { const v = all.find(x => x.s === +ref[1] && x.a === +ref[2]); if (v) gHits.verses.push(v); }
-  gHits.feats = FEATURES.map((f, i) => [f, i]).filter(([f]) => has((f[0] + ' ' + f[2]).toLowerCase()));
-  gHits.topics = loadTimes().topics.filter(t => tMatches(t, ql));
+  { const m = use(fzMatcher(words, fzVocab(null, () => FEATURES.map(f => (f[0] + ' ' + f[2]).toLowerCase()))));
+    gHits.feats = words.length ? FEATURES.map((f, i) => [f, i]).filter(([f]) => m((f[0] + ' ' + f[2]).toLowerCase())) : []; }
+  { const T = loadTimes().topics, hay = t => (t.t + ' ' + t.kw + ' ' + t.d + ' ' + t.ar).toLowerCase(), m = use(fzMatcher(words, fzVocab('topics', () => T.map(hay))));
+    gHits.topics = T.filter(t => tMatches(t, ql) || (words.length && m(hay(t)))); }
   const sq = ql.replace(/[^a-z0-9]/g, '');
-  gHits.surahs = QMETA.filter(m => String(m.n) === q || (sq.length >= 3 && m.tr.toLowerCase().replace(/[^a-z0-9]/g, '').includes(sq)) || (q.length >= 3 && m.en.toLowerCase().includes(ql)) || (isAr && arNorm(m.ar).includes(arNorm(q))));
+  gHits.surahs = QMETA.filter(m => String(m.n) === q || fzSurah(m, q) || (sq.length >= 3 && m.tr.toLowerCase().replace(/[^a-z0-9]/g, '').includes(sq)) || (q.length >= 3 && m.en.toLowerCase().includes(ql)) || (isAr && arNorm(m.ar).includes(arNorm(q))));
   if (/kursi/i.test(q)) gHits.verses.push(all.find(x => x.s === 2 && x.a === 255));
-  if (!ref) for (const v of all) { if (isAr ? v.arN.includes(arNorm(q)) : has(v.enL)) gHits.verses.push(v); }
+  if (!ref) {
+    const qa = arNorm(q), aw = qa.split(/\s+/).filter(w => w.length >= 2);
+    const m = use(isAr ? fzMatcher(aw, fzVocab('qar', () => all.map(v => v.arN))) : fzMatcher(words, fzVocab('qen', () => all.map(v => v.enL))));
+    for (const v of all) { if (isAr ? (v.arN.includes(qa) || (aw.length && m(v.arN))) : (words.length && m(v.enL))) gHits.verses.push(v); }
+  }
   const seen = new Set();
-  CARDS.forEach((c, i) => { if (c.type === 'hadith' && has(c.en.toLowerCase()) && !seen.has(c.ref)) { seen.add(c.ref); gHits.hadith.push({ en: c.en, ref: c.ref, i }); } });
-  for (const t of loadTimes().topics) for (const it of t.items) if (it.k === 'h' && !seen.has(it.ref) && has(it.en.toLowerCase())) { seen.add(it.ref); gHits.hadith.push({ en: it.en, ref: it.ref, url: it.url }); }
-  gHits.rems = rems.map((r, i) => [r, i]).filter(([r]) => has((r.text + ' ' + (r.note || '')).toLowerCase()));
+  { const hm = use(fzMatcher(words, fzVocab('hadith', () => CARDS.filter(c => c.type === 'hadith').map(c => c.en.toLowerCase()).concat(...loadTimes().topics.map(t => t.items.filter(it => it.k === 'h').map(it => it.en.toLowerCase()))))));
+    const hh = t => words.length > 0 && hm(t);
+    CARDS.forEach((c, i) => { if (c.type === 'hadith' && hh(c.en.toLowerCase()) && !seen.has(c.ref)) { seen.add(c.ref); gHits.hadith.push({ en: c.en, ref: c.ref, i }); } });
+    for (const t of loadTimes().topics) for (const it of t.items) if (it.k === 'h' && !seen.has(it.ref) && hh(it.en.toLowerCase())) { seen.add(it.ref); gHits.hadith.push({ en: it.en, ref: it.ref, url: it.url }); } }
+  { const rt = r => (r.text + ' ' + (r.note || '')).toLowerCase(), m = use(fzMatcher(words, fzVocab(null, () => rems.map(rt))));
+    gHits.rems = words.length ? rems.map((r, i) => [r, i]).filter(([r]) => m(rt(r))) : []; }
+  near = [...new Set(near)]; const hw = words.concat(near);
   const total = gHits.verses.length + gHits.hadith.length + gHits.topics.length + gHits.surahs.length + gHits.rems.length + gHits.feats.length;
   const sec = (title, n, body) => n ? `<div class="sr-sec">${title}<span>${n > 25 ? 'first 25 of ' + n : n}</span></div>${body}` : '';
   let html = '';
   html += sec('In the app', gHits.feats.length, gHits.feats.map(([f, i]) => `<button class="glass sr" data-gf="${i}"><b>${esc(f[0])}</b><small>${esc(f[1])}</small></button>`).join(''));
   html += sec('Feelings', gHits.topics.length, gHits.topics.slice(0, 25).map(t => `<button class="glass sr" data-gt="${t.id}"><b>${esc(t.t)}</b><small>${esc(t.d)}</small></button>`).join(''));
   html += sec('Surahs', gHits.surahs.length, gHits.surahs.slice(0, 25).map(m => `<button class="glass sr" data-gs="${m.n}"><b>${m.n}. ${esc(m.tr)}</b><small>${esc(m.en)} · ${m.count} verses</small></button>`).join(''));
-  html += sec("Qur'an", gHits.verses.length, gHits.verses.slice(0, 25).map(v => `<button class="glass sr k-quran" data-gv="${v.s}:${v.a}"><b>${esc(QMETA[v.s - 1].tr)} ${v.s}:${v.a}</b><small>${hlText(v.en, words, 220)}</small></button>`).join(''));
-  html += sec('Hadith', gHits.hadith.length, gHits.hadith.slice(0, 25).map((h, k) => `<button class="glass sr k-hadith" data-gh="${k}"><b>${esc(h.ref)}</b><small>${hlText(h.en, words, 220)}</small></button>`).join(''));
-  html += sec('My reminders', gHits.rems.length, gHits.rems.map(([r, i]) => `<button class="glass sr k-mine" data-gr="${i}"><b>${hlText(r.text, words)}</b>${r.note ? `<small>${esc(r.note)}</small>` : ''}</button>`).join(''));
+  html += sec("Qur'an", gHits.verses.length, gHits.verses.slice(0, 25).map(v => `<button class="glass sr k-quran" data-gv="${v.s}:${v.a}"><b>${esc(QMETA[v.s - 1].tr)} ${v.s}:${v.a}</b><small>${hlText(v.en, hw, 220)}</small></button>`).join(''));
+  html += sec('Hadith', gHits.hadith.length, gHits.hadith.slice(0, 25).map((h, k) => `<button class="glass sr k-hadith" data-gh="${k}"><b>${esc(h.ref)}</b><small>${hlText(h.en, hw, 220)}</small></button>`).join(''));
+  html += sec('My reminders', gHits.rems.length, gHits.rems.map(([r, i]) => `<button class="glass sr k-mine" data-gr="${i}"><b>${hlText(r.text, hw)}</b>${r.note ? `<small>${esc(r.note)}</small>` : ''}</button>`).join(''));
+  if (total && near.length) html = `<div class="sr-note fz-note">Including close matches: ${near.slice(0, 6).map(esc).join(', ')}${near.length > 6 ? '…' : ''}</div>` + html;
   if (!total) html = `<div class="glass empty" style="margin-top:12px"><b>Nothing in the app for “${esc(q)}”</b>Looking through all of Sahih al-Bukhari and Sahih Muslim…</div>`;
   const ready = (() => { try { return B.hadithSearchReady(); } catch (e) { return false; } })();
   html += `<div id="gOnline">${total && words.length ? `<div class="glass sr-online"><div style="font-weight:650;margin-bottom:4px">Looking for more hadith?</div><div class="about" style="padding:0 0 10px">Search all of Sahih al-Bukhari and Sahih Muslim${ready || hcMeta('bukhari').count ? '' : ' (a one-time 9 MB download)'}.</div><button class="pill-btn" data-gonline>Search Bukhari &amp; Muslim</button></div>` : ''}</div>`;
@@ -7896,6 +8216,10 @@ function srRenderList() {
     if (/^\d+$/.test(q) && meta && meta.ref) meta.ref.forEach((r, c) => r.forEach((x, i) => { const s = String(x).split('–'); if (s.includes(q) || (s.length === 2 && +q >= +s[0] && +q <= +s[1])) out.push([c, i, d[c][2][i]]); }));
     d.forEach((ch, c) => { if (srNorm(ch[0]).includes(n)) out.push([c, -1, ch[0]]); });
     for (let c = 0; c < d.length && !more; c++) d[c][2].forEach((t, i) => { if (more) return; if (srNorm(t).includes(n)) { if (out.length >= 60) more = true; else out.push([c, i, t]); } });
+    if (!out.length) {   // nothing word for word: close words (a typo, another spelling)
+      const m = fzMatcher(n.split(/\s+/).filter(w => w.length >= 2), fzVocab('sr-' + id, () => d.flatMap(ch => ch[2].map(srNorm))));
+      if (m.fuzzy) for (let c = 0; c < d.length && !more; c++) d[c][2].forEach((t, i) => { if (more) return; if (m(srNorm(t))) { if (out.length >= 60) more = true; else out.push([c, i, t]); } });
+    }
     el.innerHTML = out.length ? out.map(([c, i, t]) => { const r = i >= 0 ? srRefOf(id, c, i) : null;
       return `<button class="glass sr-res" data-srgo="${c}:${Math.max(0, i)}:1"><small>Chapter ${c + 1} · ${srTxt(b, d[c][0])}${r != null ? ' · ' + esc(srRefLabel(b, r)) : ''}</small>${i >= 0 ? `<span>${srTxt(b, srSnip(t, q))}</span>` : ''}</button>`; }).join('') + (more ? '<div class="sr-note">Showing the first 60 matches. Add another word to narrow it down.</div>' : '')
       : `<div class="glass empty"><b>Nothing found in this book</b></div>`;
@@ -8906,6 +9230,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) srSy
    as the fallback); on the web, the browser's voices. The Arabic quotations stay on screen and are
    not read out. "Next verse" carries on through the surah and beyond, like the Qur'an player. */
 const TF = { open: false, g: -1, key: '', raw: '', blocks: null, on: false, playing: false, k: 0, items: [], texts: [], sid: 0, wantPlay: false, voicesOpen: false };
+const TF_SIZES = [14.5, 16.5, 18.5, 21], tfSize = () => TF_SIZES.includes(set.tfSize) ? set.tfSize : 14.5;
 const TF_RATES = [0.5, 0.8, 1, 1.15, 1.3, 1.5];
 const TF_SAMPLE = 'In the name of Allah, the Most Merciful. This is how the tafsir will sound in this voice.';
 const tfG0 = () => QMETA[0].start, tfG1 = () => QMETA[113].start + QMETA[113].count - 1;
@@ -9205,6 +9530,7 @@ function tfBarUI() {
   const ready = !!(TF.blocks && TF.blocks.length) && TV.ok(), auto = set.tfAuto !== false, rate = set.tfRate || 0.8;
   el.innerHTML = `<button class="pill-btn primary" id="tfPlay" ${ready ? '' : 'disabled'}>${TF.on && TF.playing ? AIC.pause + 'Pause' : AIC.play + (TF.on ? 'Resume' : 'Listen')}</button>
     <button class="pill-btn" id="tfRate" aria-label="Reading speed">${rate}×</button>
+    <button class="pill-btn" id="tfSize" aria-label="Text size: ${TF_SIZES.indexOf(tfSize()) + 1} of ${TF_SIZES.length}">Aa<small style="font-size:11px;opacity:.7;margin-left:3px">${TF_SIZES.indexOf(tfSize()) + 1}/${TF_SIZES.length}</small></button>
     <button class="pill-btn ${TF.voicesOpen ? 'on' : ''}" id="tfVoice" aria-expanded="${TF.voicesOpen}">${AIC.person}Voice</button>
     <button class="pill-btn ${auto ? 'on' : ''}" id="tfAuto" aria-pressed="${auto}" aria-label="Carry on to the next verse">${auto ? '✓ ' : ''}Next verse</button>
     <span class="grow"></span>
@@ -9216,6 +9542,8 @@ function tfBarUI() {
     else if (TF.playing) { TF.playing = false; tfHalt(); tfUI(); }
     else { TF.offline = false; tfSpeakFrom(TF.k); }
   };
+  { const sh = $('.tf-sheet'); if (sh) sh.style.setProperty('--tf-size', tfSize() + 'px'); }
+  $('#tfSize').onclick = () => { haptic(); set.tfSize = TF_SIZES[(TF_SIZES.indexOf(tfSize()) + 1) % TF_SIZES.length]; saveSet(); tfBarUI(); };
   $('#tfRate').onclick = () => { haptic(); set.tfRate = TF_RATES[(TF_RATES.indexOf(rate) + 1) % TF_RATES.length]; saveSet(); if (TF.on && TF.playing) tfSpeakFrom(TF.k); else tfBarUI(); };
   $('#tfVoice').onclick = () => { haptic(); TF.voicesOpen = !TF.voicesOpen; tfBarUI(); if (TF.voicesOpen && !TV.list) { tfVoicesUI(); TV.load(tfVoicesUI); } else tfVoicesUI(); };
   $('#tfAuto').onclick = () => { haptic(); set.tfAuto = !auto; saveSet(); tfBarUI(); };
