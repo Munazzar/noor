@@ -1182,10 +1182,19 @@ select.name-in option{color:#111}
 .r-recite b{font-size:12.5px;font-weight:700}
 .tl-live{font-family:"Amiri Quran",serif;font-size:19px;line-height:1;margin-left:10px;color:var(--text)}
 ::highlight(tl-now){background-color:color-mix(in srgb,var(--accent) 30%,transparent)}
-::highlight(tl-sus){background-color:rgba(232,163,61,.38)}
-::highlight(tl-err){background-color:rgba(224,82,90,.3);color:#ff7a81}
-:root.light ::highlight(tl-err){background-color:rgba(214,58,68,.16);color:#c12d38}
-:root.light ::highlight(tl-sus){background-color:rgba(232,150,30,.26)}
+/* a word being checked: grey, dotted. Then one colour per kind of mistake: red wrong, orange missed, violet extra, blue skipped */
+::highlight(tl-sus){background-color:rgba(150,160,180,.2);text-decoration:underline dotted 2px rgba(170,180,200,.95)}
+::highlight(tl-wrong){background-color:rgba(224,82,90,.26);color:#ff7d84;text-decoration:underline wavy 1.5px #e0525a}
+::highlight(tl-miss){background-color:rgba(240,165,58,.26);color:#ffb54f;text-decoration:underline solid 2px #f0a53a}
+::highlight(tl-extra){background-color:rgba(168,121,240,.28);color:#c6a6ff;text-decoration:underline solid 2px #a879f0}
+::highlight(tl-skip){background-color:rgba(78,163,255,.24);color:#85c1ff;text-decoration:underline double 2px #4ea3ff}
+:root.light ::highlight(tl-sus){background-color:rgba(90,100,120,.12);text-decoration:underline dotted 2px rgba(90,100,120,.8)}
+:root.light ::highlight(tl-wrong){background-color:rgba(214,58,68,.14);color:#bf2b36;text-decoration:underline wavy 1.5px #d63a44}
+:root.light ::highlight(tl-miss){background-color:rgba(230,140,20,.16);color:#a85f00;text-decoration:underline solid 2px #e08a14}
+:root.light ::highlight(tl-extra){background-color:rgba(130,80,220,.13);color:#6a3fc4;text-decoration:underline solid 2px #8a5ae0}
+:root.light ::highlight(tl-skip){background-color:rgba(30,110,220,.12);color:#1c63c4;text-decoration:underline double 2px #2f7fe0}
+.t-wrong{--tc:#e0525a}.t-miss{--tc:#f0a53a}.t-extra{--tc:#a879f0}.t-skip{--tc:#4ea3ff}
+:root.light .t-wrong{--tc:#d63a44}:root.light .t-miss{--tc:#e08a14}:root.light .t-extra{--tc:#8a5ae0}:root.light .t-skip{--tc:#2f7fe0}
 .mv.tl-err.tl-word{text-decoration:none}
 .vh-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tl-field{display:flex;gap:10px;margin:0 0 12px}
@@ -1200,8 +1209,11 @@ select.name-in option{color:#111}
 .tl-v{padding:12px 14px;border-radius:18px;background:var(--field);box-shadow:inset 0 0 0 1px var(--field-border);margin-bottom:10px}
 .tl-v h4{margin:0;font-size:12.5px;font-weight:700;color:var(--text-2);letter-spacing:.02em}
 .tl-ar{font-family:"Amiri Quran",serif;font-size:calc(var(--ar-size) * .9);line-height:2.15;direction:rtl;text-align:right;margin:4px 0 6px}
-.tl-ar mark{background:color-mix(in srgb,#e0525a 20%,transparent);color:inherit;border-radius:7px;padding:0 3px;box-shadow:inset 0 -2px 0 #e0525a}
-.tl-ar mark sup{font:700 10.5px/1 Inter,system-ui,sans-serif;color:#e0525a;margin-inline-start:2px}
+.tl-ar mark{background:color-mix(in srgb,var(--tc,#e0525a) 20%,transparent);color:inherit;border-radius:7px;padding:0 3px;box-shadow:inset 0 -2.5px 0 var(--tc,#e0525a)}
+.tl-ar mark sup{font:700 10.5px/1 Inter,system-ui,sans-serif;color:var(--tc,#e0525a);margin-inline-start:2px}
+.tl-mi .n.t-wrong,.tl-mi .n.t-miss,.tl-mi .n.t-extra,.tl-mi .n.t-skip{background:var(--tc)}
+.tl-mi b.t-wrong,.tl-mi b.t-miss,.tl-mi b.t-extra,.tl-mi b.t-skip{color:var(--tc)}
+.tl-key i.u{height:4px;border-radius:2px;vertical-align:2px}
 .tl-mi{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:5px 0}
 .tl-mi .n{flex:none;width:19px;height:19px;margin-top:2px;border-radius:50%;background:#e0525a;color:#fff;font:700 11px/19px Inter,system-ui,sans-serif;text-align:center}
 .tl-mi b{font-weight:680}
@@ -1305,6 +1317,17 @@ select.name-in option{color:#111}
 .cdy-pb small{font-size:10.5px;color:var(--text-2);font-weight:600}
 .cdy-pb.s1 i{background:#22c58b;box-shadow:none}.cdy-pb.s2 i{background:#3f8cff;box-shadow:none}.cdy-pb.s3 i{background:#f0a53a;box-shadow:none}
 .cdy-pb.s1{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#22c58b 50%,transparent)}.cdy-pb.s2{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#3f8cff 50%,transparent)}.cdy-pb.s3{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#f0a53a 50%,transparent)}
+.cdy-pt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 10px}
+.cdy-pt span{padding:7px 10px;border-radius:12px;background:var(--field);box-shadow:inset 0 0 0 1px var(--field-border)}
+.cdy-pt small{display:block;font-size:11.5px;color:var(--text-2);font-weight:600}
+.cdy-pt b{font-size:14px;font-weight:680}
+.cdy-pt .sun b{color:var(--text-2)}
+.cs-fut{grid-column:1/-1;padding:14px 16px}
+.cs-fut b{display:block;font-size:15px;margin-bottom:3px}
+.cs-fut span{display:block;font-size:12.5px;font-weight:450;color:var(--text-2);line-height:1.45}
+.pt-date{position:relative;cursor:pointer}
+.pt-date input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.pt-date small svg{width:12px;height:12px;vertical-align:-1px;margin-left:4px;opacity:.8}
 .cdy-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--field-border);font-size:13.5px}
 .cdy-row .bar{margin-top:0}
 .cdy-l{color:var(--text-2);font-weight:600;min-width:84px}
@@ -2250,7 +2273,7 @@ select.name-in option{color:#111}
     </div>
     <div class="section-h">Your privacy</div>
     <div id="privFull"></div>
-    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.40</div>
+    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.41</div>
   </section>
 </div></main>
 
@@ -3403,7 +3426,7 @@ function paintPrayerPreview(el, o, kind) {
   const head = row ? `<div style="display:flex;gap:6px;align-items:baseline;white-space:nowrap;overflow:hidden"><b style="font-size:${fs(12)}">${esc(place)}</b><span style="font-size:${fs(11)};${sec};flex:1;overflow:hidden;text-overflow:ellipsis">${hj}</span><span style="font-size:${fs(11)};${sec}">${PT_NAMES[next]} in 1:12:03</span></div>`
     : `<div style="display:flex;align-items:center"><div style="flex:1;min-width:0"><b style="font-size:${fs(14)};display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(place)}</b><div style="font-size:${fs(11.5)};${sec}">${hj}</div></div><span style="font-size:${fs(24)};font-weight:300">${clock}</span></div>
       <div style="font-size:${fs(12)};margin-top:4px"><span style="${sec}">${PT_NAMES[next]} in </span><b style="font-weight:600">1:12:03</b></div>`;
-  const body = row ? `<div class="pw-cols">${[0, 2, 3, 4, 5].map(i => `<div class="pw-col" style="${i === next ? hl : ''}"><div style="font-size:${fs(11)};${sec}">${PT_NAMES[i]}</div><b style="font-size:${fs(15)}">${esc(tm(i))}</b></div>`).join('')}</div>`
+  const body = row ? `<div class="pw-cols">${[0, 1, 2, 3, 4, 5].filter(i => i !== 1 || c.wSunrise !== false).map(i => `<div class="pw-col" style="${i === next ? hl : ''}"><div style="font-size:${fs(11)};${sec}">${PT_NAMES[i]}</div><b style="font-size:${fs(15)}">${esc(tm(i))}</b></div>`).join('')}</div>`
     : `<div style="margin-top:6px">${[0, 1, 2, 3, 4, 5].filter(i => i !== 1 || c.wSunrise !== false).map(i => `<div class="pw-row" style="${i === next ? hl : ''};font-size:${fs(i === 1 ? 12 : 14)};${i === 1 && i !== next ? sec : ''}"><span>${PT_NAMES[i]}</span><b style="font-weight:600">${esc(tm(i))}</b></div>`).join('')}</div>`;
   el.innerHTML = (painted ? `<canvas class="wbg" width="660" height="360" style="opacity:${op}"></canvas>`
       : `<div class="wbg" style="opacity:${op};background:${GLASS_CSS[st] || GLASS_CSS.midnight};box-shadow:inset 0 0 0 1px rgba(255,255,255,${light ? .8 : .4})"></div>`) +
@@ -3887,7 +3910,8 @@ function openReader(n, verse) {
   const sc = $('#rScroll');
   sc.scrollTop = 0;
   rHdr.reset();
-  if (verse > 1) { const el = $('#v' + (s.start + verse - 1)); if (el) sc.scrollTop = el.offsetTop - rHdr.visible() - 12; }
+  // the verse you continue from starts just above the reading line, where you'd start reading, not under the header
+  if (verse > 1) { const el = $('#v' + (s.start + verse - 1)); if (el) sc.scrollTop += el.getBoundingClientRect().top - (rLine() - 28); }
   // Auto-mark verses as read once you've scrolled past them (only ones you actually saw).
   rSeen = new Set();
   if (rObserver) rObserver.disconnect();
@@ -3944,12 +3968,19 @@ function updateReaderBar() {
   const fl = $('#fLine'); if (fl) fl.style.width = (f * 100).toFixed(1) + '%';
   if (BK.on) bookFoot(); else { const fi = $('#fInfo'); if (fi) fi.textContent = `${rSurah.tr} · ${pc(f)}`; }
 }
+// the reading line: a little over a third of the way down the reader, below the header whether it shows or hides
+function rLine() { const box = $('#rScroll').getBoundingClientRect(); return box.top + box.height * .36; }
 function trackPosition() {
   clearTimeout(rPosT);
   rPosT = setTimeout(() => {
     if (!rSurah || !$('#reader').classList.contains('on') || BK.on) return;
-    const top = $('#rScroll').getBoundingClientRect().top + rHdr.visible();
-    const first = [...$$('#rInner [data-g]')].find(v => v.getBoundingClientRect().bottom > top + 40);
+    // Natural reading: the verse you're on is the one at the reading line, a little over a third of the way down, not
+    // the one leaving the top edge. At the top of the surah it's the first verse.
+    const sc = $('#rScroll'), line = rLine();
+    const vs = [...$$('#rInner [data-g]')];
+    // the last verse that has begun above the line (in the continuous view a verse can share its first line with the one before)
+    let first = vs[0];
+    if (sc.scrollTop >= 8) for (const v of vs) { const r = v.getClientRects()[0]; if (r && r.top <= line) first = v; else if (r) break; }
     if (!first) return;
     const g = +first.dataset.g;
     if (g !== Q.pos) {
@@ -4127,12 +4158,14 @@ function bookSetPage(L, p) {
   L.dataset.p = p;
 }
 function bookFirstVerse(p) { let best = null; for (const g of BK.gs) { if (BK.ve[g] >= p && BK.vs[g] <= p) { best = g; break; } } return best; }
-function bookCurVerse() { if (!BK.on) return 0; const g = bookFirstVerse(BK.p); return g == null ? 0 : g - BK.s.start + 1; }
+// On a page, you're at the first verse that starts on it; a verse carried over from the page before only counts when none starts here
+function bookReadVerse(p) { for (const g of BK.gs) if (BK.vs[g] === p) return g; return bookFirstVerse(p); }
+function bookCurVerse() { if (!BK.on) return 0; const g = bookReadVerse(BK.p); return g == null ? 0 : g - BK.s.start + 1; }
 function bookShow(p) {
   BK.p = Math.max(0, Math.min(BK.pages - 1, p));
   bookSetPage(BK.top, BK.p);
   bookIdle();
-  const g = bookFirstVerse(BK.p);
+  const g = bookReadVerse(BK.p);
   if (g != null && g !== Q.pos) { Q.pos = g; saveQ(); }
   updateReaderBar();
 }
@@ -4389,6 +4422,7 @@ function tlFrom() {
 const TL_MARK = /^[ۖ-ۭؕ-ؚ࣓-ࣿ]+$/;
 const TL_ODD = new Set(['2:72', '15:7', '27:20', '36:22', '37:164', '41:47']);
 const TL_HL = !!(window.CSS && CSS.highlights && window.Highlight);
+const TL_COL = { wrong_word: 'wrong', omitted_word: 'miss', added_word: 'extra', skipped_passage: 'skip' }, tlCol = c => TL_COL[c] || 'wrong';
 const TL_SAY = { wrong_word: 'A different word was recited here', omitted_word: 'This word was left out', added_word: 'An extra word was recited here', skipped_passage: 'A part was skipped, starting at this word' };
 const tlTok = t => !!t && !TL_MARK.test(t) && !t.includes('۝');
 const tlM = e => ({ c: e.errorClass, s: e.location.surah, a: e.location.ayah, w: e.location.word });
@@ -4421,14 +4455,14 @@ function tlRange(g, w) {
 }
 function tlHL() {
   if (!TL_HL) return;
-  const s = TL.sn, now = new Highlight(), sus = new Highlight(), err = new Highlight();
+  const s = TL.sn, now = new Highlight(), sus = new Highlight(), K = { wrong: new Highlight(), miss: new Highlight(), extra: new Highlight(), skip: new Highlight() };
   if (s) {
     const add = (hl, a, w) => { const r = tlRange(s.start + a - 1, w); if (r) hl.add(r); return !!r; };
     if (TL.s && TL.w) add(now, TL.w.ayah, TL.w.word);
     if (!TL.res) Object.values(TL.marks).forEach(e => { if (e.state === 'suspected' && e.location.surah === s.n) add(sus, e.location.ayah, e.location.word); });
-    tlList().forEach(m => { if (add(err, m.a, m.w)) $$(`#rInner [data-g="${s.start + m.a - 1}"], #rBook [data-g="${s.start + m.a - 1}"]`).forEach(x => x.classList.add('tl-word')); });
+    tlList().forEach(m => { if (add(K[tlCol(m.c)], m.a, m.w)) $$(`#rInner [data-g="${s.start + m.a - 1}"], #rBook [data-g="${s.start + m.a - 1}"]`).forEach(x => x.classList.add('tl-word')); });
   }
-  CSS.highlights.set('tl-now', now); CSS.highlights.set('tl-sus', sus); CSS.highlights.set('tl-err', err);
+  CSS.highlights.set('tl-now', now); CSS.highlights.set('tl-sus', sus); for (const k in K) CSS.highlights.set('tl-' + k, K[k]);
 }
 const tlList = () => TL.res ? TL.res.m : TL.sn ? Object.values(TL.marks).filter(e => e.state === 'confirmed').map(tlM).filter(m => m.s === TL.sn.n) : [];
 
@@ -4440,7 +4474,7 @@ function tlSheet(n, from) {
   const m0 = QMETA[n - 1];
   openSheet(`<h3>Check my recitation</h3>
     <div class="about" style="padding:0 0 10px">Recite aloud at your normal pace, from memory or from the page. Noor follows you word by word and marks each mistake on the word itself. Stop whenever you like for a review.</div>
-    <div class="tl-key" aria-hidden="true"><span><i style="background:color-mix(in srgb,var(--accent) 45%,transparent)"></i>Where you are</span><span><i style="background:rgba(232,163,61,.6)"></i>Checking</span><span><i style="background:rgba(224,82,90,.75)"></i>Mistake</span></div>
+    <div class="tl-key" aria-hidden="true"><span><i style="background:color-mix(in srgb,var(--accent) 45%,transparent)"></i>Where you are</span><span><i style="background:rgba(150,160,180,.55)"></i>Checking</span><span class="t-wrong"><i class="u" style="background:var(--tc)"></i>Wrong word</span><span class="t-miss"><i class="u" style="background:var(--tc)"></i>Missed word</span><span class="t-extra"><i class="u" style="background:var(--tc)"></i>Extra word</span><span class="t-skip"><i class="u" style="background:var(--tc)"></i>Skipped part</span></div>
     <div class="tl-field"><label>Surah<select class="name-in" id="tlS">${QMETA.map(m => `<option value="${m.n}" ${m.n === n ? 'selected' : ''}>${m.n}. ${esc(m.tr)}</option>`).join('')}</select></label>
       <label style="flex:0 0 100px">From verse<input class="name-in" id="tlA" type="number" inputmode="numeric" min="1" max="${m0.count}" value="${Math.min(from, m0.count)}"></label></div>
     <div class="tl-note">It listens on this device only: nothing is recorded or sent. It checks the words, not tajweed or pronunciation, and isn't made for very fast recitation or children's voices.</div>
@@ -4569,11 +4603,11 @@ function tlReview() {
   let num = 0;
   const verses = Object.keys(by).map(Number).sort((a, b) => a - b).map(a => {
     const ms = by[a], odd = TL_ODD.has(r.n + ':' + a), ar = String((V[a - 1] || [])[0] || ''), idx = {};
-    ms.forEach(m => { m.k = ++num; if (!idx[m.w]) idx[m.w] = []; idx[m.w].push(m.k); });
+    ms.forEach(m => { m.k = ++num; if (!idx[m.w]) idx[m.w] = { k: [], c: tlCol(m.c) }; idx[m.w].k.push(m.k); });
     let k = 0;
-    const text = odd ? esc(ar) : ar.split(/(\s+)/).map(t => { if (/^\s*$/.test(t) || !tlTok(t)) return esc(t); k++; return idx[k] ? `<mark>${esc(t)}<sup>${idx[k].join(',')}</sup></mark>` : esc(t); }).join('');
+    const text = odd ? esc(ar) : ar.split(/(\s+)/).map(t => { if (/^\s*$/.test(t) || !tlTok(t)) return esc(t); k++; return idx[k] ? `<mark class="t-${idx[k].c}">${esc(t)}<sup>${idx[k].k.join(',')}</sup></mark>` : esc(t); }).join('');
     const items = ms.map(m => { const w = odd ? tlWord({ surah: r.n, ayah: a, word: m.w }) : (T[a - 1] || [])[m.w - 1] || '';
-      return `<div class="tl-mi"><span class="n" aria-hidden="true">${m.k}</span><div><b>${esc(TL_ERR[m.c] || 'Check this word')}</b>${w ? `<span class="w" dir="rtl" lang="ar">${esc(w)}</span>` : ''}<small>${esc(TL_SAY[m.c] || 'Noor flagged this word')}${odd ? '' : ` (word ${m.w})`}</small></div></div>`; }).join('');
+      return `<div class="tl-mi"><span class="n t-${tlCol(m.c)}" aria-hidden="true">${m.k}</span><div><b class="t-${tlCol(m.c)}">${esc(TL_ERR[m.c] || 'Check this word')}</b>${w ? `<span class="w" dir="rtl" lang="ar">${esc(w)}</span>` : ''}<small>${esc(TL_SAY[m.c] || 'Noor flagged this word')}${odd ? '' : ` (word ${m.w})`}</small></div></div>`; }).join('');
     return `<section class="tl-v"><h4>Verse ${r.n}:${a}</h4><div class="tl-ar" dir="rtl" lang="ar">${text}</div>${items}
       <div class="tl-va"><button class="pill-btn" data-tlp="${a}">${AIC.play}Listen</button><button class="pill-btn" data-tlg="${a}">Go to verse</button><button class="pill-btn" data-tlr="${a}">Recite from here</button></div></section>`;
   }).join('');
@@ -5506,6 +5540,11 @@ function prayerRing(k) {
   return `<svg viewBox="0 0 40 40">${PRAYERS.map(([p], i) => { const st = pState(k, p);
     return `<circle cx="20" cy="20" r="${R}" fill="none" class="pr s${st}" stroke-width="3.6" stroke-dasharray="${(seg - gap).toFixed(2)} ${(C - seg + gap).toFixed(2)}" stroke-dashoffset="${(-i * seg - gap / 2 + C / 4).toFixed(2)}"/>`; }).join('')}</svg>`;
 }
+// the prayer times of any day, past or future, from your prayer-times settings
+function calTimes(y, m, d) {
+  const c = ptCfg(); if (!ptReady(c)) return '';
+  try { const t = ptDay(c, [y, m, d]); return `<div class="cdy-pt">${PT_NAMES.map((n, i) => t[i] == null ? '' : `<span class="${i === 1 ? 'sun' : ''}"><small>${n}</small><b>${esc(ptFmt(c, t[i]))}</b></span>`).join('')}</div>`; } catch (e) { return ''; }
+}
 function renderCalDay(k) {
   calSel = k; const el = $('#calDay'); if (!el) return;
   $$('#cal .cd.sel').forEach(x => x.classList.remove('sel')); const c = $(`#cal [data-day="${k}"]`); if (c) c.classList.add('sel');
@@ -5513,7 +5552,8 @@ function renderCalDay(k) {
   const hj = hijriDate(dt, +(set.hijriAdjust || 0)), r = L.r[k] || 0, l = L.l[k] || 0;
   el.innerHTML = `<div class="cdy-h"><div><b>${esc(dt.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }))}</b><small>${esc(hj.en.split(' · ')[1] || hj.en)}${fastHint(dt) ? ' · sunnah fast: ' + esc(fastHint(dt)) : ''}</small></div>
       ${fut ? '' : `<button class="pill-btn" data-dayedit="${k}">Edit</button>`}</div>
-    ${fut ? '<div class="about" style="padding:6px 0 2px">This day hasn\'t come yet.</div>' : `<div class="cdy-p">${prayerList().map(([p, n]) => { const st = pState(k, p);
+    ${calTimes(y, m, d)}
+    ${fut ? '<div class="about" style="padding:6px 0 2px">This day hasn\'t come yet. You can mark its prayers and fast when it comes.</div>' : `<div class="cdy-p">${prayerList().map(([p, n]) => { const st = pState(k, p);
       return `<button class="cdy-pb s${st}" data-dayp="${k}:${p}"><i></i><b>${n}</b><small>${st ? P_STATES[st] : 'Not yet'}</small></button>`; }).join('')}</div>
     <div class="cdy-row"><span class="cdy-l">Qur'an read</span><span class="bar" style="flex:1"><i style="${barStyle(g ? Math.min(1, r / g) : r ? 1 : 0)}"></i></span><b>${r}${g ? ' / ' + g : ''}</b></div>
     <div class="cdy-row"><span class="cdy-l">Listened</span><span style="flex:1"></span><b>${l} verse${l === 1 ? '' : 's'}</b></div>
@@ -5604,12 +5644,14 @@ function renderTracker() {
     (show.q ? `<span><i style="background:linear-gradient(90deg,#f0a53a,#22c58b)"></i>Qur'an${g ? ' vs goal of ' + g : ''}</span>` : '') + (show.l ? '<span><i style="background:var(--mine)"></i>Listened</span>' : '') + (show.f ? '<span><i style="background:#f6c343"></i>Fasted</span>' : '') + '<span style="color:var(--text-3)">Small number: Hijri day</span>';
   const st = streaks(L), past = Math.max(0, Math.min(days, calM > now ? 0 : (y === now.getFullYear() && m === now.getMonth()) ? now.getDate() : days));
   const ring = (f, c) => { const R = 15, C = 2 * Math.PI * R; return `<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="${R}" fill="none" stroke="var(--field-border)" stroke-width="4"/><circle cx="18" cy="18" r="${R}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(C * Math.min(1, f)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 18 18)"/></svg>`; };
-  $('#calSum').innerHTML = [
+  const futM = new Date(y, m, 1) > now;
+  $('#calSum').innerHTML = futM ? `<div class="glass cs cs-fut"><div><b>${esc(calM.toLocaleDateString('en-US', { month: 'long' }))} hasn't started yet</b><span>Tap a day to see its Hijri date, sunnah fasts and prayer times. You can mark prayers and fasts once the day comes.</span></div></div>` : [
     [possible ? prayed / possible : 0, '#22c58b', `${prayed}<small>/${possible}</small>`, 'prayers'],
     [g && past ? goalDays / past : qDays / Math.max(1, past), '#f0a53a', qSum.toLocaleString(), g ? `verses · goal ${goalDays}/${past} days` : `verses · ${qDays} days`],
     [past ? (Object.keys(L.l).filter(k2 => k2.startsWith(`${y}-${String(m + 1).padStart(2, '0')}`) && L.l[k2] > 0).length) / past : 0, 'var(--mine)', lSum.toLocaleString(), 'verses listened'],
     [past ? fDays / past : 0, '#f6c343', fDays, fDays === 1 ? 'day fasted' : 'days fasted']
   ].map(([f, c, b, t]) => `<div class="glass cs">${ring(f, c)}<div><b>${b}</b><span>${t}</span></div></div>`).join('');
+  $('#calPer').hidden = futM; if ($('#calPer').previousElementSibling) $('#calPer').previousElementSibling.hidden = futM;
   renderCalDay(calSel && calSel.startsWith(`${y}-${String(m + 1).padStart(2, '0')}`) ? calSel : (y === now.getFullYear() && m === now.getMonth() ? todayK : dkey(new Date(y, m, 1, 12))));
   $('#calPer').innerHTML = prayerList().map(([p, n]) => {
     let c = [0, 0, 0, 0];
@@ -5990,13 +6032,14 @@ function streaks(L) {
   return { q, p };
 }
 $('#calPrev').onclick = () => { haptic(); calM = new Date(calM.getFullYear(), calM.getMonth() - 1, 1); renderTracker(); };
-$('#calNext').onclick = () => { haptic(); const n = new Date(calM.getFullYear(), calM.getMonth() + 1, 1); if (n <= new Date()) { calM = n; renderTracker(); } else toast("That's in the future"); };
+$('#calNext').onclick = () => { haptic(); calM = new Date(calM.getFullYear(), calM.getMonth() + 1, 1); renderTracker(); };
 $('#trkBack').onclick = () => { haptic(); go('today'); };
 $('#calLayers').onclick = e => { const b = e.target.closest('[data-layer]'); if (!b) return; haptic(); const k = { p: 'showP', q: 'showQ', l: 'showL', f: 'showF' }[b.dataset.layer]; TK.opt[k] = TK.opt[k] === false; trkSave(); renderTracker(); };
 $('#trkGoal').onclick = e => { const b = e.target.closest('button'); if (!b) return; haptic(); TK.opt.goal = +b.dataset.v; trkSave(); renderTracker(); };
 $('#trkExtras').onclick = () => { haptic(); TK.opt.extras = !TK.opt.extras; trkSave(); renderTracker(); };
 $('#cal').onclick = e => { const c = e.target.closest('[data-day]'); if (c) { haptic(); if (calSel === c.dataset.day) openDay(c.dataset.day); else renderCalDay(c.dataset.day); } };
 function openDay(k) {
+  if (k > dkey(new Date())) { toast("This day hasn't come yet"); return; }
   const [y, m, d] = k.split('-').map(Number), dt = new Date(y, m - 1, d, 12), L = dayLog();
   const hj = hijriDate(dt, +(set.hijriAdjust || 0));
   openSheet(`<h3>${esc(dt.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }))}</h3><div class="about" style="padding:0 0 8px">${esc(hj.en.split(' · ')[1] || hj.en)}</div>
@@ -6874,6 +6917,11 @@ function ptTodayTimes() {
   const c = ptCfg(); if (!ptReady(c)) return null;
   try { const n = ptNow(c); return { f: n.t[0], d: n.t[2], a: n.t[3], m: n.t[4], i: n.t[5], c }; } catch (e) { return null; }
 }
+document.addEventListener('change', e => {
+  if (e.target.id !== 'ptDate' || !e.target.value) return;
+  const [y, m, d] = e.target.value.split('-').map(Number), b = ptYmd(ptTz(ptCfg()), Date.now());
+  ptDayOff = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(b[0], b[1] - 1, b[2])) / 864e5); haptic(); renderSalah();
+});
 function renderSalah() {
   const c = ptCfg(); ptStatus();
   if (!ptReady(c)) {
@@ -6911,7 +6959,7 @@ function renderSalah() {
   $('#ptBody').innerHTML = `<h1 class="title pt-title"><button class="pt-place" data-pt="loc">${PT_ICON.pin}<span>${esc(ptPlace(c))}</span></button></h1>
     <div class="glass card pt-card">
       <div class="pt-day"><button class="icon-btn" data-pt-day="-1" aria-label="Previous day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <div class="t"><b>${today ? 'Today' : esc(dateStr)}</b><small>${today ? esc(dateStr) + ' · ' : ''}${esc(hj.en.split(' · ')[1] || hj.en)}</small></div>
+        <label class="t pt-date"><b>${today ? 'Today' : esc(dateStr)}</b><small>${today ? esc(dateStr) + ' · ' : ''}${esc(hj.en.split(' · ')[1] || hj.en)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></small><input type="date" id="ptDate" value="${ymd[0]}-${String(ymd[1]).padStart(2, '0')}-${String(ymd[2]).padStart(2, '0')}" aria-label="Go to a date"></label>
         <button class="icon-btn" data-pt-day="1" aria-label="Next day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
       ${today ? `<div class="pt-hero"><small>Next</small><b>${PT_NAMES[n.next]}</b><span class="tm">${esc(ptFmt(c, n.nextAt))}</span><span class="pcd" data-pt-left="${n.nextAt}">${ptLeft(n.nextAt - now)}</span></div>` : `<button class="link-btn" data-pt-day="0" style="display:block;margin:0 auto 6px">Back to today</button>`}
       <div class="pt-rows">${rows}</div>
