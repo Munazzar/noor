@@ -319,7 +319,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .verse .vh{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .vnum{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:720;background:var(--field);box-shadow:inset 0 0 0 1.5px var(--field-border);color:var(--text-2);transition:all .3s}
 .verse.read .vnum{background:#22c58b;color:#fff;box-shadow:0 0 12px -2px rgba(34,197,139,.9)}
-.vhint{font-size:11.5px;color:var(--text-3);font-weight:600}
+.vhint{font-size:11.5px;color:var(--text-3);font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the verse you're on shows YOU'RE HERE in place of the hint, so its header keeps one line and cards don't change height as you read */
+.verse.here .vhint{display:none}
+/* a soft fade under the status bar, so text scrolling up doesn't run into the clock and icons */
+body::after,.reader::before,.player::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(var(--sat) + 12px);pointer-events:none;background:linear-gradient(var(--bg) 0,color-mix(in srgb,var(--bg) 85%,transparent) calc(var(--sat) - 4px),transparent)}
+body::after{z-index:4}.reader::before,.player::before{position:absolute;z-index:3}
 .verse .ar{margin:4px 0 10px;line-height:2.15}
 .verse .en{font-size:calc(var(--en-size,16.5px) * .97)}
 .here-tag{margin-left:auto;font-size:10.5px;font-weight:750;letter-spacing:.08em;color:var(--accent);display:none}
@@ -1223,7 +1228,7 @@ select.name-in option{color:#111}
 .tl-va .pill-btn{flex:1 1 auto;justify-content:center;height:36px;font-size:12.5px;padding:0 10px;gap:5px}
 .tl-va .pill-btn svg{width:13px;height:13px}
 .tl-ok{text-align:center;padding:8px 0 14px;font-size:15px;font-weight:650}
-.prac{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.prac{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
 .prac button{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;padding:14px;border-radius:22px;min-width:0}
 .prac .ic{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);margin-bottom:3px}
 .prac .ic svg{width:19px;height:19px}
@@ -2273,7 +2278,7 @@ select.name-in option{color:#111}
     </div>
     <div class="section-h">Your privacy</div>
     <div id="privFull"></div>
-    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.41</div>
+    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.42</div>
   </section>
 </div></main>
 
