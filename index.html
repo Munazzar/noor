@@ -1244,6 +1244,7 @@ select.name-in option{color:#111}
 .prac .last>svg{width:18px;height:18px;flex:none;color:var(--text-3)}
 .tf-sheet .t-exp{font-size:var(--tf-size,14.5px)}
 .tf-sheet .t-exp h4{font-size:1.04em}
+.tl-taj{padding:2px 2px 12px}
 .tl-note{font-size:13px;color:var(--text-2);padding:10px 14px;border-radius:14px;background:var(--field);margin-bottom:14px}
 :root{--paper:#fbf8f1;--paper-2:#f3eee2;--ink:#1b1a17;--ink-2:rgba(27,26,23,.62);--rule:rgba(27,26,23,.09)}
 :root:not(.light){--paper:#14171f;--paper-2:#0f121a;--ink:#eef0f5;--ink-2:rgba(238,240,245,.62);--rule:rgba(238,240,245,.08)}
@@ -2343,7 +2344,7 @@ a.pill-btn{color:inherit;text-decoration:none}
     </div>
     <div class="section-h">Your privacy</div>
     <div id="privFull"></div>
-    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.51</div>
+    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.52</div>
   </section>
 </div></main>
 
@@ -4451,7 +4452,7 @@ function focusSheet(first) {
    file:// URL, which can't fetch, so the app serves assets/tilawa at https://noor.assets/tilawa/ (Tilawa.java). */
 const TL_MIC = '<rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>';
 const TL_BASE = location.protocol === 'file:' ? 'https://noor.assets/tilawa/' : new URL('tilawa/', location.href).href;
-const TL_ERR = { wrong_word: 'Wrong word', omitted_word: 'Missed word', added_word: 'Extra word', skipped_passage: 'Skipped part', short_vowel: 'Wrong haraka', missing_shadda: 'Shadda not held', missing_letter: 'Letter left out', wrong_letter: 'Letter changed' };
+const TL_ERR = { wrong_word: 'Wrong word', omitted_word: 'Missed word', added_word: 'Extra word', skipped_passage: 'Skipped part', short_vowel: 'Wrong haraka', missing_shadda: 'Shadda not held', missing_letter: 'Letter left out', wrong_letter: 'Letter changed', tajweed_ikhfa: 'Ikhfa', tajweed_iqlab: 'Iqlab', tajweed_idgham: 'Idgham', tajweed_ghunnah: 'Ghunnah not held' };
 const TL_V = { a: 'fatha', i: 'kasra', u: 'damma', A: 'long ā (madd)', I: 'long ī (madd)', U: 'long ū (madd)' };
 const TL_L = { 'ح': 'ḥā', 'ه': 'hā', 'خ': 'khā', 'ع': "'ayn", 'ء': 'hamza', 'ص': 'ṣād', 'س': 'sīn', 'ض': 'ḍād', 'د': 'dāl', 'ظ': 'ẓā', 'ط': 'ṭā', 'ت': 'tā', 'ق': 'qāf', 'ك': 'kāf', 'ذ': 'dhāl', 'ز': 'zāy', 'ث': 'thā', 'غ': 'ghayn', 'ب': 'bā', 'ج': 'jīm', 'ر': 'rā', 'ش': 'shīn', 'ف': 'fā', 'ل': 'lām', 'م': 'mīm', 'ن': 'nūn', 'و': 'wāw', 'ي': 'yā', 'ں': 'nūn (hidden)' };
 const tlLong = c => 'AIU'.includes(c);
@@ -4505,6 +4506,10 @@ function tlSay(m) {
   if (m.c === 'short_vowel') return `Heard a ${TL_V[m.o]} where it has a ${TL_V[m.x]}`;
   if (m.c === 'madd_natural') return tlLong(m.x) ? `The ${TL_V[m.x]} was read short, as a ${TL_V[m.o]}` : `The ${TL_V[m.x]} was stretched into a ${TL_V[m.o]}`;
   if (m.c === 'missing_shadda') return `The shadda on ${m.x} wasn't held`;
+  if (m.c === 'tajweed_ikhfa') return 'The nūn should be hidden with a ghunnah (ikhfa), not said clearly';
+  if (m.c === 'tajweed_iqlab') return 'Before bā the nūn turns into a hidden mīm with a ghunnah (iqlab), not a clear nūn';
+  if (m.c === 'tajweed_idgham') return m.o === 'ن' ? 'The nūn should merge into the next letter (idgham), not be said clearly' : `The nūn should merge into ${m.x} (${TL_L[m.x] || m.x}) with a held ghunnah (idgham)`;
+  if (m.c === 'tajweed_ghunnah') return `The ghunnah on ${m.x} (${TL_L[m.x] || m.x}) with shadda wasn't held for two counts`;
   return `Sounded like ${m.o} (${TL_L[m.o] || m.o}) instead of ${m.x} (${TL_L[m.x] || m.x})`;
 }
 const tlTok = t => !!t && !TL_MARK.test(t) && !t.includes('۝');
@@ -4576,7 +4581,7 @@ function tlPron(sess, n, to, ms) {
     const ev = sess.evidence(), segs = TL.segs || [{ a: TL.from, ev: 0, far: null }], out = [];
     segs.forEach((g, j) => {
       const e = ev.slice(g.ev, segs[j + 1] ? segs[j + 1].ev : ev.length); if (!e.length || to < g.a) return;
-      NoorPron.check(e, TL.P, n, g.a, to, skip).forEach(i => {
+      NoorPron.check(e, TL.P, n, g.a, to, skip, { tajweed: !!set.tlTajweed }).forEach(i => {
         if (segs.some((k, kk) => kk > j && k.a <= i.ayah && tlPast(k.far, i.ayah, i.word))) return;
         out.push({ c: i.errorClass, s: n, a: i.ayah, w: i.word, x: i.expected, o: i.observed });
       });
@@ -4610,8 +4615,10 @@ function tlSheet(n, from) {
     <div class="tl-key" aria-hidden="true"><span><i style="background:color-mix(in srgb,var(--accent) 45%,transparent)"></i>Where you are</span><span><i style="background:rgba(150,160,180,.55)"></i>Checking</span><span class="t-wrong"><i class="u" style="background:var(--tc)"></i>Wrong word</span><span class="t-miss"><i class="u" style="background:var(--tc)"></i>Missed word</span><span class="t-extra"><i class="u" style="background:var(--tc)"></i>Extra word</span><span class="t-skip"><i class="u" style="background:var(--tc)"></i>Skipped part</span><span class="t-pron"><i class="u" style="background:var(--tc)"></i>Haraka, madd or letter</span></div>
     <div class="tl-field"><label>Surah<select class="name-in" id="tlS">${QMETA.map(m => `<option value="${m.n}" ${m.n === n ? 'selected' : ''}>${m.n}. ${esc(m.tr)}</option>`).join('')}</select></label>
       <label style="flex:0 0 100px">From verse<input class="name-in" id="tlA" type="number" inputmode="numeric" min="1" max="${m0.count}" value="${Math.min(from, m0.count)}"></label></div>
-    <div class="tl-note">It listens on this device only: nothing is recorded or sent. It checks the words and how they're voiced (harakat, madd, letters that sound alike), not every tajweed rule, and isn't made for very fast recitation or children's voices.</div>
+    <div class="set-row tl-taj"><div class="lbl">Tajweed rules<div class="sub">Also checks ikhfa, iqlab, idgham and ghunnah</div></div><button class="switch${set.tlTajweed ? ' on' : ''}" id="tlTaj" aria-label="Tajweed rules"></button></div>
+    <div class="tl-note">It listens on this device only: nothing is recorded or sent. It checks the words and how they're voiced (harakat, madd, letters that sound alike), and with Tajweed rules on the nūn and mīm rules too. Qalqalah, heavy letters and madd lengths aren't checked. It isn't made for very fast recitation or children's voices.</div>
     <button class="pill-btn primary" id="tlGo" style="width:100%;justify-content:center">${MI(TL_MIC)} Start listening</button>`);
+  $('#tlTaj').onclick = () => { haptic(); set.tlTajweed = !set.tlTajweed; saveSet(); $('#tlTaj').classList.toggle('on', set.tlTajweed); };
   $('#tlS').onchange = () => { const m = QMETA[$('#tlS').value - 1]; $('#tlA').max = m.count; $('#tlA').value = 1; };
   $('#tlGo').onclick = () => {
     haptic();
@@ -4727,7 +4734,7 @@ function tlBar(mode) {
 }
 function tlWord(l) {   // the Arabic word Tilawa means, from its reference (Tanzil Uthmani)
   try {
-    if (!TL.words && TL.ref) { const r = JSON.parse(new TextDecoder().decode(TL.ref)); TL.words = {}; TL.P = []; r.ayahs.forEach(a => { TL.words[a.s + ':' + a.a] = a.w; TL.P.push({ s: a.s, a: a.a, p: a.p, gem: a.aux.gem }); }); TL.ref = null; }
+    if (!TL.words && TL.ref) { const r = JSON.parse(new TextDecoder().decode(TL.ref)); TL.words = {}; TL.P = []; r.ayahs.forEach(a => { TL.words[a.s + ':' + a.a] = a.w; TL.P.push({ s: a.s, a: a.a, p: a.p, gem: a.aux.gem, gh: a.aux.ghunna }); }); TL.ref = null; }
     const w = TL.words && TL.words[l.surah + ':' + l.ayah]; return w ? w[l.word - 1] || '' : '';
   } catch (e) { return ''; }
 }

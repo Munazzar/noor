@@ -12,6 +12,7 @@
     ['ض', 'ظ', 'consonant_dad_dal'], ['ط', 'ت', 'consonant_ta_ta'], ['ق', 'ك', 'consonant_qaf_kaf'], ['ذ', 'ز', 'consonant_dhal_zay'],
     ['ث', 'س', 'consonant_tha_sin'], ['ظ', 'ز', 'consonant_dhal_zay'], ['ح', 'خ', 'consonant_h_ha'], ['غ', 'خ', 'consonant_qaf_kaf']];
   const PAIR = {}; PAIRS.forEach(([x, y, c]) => { PAIR[x + y] = PAIR[y + x] = c; });
+  const PART = {}; PAIRS.forEach(([x, y]) => { (PART[x] = PART[x] || []).push(y); (PART[y] = PART[y] || []).push(x); });
 
   const CFG = {
     margin: 0.3,       // a vowel change counts when P(heard) - P(expected) at the token's frames reaches this
@@ -23,6 +24,11 @@
     delVMax: 0.1,      // the same for a haraka or madd
     softMin: 0.3,      // a vowel heard as expected still counts as wrong when another vowel reaches this probability
     softRatio: 0.6,    // and at least this share of the expected one's
+    // A letter heard as expected still counts as its look-alike (ع said as ء…) when the model was unsure of it
+    // (correct recitation: ~0.99, the look-alike absent; a hamza said for ʿayn: ʿayn 0.69, hamza 0.11)
+    cSoftMin: 0.08,    // the look-alike reaches this
+    cSoftRatio: 0.12,  // and this share of the expected letter's probability
+    cSoftExpMax: 0.85, // and the expected letter's best stays below this
   };
 
   // Frame tables from the evidence chunks: top-k posteriors (40 ms) and the 20 ms gem head.
@@ -42,7 +48,7 @@
   const pAt = (F, f, c) => { const m = F.post.get(f); return m ? (m[ID[c]] || 0) : 0; };
   function peak(F, a, b, c) { let x = 0; for (let f = a; f <= b; f++) x = Math.max(x, pAt(F, f, c)); return x; }
 
-  // Expected tokens of surah s, verses from..to, each with its word and shadda flag. ref: [{s, a, p, gem}] (ref-v3).
+  // Expected tokens of surah s, verses from..to, each with its word, shadda and ghunna. ref: [{s, a, p, gem, gh}] (ref-v3).
   function expected(ref, s, from, to) {
     const X = [];
     for (const a of ref) {
@@ -51,7 +57,7 @@
       for (let i = 0; i < a.p.length; i++) {
         const c = a.p[i];
         if (c === '|') { w++; k = 0; continue; }
-        X.push({ c, ayah: a.a, word: w, k, wl: words[w - 1].length, last: w === words.length, gem: a.gem[i] === '1' });
+        X.push({ c, ayah: a.a, word: w, k, wl: words[w - 1].length, last: w === words.length, gem: a.gem[i] === '1', gh: a.gh ? +a.gh[i] : 0 });
         k++;
       }
     }
@@ -109,7 +115,10 @@
   }
 
   /* evid: session.evidence(); ref: see expected(); skip: Set of "ayah:word" Tilawa already flagged as a wrong or missed
-     word. Returns [{errorClass, ayah, word, expected, observed, score}] in reading order. */
+     word. cfg.tajweed: also the noon and meem rules (ikhfa, iqlab, idgham, ghunnah). The model has no ghunnah,
+     qalqalah or tafkheem output, but the reference spells the rules out (ikhfa as ں, iqlab as م, idgham as the next letter
+     doubled with a held ghunnah), so a noon said clearly where the rule hides or merges it shows in what was heard.
+     Returns [{errorClass, ayah, word, expected, observed, score}] in reading order. */
   function check(evid, ref, s, from, to, skip, cfg) {
     const C = Object.assign({}, CFG, cfg || {}), F = frames(evid);
     const H = evid.flatMap(e => e.phonemes).filter(p => p.p !== '|');
@@ -126,8 +135,18 @@
       if (seen.has(key + c)) return; seen.add(key + c);
       issues.push({ errorClass: c, ayah: t.ayah, word: t.word, expected: t.c, observed: o, score: +score.toFixed(2) });
     };
+    const T = !!C.tajweed, nextC = x => { for (let y = x + 1; y < X.length; y++) if (!isV(X[y].c)) return X[y].c; return ''; };
+    const nasalRule = (t, x) => t.c === 'ں' ? 'tajweed_ikhfa' : t.c === 'م' && t.gh === 2 && nextC(x) === 'ب' && !t.gem ? 'tajweed_iqlab' : '';
     for (let n = 0; n < A.length; n++) {
-      const [x, h] = A[n]; if (x < 0) continue;
+      const [x, h] = A[n];
+      if (x < 0) {   // heard but not expected: in tajweed mode, a noon said before a letter the rule merges it into (idgham)
+        let q = n + 1; while (q < A.length && A[q][0] < 0) q++;
+        const nx = q < A.length ? X[A[q][0]] : null, pv = q < A.length && A[q][0] > 0 ? X[A[q][0] - 1] : null;
+        if (T && H[h].p === 'ن' && nx && pv && nx.k === 0 && nx.gem && 'يونملر'.includes(nx.c) && pv.word !== nx.word && pv.ayah === nx.ayah) {
+          const hp = H[h]; add(pv, 'tajweed_idgham', 'ن', peak(F, hp.start - 1, hp.end + 1, 'ن'));
+        }
+        continue;
+      }
       const t = X[x], final = t.k === t.wl - 1, nearEnd = t.k >= t.wl - 2;
       if (final && isV(t.c)) continue;   // case endings: waqf drops them, tanween turns into a madd
       if (t.last && nearEnd) continue;    // the verse's last word is read in its pausal form
@@ -144,6 +163,13 @@
         continue;
       }
       const hp = H[h], a = hp.start - 1, b = hp.end + 1;
+      /* Idgham: the noon (or tanween) at the end of the word before is merged into this letter. A noon said clearly
+         there is often too short for the model to name, but it shows as noon probability in the gap before the letter. */
+      if (T && t.k === 0 && t.gem && 'يوملر'.includes(t.c) && x > 0 && X[x - 1].ayah === t.ayah && X[x - 1].word !== t.word) {
+        let p = n - 1; while (p >= 0 && A[p][1] < 0) p--;
+        if (p >= 0) { const g = peak(F, H[A[p][1]].end + 1, hp.start - 1, 'ن');
+          if (g >= C.cSoftMin) { add(X[x - 1], 'tajweed_idgham', 'ن', g); } }
+      }
       if (hp.p !== t.c) {
         const ph = peak(F, a, b, hp.p), pe = peak(F, a, b, t.c);
         const ve = isV(t.c), vh = isV(hp.p);
@@ -151,7 +177,8 @@
         // A short vowel heard long is left alone: silah, waqf and recitation styles lengthen vowels legitimately. So are
         // the nasal letters, whose sound tajweed itself changes (ikhfa, iqlab: م ن ں).
         if (ve && vh) { if (qual(t.c) !== qual(hp.p)) add(t, 'short_vowel', hp.p, ph - pe); else if (LV.includes(t.c)) add(t, 'madd_natural', hp.p, ph - pe); }
-        else if (!ve && !vh && !(NAS.includes(t.c) && NAS.includes(hp.p))) add(t, PAIR[t.c + hp.p] || 'wrong_letter', hp.p, ph - pe);
+        else if (!ve && !vh && NAS.includes(t.c) && NAS.includes(hp.p)) { const r = T && hp.p === 'ن' && nasalRule(t, x); if (r) add(t, r, hp.p, ph - pe); }
+        else if (!ve && !vh) add(t, PAIR[t.c + hp.p] || 'wrong_letter', hp.p, ph - pe);
         continue;
       }
       /* Same token, but a strong second guess. The model learned from correct recitation, so on a phone mic or a less
@@ -164,11 +191,22 @@
         if (best >= C.softMin && best >= C.softRatio * pe) { add(t, 'short_vowel', o, best); continue; }
         if (LV.includes(t.c)) { const p = peak(F, a, b, qual(t.c)); if (p >= C.softMin && p >= C.softRatio * pe) { add(t, 'madd_natural', qual(t.c), p); continue; } }
       }
+      /* The same for the look-alike letters: a learner's ʿayn said as a hamza mostly still decodes as ʿayn (the model
+         leans toward the verse), with the hamza close behind. */
+      if (!isV(t.c) && PART[t.c]) {
+        const pe = peak(F, a, b, t.c); let best = 0, o = '';
+        for (const q of PART[t.c]) { const p = peak(F, a, b, q); if (p > best) { best = p; o = q; } }
+        if (best >= C.cSoftMin && best >= C.cSoftRatio * pe && pe <= C.cSoftExpMax) { add(t, PAIR[t.c + o], o, best); continue; }
+      }
+      if (T && !isV(t.c)) {
+        const r = nasalRule(t, x);
+        if (r) { const pe = peak(F, a, b, t.c), p = peak(F, a, b, 'ن'); if (p >= C.cSoftMin && p >= C.cSoftRatio * pe && pe <= C.cSoftExpMax) { add(t, r, 'ن', p); continue; } }
+      }
       // Same token: the shadda. (A madd cut short is heard as the short vowel, so it is a substitution above; the
       // timing head's spans don't measure vowel length reliably, so durations are not judged.)
       if (t.gem && !isV(t.c) && (t.k > 0 || t.word > 1)) {   // a word's first letter only when joined (ٱلرَّحْمَـٰنِ after a word)
         let g = 0; for (let f = hp.start * 2 - 4; f <= hp.end * 2 + 5; f++) g = Math.max(g, F.gem.get(f) || 0);
-        if (F.gem.size && g < C.gemMax) add(t, 'missing_shadda', t.c, g);
+        if (F.gem.size && g < C.gemMax) add(t, T && t.gh === 2 ? ('نم'.includes(t.c) ? 'tajweed_ghunnah' : 'tajweed_idgham') : 'missing_shadda', t.c, g);
       }
     }
     issues.sort((p, q) => p.ayah - q.ayah || p.word - q.word);
