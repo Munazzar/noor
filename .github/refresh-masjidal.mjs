@@ -47,6 +47,8 @@ await Promise.all(Array.from({ length: 4 }, async (_, w) => {   // 4 at a time: 
 }));
 if (fails > ids.length * 0.2) throw new Error(`${fails} masjid records failed; keeping the old list`);
 
+const sorted = Object.fromEntries(Object.keys(extra).sort().map(k => [k, extra[k]]));   // fetched in parallel: fix the order
+for (const k of Object.keys(extra)) delete extra[k]; Object.assign(extra, sorted);
 const same = old && JSON.stringify(old.items) === JSON.stringify(out) && JSON.stringify(old.extra || {}) === JSON.stringify(extra);
 console.log(`${out.length} masjids, ${Object.keys(extra).length} with extras, ${fails} failed${same ? ', unchanged' : ''}`);
 if (same) process.exit(0);
