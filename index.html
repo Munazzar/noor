@@ -2343,7 +2343,7 @@ a.pill-btn{color:inherit;text-decoration:none}
     </div>
     <div class="section-h">Your privacy</div>
     <div id="privFull"></div>
-    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.50</div>
+    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.51</div>
   </section>
 </div></main>
 
@@ -4547,19 +4547,58 @@ function tlHL() {
   }
   CSS.highlights.set('tl-now', now); CSS.highlights.set('tl-sus', sus); for (const k in K) CSS.highlights.set('tl-' + k, K[k]);
 }
-const tlList = () => TL.res ? TL.res.m : TL.sn ? Object.values(TL.marks).filter(e => e.state === 'confirmed').map(tlM).filter(m => m.s === TL.sn.n).concat(TL.pron || []) : [];
+const tlList = () => TL.res ? TL.res.m : TL.sn ? Object.values(TL.marks).filter(e => e.state === 'confirmed' && !tlCleared(e)).map(tlM).filter(m => m.s === TL.sn.n).concat(TL.pron || []) : [];
 /* How each word was voiced, verses from..to. Tilawa's checker compares words only; its model also hears every haraka,
    madd and letter, which tilawa/pron.js compares with the reference. Words Tilawa already marks are left to it.
    ponytail: re-aligns the whole check each time a verse ends; fine for a surah or a juz', window it if sessions run hours. */
+/* Re-reading: going back to an earlier verse, or more than two words back in the same one, starts a new attempt there.
+   A mark from before it clears once the new reading has passed that word; a mistake made again is marked again. */
+const tlPast = (f, a, w) => !!f && (f.ayah > a || (f.ayah === a && f.word > w));
+function tlAttempt(sess, c) {
+  const segs = TL.segs || (TL.segs = [{ a: TL.from, ev: 0, at: 0, far: null }]), cur = segs[segs.length - 1];
+  if (cur.far && (c.ayah < cur.far.ayah || (c.ayah === cur.far.ayah && c.word < cur.far.word - 2))) {
+    let n = 0; try { n = sess.evidence().length; } catch (e) {}
+    // the tracker names a word a moment after it is heard: start the new attempt's audio ~1.5 s back
+    segs.push({ a: c.ayah, ev: Math.max(cur.ev, n - 6), at: Date.now(), far: c });
+    return;
+  }
+  if (tlPast(c, cur.far ? cur.far.ayah : 0, cur.far ? cur.far.word : 0)) cur.far = c;
+}
+function tlCleared(e) {
+  const a = e.location.ayah, w = e.location.word, t = e._t || 0;
+  return !!TL.segs && TL.segs.some(g => g.at > t && g.a <= a && tlPast(g.far, a, w));
+}
 function tlPron(sess, n, to, ms) {
   try {
     tlWord({});   // parses the reference once
     if (!window.NoorPron || !TL.P || to < TL.from) return [];
     const skip = new Set(ms.filter(m => m.s === n && m.c !== 'added_word').map(m => m.a + ':' + m.w));
-    return NoorPron.check(sess.evidence(), TL.P, n, TL.from, to, skip).map(i => ({ c: i.errorClass, s: n, a: i.ayah, w: i.word, x: i.expected, o: i.observed }));
+    const ev = sess.evidence(), segs = TL.segs || [{ a: TL.from, ev: 0, far: null }], out = [];
+    segs.forEach((g, j) => {
+      const e = ev.slice(g.ev, segs[j + 1] ? segs[j + 1].ev : ev.length); if (!e.length || to < g.a) return;
+      NoorPron.check(e, TL.P, n, g.a, to, skip).forEach(i => {
+        if (segs.some((k, kk) => kk > j && k.a <= i.ayah && tlPast(k.far, i.ayah, i.word))) return;
+        out.push({ c: i.errorClass, s: n, a: i.ayah, w: i.word, x: i.expected, o: i.observed });
+      });
+    });
+    return out.sort((p, q) => p.a - q.a || p.w - q.w);
   } catch (e) { return []; }
 }
 
+/* While reciting: how the words already passed were voiced, two words behind the voice (the model is still hearing the
+   latest), at most every 1.2 s; after a 2.5 s pause, right up to where the reciter stopped. */
+function tlPronLive(sess, s) {
+  const run = lag => {
+    if (TL.s !== sess || !TL.w) return;
+    const c = TL.w, was = new Set((TL.pron || []).map(m => m.a + ':' + m.w + m.c));
+    TL.pron = tlPron(sess, s.n, c.ayah, Object.values(TL.marks).filter(e => e.state === 'confirmed').map(tlM)).filter(m => was.has(m.a + ':' + m.w + m.c) || m.a < c.ayah || m.w <= c.word - lag);
+    const nw = TL.pron.filter(m => !was.has(m.a + ':' + m.w + m.c));
+    if (nw.length) { haptic(); const m = nw[nw.length - 1], w = tlWordAt(s.n, m.a, m.w); $('#tlSay').textContent = `${tlErr(m)} in verse ${m.a}${w ? ': ' + w : ''}`; }
+    tlPaint(); tlBar('on');
+  };
+  clearTimeout(TL.pIdle); TL.pIdle = setTimeout(() => run(0), 2500);
+  if (!TL.pBusy) { TL.pBusy = setTimeout(() => { TL.pBusy = 0; run(2); }, 1200); }
+}
 function tlSheet(n, from) {
   if (TL.s) { tlStop(); return; }
   const cur = rSurah && $('#reader').classList.contains('on') ? rSurah : null;
@@ -4597,7 +4636,7 @@ async function tlStart(s, from, prep) {
   for (let i = 0; i < 60 && rSurah !== s && TL.state === 'load'; i++) await new Promise(ok => setTimeout(ok, 50));   // the reader may still be opening (tajweed data)
   if (rSurah !== s || TL.state !== 'load') { if (prep) prep.release(); return; }
   const sess = t.startMemorization({ surah: s.n, fromAyah: from, toAyah: s.count }, { confirm: { after: 'next-word' } });
-  Object.assign(TL, { s: sess, sn: s, g: -1, marks: {}, pron: [], from, w: null, far: null, res: null });
+  Object.assign(TL, { s: sess, sn: s, g: -1, marks: {}, pron: [], from, w: null, far: null, res: null, segs: null });
   sess.subscribe(e => { if (TL.s === sess) tlEvent(e, s); });
   try { TL.mic = await t.listen(sess, prep ? { prepared: prep } : undefined); }
   catch (e) {
@@ -4617,24 +4656,18 @@ function tlEvent(e, s) {
     if (!inP(c) || (TL.w && TL.w.ayah === c.ayah && TL.w.word === c.word)) return;
     TL.w = c;
     if (!TL.far || c.ayah > TL.far.ayah || (c.ayah === TL.far.ayah && c.word > TL.far.word)) TL.far = c;
+    tlAttempt(sess, c);
     const g = s.start + c.ayah - 1;
     if (g !== TL.g) {
-      if (c.ayah > TL.from) setTimeout(() => {   // the verse before is finished: check how it was voiced
-        if (TL.s !== sess) return;
-        const was = new Set((TL.pron || []).map(m => m.a + ':' + m.w + m.c));
-        TL.pron = tlPron(sess, s.n, c.ayah - 1, Object.values(TL.marks).filter(e => e.state === 'confirmed').map(tlM));
-        const nw = TL.pron.filter(m => !was.has(m.a + ':' + m.w + m.c));
-        if (nw.length) { haptic(); const m = nw[0], w = tlWordAt(s.n, m.a, m.w); $('#tlSay').textContent = `${tlErr(m)} in verse ${m.a}${w ? ': ' + w : ''}`; }
-        tlPaint(); tlBar('on');
-      }, 0);
       TL.g = g; $$('.tl-now').forEach(x => x.classList.remove('tl-now'));
       const el = tlEl(g);
       if (el) { el.classList.add('tl-now'); if (!BK.on) { const r = el.getBoundingClientRect(); if (r.top < 140 || r.bottom > innerHeight - 110) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
     }
+    tlPronLive(sess, s);
     tlHL(); tlBar('on');
   } else if (e.type === 'checker') {
     if (e.state === 'confirmed' || e.state === 'suspected') {
-      const was = TL.marks[e.id]; TL.marks[e.id] = e;
+      const was = TL.marks[e.id]; TL.marks[e.id] = e; e._t = was ? was._t : Date.now();
       if (e.state === 'confirmed' && (!was || was.state !== 'confirmed')) {
         haptic();
         const w = tlWordAt(s.n, e.location.ayah, e.location.word);
@@ -4659,7 +4692,7 @@ async function tlStop() {
   TL.mic = null; TL.state = 'stopping'; tlBar('stopping');
   TL.ending = (m ? m.stop() : s.end()).catch(() => {}); await TL.ending; TL.ending = null;
   const sn = TL.sn, far = TL.far;
-  const mw = s.mistakes().map(tlM).filter(x => x.s === sn.n);
+  const mev = Object.values(TL.marks), mw = s.mistakes().filter(x => { const e = mev.find(y => y.errorClass === x.errorClass && y.location.ayah === x.location.ayah && y.location.word === x.location.word); return !(e && tlCleared(e)); }).map(tlM).filter(x => x.s === sn.n);
   TL.res = { n: sn.n, from: TL.from, to: far ? Math.max(TL.from, far.ayah) : TL.from, far: far ? [far.ayah, far.word] : null, at: Date.now(),
     m: mw.concat(far ? tlPron(s, sn.n, far.ayah, mw) : []).sort((a, b) => a.a - b.a || a.w - b.w) };
   if (far) { set.tlLast = TL.res; saveSet(); pracRender(); }
