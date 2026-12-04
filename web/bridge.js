@@ -209,7 +209,9 @@
       if (before > 0 && i !== 1) { const b = at - before * 60000; if (b > prev && b <= now) notify(`${PN[i]} in ${before} ${before === 1 ? 'minute' : 'minutes'}`, `${PN[i]} at ${window.ptFmt(c, at)}${place}`, 'noor-soon-' + i, 'salah'); }
       if (at > prev && at <= now) {
         const msg = i === 1 ? 'The sun has risen. The time for Fajr has ended.' : `It's time for ${PN[i]}.`;
-        notify(`${PN[i]} · ${window.ptFmt(c, at)}`, msg + place, 'noor-pt-' + i, 'salah');
+        let iq = null; try { if (i !== 1 && typeof window.ptIqamah === 'function') iq = window.ptIqamah(c, i, at, window.ptYmd(window.ptTz(c), at)); } catch (e) {}
+        const iqTxt = iq != null ? ` Iqamah ${window.ptFmt(c, iq)}${c.iqName ? ' at ' + c.iqName : ''}.` : '';
+        notify(`${PN[i]} · ${window.ptFmt(c, at)}`, msg + iqTxt + (iqTxt && c.iqName ? '' : place), 'noor-pt-' + i, 'salah');
         if (mode(i) === 'adhan' && i !== 1) adhan.play(sound(i), false);
       }
     }

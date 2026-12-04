@@ -2050,6 +2050,18 @@ select.name-in option{color:#111}
 .ms-near-h>span{display:flex;align-items:center;gap:6px;min-width:0}
 .ms-sh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
 .ms-tip{text-align:center;margin:12px 10px}
+.ms-prompt{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:10px;row-gap:8px;width:100%;margin:0 0 12px;padding:10px 6px 10px 10px;border-radius:16px;background:color-mix(in srgb,var(--accent) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 28%,transparent)}
+.ms-prompt .ms-ic{width:34px;height:34px;border-radius:11px}
+.ms-prompt .ms-t b{display:block;font-size:14.5px;font-weight:700}
+.ms-pb{display:flex;gap:6px;grid-row:2;grid-column:2/4}
+.ms-prompt .ms-t small{white-space:normal}
+.ms-pb .pill-btn{height:34px;padding:0 12px;font-size:13px}
+.ms-x{grid-row:1;grid-column:3;width:28px;height:28px;font-size:20px;line-height:1;color:var(--text-3)}
+.ms-intro{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;margin-bottom:0}
+.ms-intro b{font-size:15.5px;font-weight:700}
+.ms-intro p{margin:3px 0 0;font-size:13px;color:var(--text-2);line-height:1.45}
+.ms-all{border-top:1px solid var(--field-border);width:100%;text-align:left}
+.ms-list .ms-all:first-child{border-top:0}
 .ms-sp-h{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin:12px 4px 2px 12px}
 .pt-row.ms-sp .nm{font-size:15px}
 .pt-row.ms-sp .tm{min-width:0;white-space:nowrap}
@@ -2331,7 +2343,7 @@ a.pill-btn{color:inherit;text-decoration:none}
     </div>
     <div class="section-h">Your privacy</div>
     <div id="privFull"></div>
-    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.48</div>
+    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.50</div>
   </section>
 </div></main>
 
@@ -7061,6 +7073,7 @@ function renderSalah() {
     ${warn}
     <div class="pt-quick"><button class="glass pt-q" data-pt="qibla">${PT_ICON.compass}<span><b>Qibla</b><small>${Math.round(adhan.Qibla(new adhan.Coordinates(+c.loc.lat, +c.loc.lon)))}° from north</small></span></button>
       <button class="glass pt-q" data-pt="month">${PT_ICON.cal}<span><b>Timetable</b><small>Whole month</small></span></button></div>
+    ${msSalahHTML()}
     <div class="section-h">Settings</div>
     <div class="glass group">
       <button class="set-row pt-link" data-pt="alerts"><div class="lbl">Adhan &amp; alerts<div class="sub">${esc(ptAlertSummary(c))}</div></div><span class="go">›</span></button>
@@ -9907,21 +9920,22 @@ function msSyncIq() {
   const m = msCfg(); if (!m.home || !m.sync) return;
   const T = msTimes(msLive(m.home)), D = msDay(T); if (!D) return;
   const c = ptCfg(), d = D.d; let ch = 0; c.iq = c.iq || {};
+  const nm = (msGet(m.home) || {}).name || ''; if (c.iqName !== nm) { c.iqName = nm; ch = 1; }
   [0, 2, 3, 4, 5].forEach(i => { const p = msParse(d.iq[i]); if (!p) return; const v = String(p[0]).padStart(2, '0') + ':' + String(p[1]).padStart(2, '0');
     const k = PT_KEYS[i]; if (!c.iq[k] || c.iq[k].t !== 'at' || c.iq[k].v !== v) { c.iq[k] = { t: 'at', v }; ch = 1; } });
   if (ch) { saveSet(); try { B.refreshPrayer(); } catch (e) {} renderSalahAll(); }
 }
 function msSetSync(on) {
-  const m = msCfg(), c = ptCfg();
+  const m = msCfg(), c = ptCfg(); m.syncSet = true;
   if (on) { if (!m.sync) m.prevIq = JSON.parse(JSON.stringify(c.iq || {})); m.sync = true; saveSet(); msSyncIq(); msLoad(m.home, true); }
-  else { m.sync = false; if (m.prevIq) { c.iq = m.prevIq; delete m.prevIq; } saveSet(); try { B.refreshPrayer(); } catch (e) {} renderSalahAll(); }
+  else { m.sync = false; delete c.iqName; if (m.prevIq) { c.iq = m.prevIq; delete m.prevIq; } saveSet(); try { B.refreshPrayer(); } catch (e) {} renderSalahAll(); }
 }
 function msSetHome(id) {
   const m = msCfg(), x = msGet(id), wasSync = m.sync;
   if (m.home === id) { if (wasSync) msSetSync(false); delete m.home; saveSet(); toast('No longer your masjid'); return msRefresh(); }
   m.home = id; if (x) m.saved[id] = { name: x.name, addr: x.addr, lat: x.lat, lon: x.lon };
-  saveSet(); toast((x ? x.name : 'Masjid') + ' is now your masjid');
-  if (wasSync) { msSyncIq(); msLoad(id, true); }
+  saveSet(); toast((x ? x.name : 'Masjid') + ' is now your masjid' + (!wasSync && !m.syncSet ? '. Its iqamah is now in your prayer times' : ''));
+  if (wasSync) { msSyncIq(); msLoad(id, true); } else if (!m.syncSet) msSetSync(true);
   msRefresh();
 }
 function msToggleSave(id) {
@@ -9936,7 +9950,7 @@ function msToggleSave(id) {
 /* the strip on Today, under the next prayer */
 function msStripHTML() {
   try {
-    const m = msCfg(); if (!m.home) return '';
+    const m = msCfg(); if (!m.home) return msPromptHTML();
     const x = msGet(m.home), o = msLive(m.home), n = msNextIq(o);
     if (!msFresh(o)) setTimeout(() => msLoad(m.home), 400);
     return `<button class="pt-strip one ms-strip" data-goto="masjid">${MS_ICON}<span class="pt-nx"><b>${n ? `${esc(n.lbl)} iqamah ${esc(msFmt(n.t, n.tz))}` : 'My masjid'}</b><small>${esc((x && x.name) || 'Your masjid')}</small></span>${n ? `<span class="pt-cd" data-pt-left="${n.t}">${ptLeft(n.t - Date.now())}</span>` : ''}<span class="go">›</span></button>`;
@@ -10009,12 +10023,32 @@ function msRender() {
     <div class="glass pt-priv">${PT_ICON.shield}<div><b>From Masjidal, matched on this phone</b><p>The list of ${dir.list.length.toLocaleString('en-US')} masjids is built into Noor${dir.at ? ' (' + esc(dir.at) + ')' : ''} and distances are worked out here: your location is never sent anywhere. Opening a masjid asks Masjidal for that masjid's times. Times are set by each masjid.</p></div></div>`;
   if (had) { const n = $('#msQ'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
 }
+/* Prayer times: my masjid, saved, the nearest few, and the way to everything else */
+function msSalahHTML() {
+  const m = msCfg(), o = msOrigin(); if (!o) return '';
+  const unit = msMi() ? 'mi' : 'km', near = msNear(o, 25), top = near.filter(x => x.id !== m.home && !m.saved[x.id]).slice(0, 3);
+  top.forEach(x => msLoad(x.id));
+  const saved = Object.keys(m.saved).filter(id => id !== m.home).map(id => { const x = msGet(id); return x && Object.assign({ km: ptDistKm(o.lat, o.lon, x.lat, x.lon) }, x); }).filter(Boolean).sort((a, b) => a.km - b.km);
+  saved.forEach(x => msLoad(x.id));
+  const all = `<button class="set-row pt-link ms-all" data-goto="masjid"><div class="lbl">${near.length ? `All masjids · ${near.length} within 25 ${unit}` : 'Find a masjid'}<div class="sub">${near.length ? 'Search, change the distance, save favourites' : `None on Masjidal near ${esc(o.name.split(',')[0])}. Search by name or town`}</div></div><span class="go">›</span></button>`;
+  return (m.home ? msHomeHTML() : `<div class="section-h">Your masjid</div><div class="glass card ms-intro"><span class="ms-ic">${MS_ICON}</span><div><b>Pray with your masjid</b><p>Choose the masjid you go to. Its iqamah then shows here, on Today, on your widgets and in your prayer alerts.</p></div></div>`)
+    + (saved.length ? `<div class="section-h">Saved masjids</div><div class="glass group ms-list">${saved.map(msRow).join('')}</div>` : '')
+    + `<div class="section-h">Masjids near you</div><div class="glass group ms-list">${top.map(msRow).join('')}${all}</div>`;
+}
+/* Today, until a masjid is chosen or this is dismissed: the nearest masjid, one tap to choose it */
+function msPromptHTML() {
+  const m = msCfg(), o = msOrigin(); if (m.promptOff || !o) return '';
+  const x = msNear(o, 25)[0]; if (!x) return '';
+  return `<div class="ms-prompt"><span class="ms-ic">${MS_ICON}</span><span class="ms-t"><b>Set up your masjid</b><small>Nearest: ${esc(x.name)} · ${msDist(x.km)}</small></span>
+    <span class="ms-pb"><button class="pill-btn primary" data-ms-home="${esc(x.id)}">Choose</button><button class="pill-btn" data-goto="masjid">Others</button></span><button class="icon-btn ms-x" data-ms-nope aria-label="Not now">×</button></div>`;
+}
 let msRefreshT = 0;
 function msRefresh() {
   clearTimeout(msRefreshT);
   msRefreshT = setTimeout(() => {
     if (tab === 'masjid' && document.activeElement !== $('#msQ')) msRender();
     if (MS.sheet) msSheetRender();
+    if (tab === 'salah') renderSalah();
     if (tab === 'today') { const card = $('#trkCard'); if (card) card.outerHTML = trackerCardHTML(); }
   }, 60);
 }
@@ -10062,6 +10096,7 @@ document.addEventListener('click', e => {
   if (t.closest('[data-ms-sync]')) { haptic(); const on = !msCfg().sync; msSetSync(on); toast(on ? 'Prayer times now use your masjid\'s iqamah' : 'Back to your own iqamah times'); msRender(); return; }
   if (t.closest('[data-ms-gps]')) { haptic(); msLocAsk = true; ptUseGps(); return; }
   if (t.closest('[data-ms-loc]')) { haptic(); ptOpenSheet('loc'); return; }
+  if (t.closest('[data-ms-nope]')) { haptic(); msCfg().promptOff = true; saveSet(); msRefresh(); toast('You can choose a masjid any time in Prayer times'); return; }
   if (t.closest('#msBack')) { haptic(); go(lastTop === 'masjid' ? 'today' : lastTop); }
 });
 document.addEventListener('input', e => { if (e.target.id === 'msQ') { MS.q = e.target.value; clearTimeout(MS.qt); MS.qt = setTimeout(msRender, 120); } });
