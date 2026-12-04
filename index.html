@@ -1204,6 +1204,38 @@ select.name-in option{color:#111}
 .t-wrong{--tc:#e0525a}.t-miss{--tc:#f0a53a}.t-extra{--tc:#a879f0}.t-skip{--tc:#4ea3ff}.t-pron{--tc:#ec60a0}
 :root.light .t-wrong{--tc:#d63a44}:root.light .t-miss{--tc:#e08a14}:root.light .t-extra{--tc:#8a5ae0}:root.light .t-skip{--tc:#2f7fe0}:root.light .t-pron{--tc:#c8287a}
 .mv.tl-err.tl-word{text-decoration:none}
+.tl-bar.on{display:block;padding:0;border-radius:26px}
+.tl-bar.on:not(.open){border-radius:99px}
+.tl-bar.open{background:var(--glass-strong),linear-gradient(var(--bar-tint),var(--bar-tint)),linear-gradient(color-mix(in srgb,var(--bg) 62%,transparent),color-mix(in srgb,var(--bg) 62%,transparent));-webkit-backdrop-filter:blur(36px) saturate(170%);backdrop-filter:blur(36px) saturate(170%)}
+.tl-bar .tl-row{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px}
+.tl-bar .tl-more svg{transition:transform .25s ease}
+.tl-bar.open .tl-more svg{transform:rotate(180deg)}
+.tl-pan:empty{display:none}
+.tl-pan{max-height:min(52vh,440px);overflow:auto;overscroll-behavior:contain;padding:0 10px 10px;border-top:1px solid var(--field-border)}
+.tl-ctl{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 6px}
+.tl-chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:99px;font-size:13px;font-weight:620;color:var(--text);background:var(--field);box-shadow:inset 0 0 0 1px var(--field-border)}
+.tl-chip svg{width:15px;height:15px}
+.tl-chip.on{background:color-mix(in srgb,var(--accent) 22%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent)}
+.tl-sumr{font-size:12.5px;font-weight:550;color:var(--text-2);padding:2px 2px 8px}
+.tl-pl{display:flex;flex-direction:column;gap:6px}
+.tl-pi{border-radius:16px;background:var(--field);box-shadow:inset 0 0 0 1px var(--field-border)}
+.tl-pi.open{box-shadow:inset 0 0 0 1.5px var(--tc,var(--field-border))}
+.tl-pb{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 12px;color:var(--text)}
+.tl-pb .n{flex:none;width:20px;height:20px;border-radius:50%;background:var(--tc);color:#fff;font:700 11px/20px Inter,system-ui,sans-serif;text-align:center}
+.tl-pb .tl-k{flex:1;min-width:0}
+.tl-pb b{display:block;font-size:14px;font-weight:680;color:var(--tc)}
+.tl-pb small{display:block;font-size:12px;font-weight:500;color:var(--text-2)}
+.tl-pb .w{flex:none;max-width:44%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:"Amiri Quran",serif;font-size:21px;line-height:1.55}
+.tl-pc{padding:0 12px 12px 42px}
+.tl-pc p{margin:0 0 2px;font-size:13px;font-weight:500;line-height:1.45;color:var(--text-2)}
+.tl-pc .tl-va .pill-btn{height:34px;padding:0 12px;font-size:13px}
+.tl-empty{font-size:13px;font-weight:500;line-height:1.45;color:var(--text-2);padding:2px 2px 4px}
+.tl-card-w{font-family:"Amiri Quran",serif;font-size:calc(var(--ar-size) * 1.1);line-height:1.9;text-align:center;margin:0 0 4px}
+#reader.tl-hide :is(.verse,.bv)[data-g]:not(.tl-seen) :is(.ar,.en,.bv-ar,.bv-en),#reader.tl-hide .mv[data-g]:not(.tl-seen){filter:blur(9px);transition:filter .35s ease}
+::highlight(tl-taj){background-color:rgba(51,195,201,.22);color:#6fe0e4;text-decoration:underline dotted 2.5px #33c3c9}
+:root.light ::highlight(tl-taj){background-color:rgba(15,138,144,.12);color:#0b6e73;text-decoration:underline dotted 2.5px #0f8a90}
+.t-taj{--tc:#33c3c9}:root.light .t-taj{--tc:#0f8a90}
+.tl-mi .n.t-taj{background:var(--tc)}.tl-mi b.t-taj{color:var(--tc)}
 .vh-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tl-field{display:flex;gap:10px;margin:0 0 12px}
 .tl-field label{flex:1;min-width:0;font-size:12.5px;font-weight:650;color:var(--text-2)}
@@ -2344,7 +2376,7 @@ a.pill-btn{color:inherit;text-decoration:none}
     </div>
     <div class="section-h">Your privacy</div>
     <div id="privFull"></div>
-    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.52</div>
+    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.53</div>
   </section>
 </div></main>
 
@@ -4498,7 +4530,7 @@ function tlFrom() {
 const TL_MARK = /^[ۖ-ۭؕ-ؚ࣓-ࣿ]+$/;
 const TL_ODD = new Set(['2:72', '15:7', '27:20', '36:22', '37:164', '41:47']);
 const TL_HL = !!(window.CSS && CSS.highlights && window.Highlight);
-const TL_COL = { wrong_word: 'wrong', omitted_word: 'miss', added_word: 'extra', skipped_passage: 'skip' }, tlCol = c => TL_COL[c] || 'pron';
+const TL_COL = { wrong_word: 'wrong', omitted_word: 'miss', added_word: 'extra', skipped_passage: 'skip' }, tlCol = c => TL_COL[c] || (/^tajweed_/.test(c) ? 'taj' : 'pron');
 const TL_SAY = { wrong_word: 'A different word was recited here', omitted_word: 'This word was left out', added_word: 'An extra word was recited here', skipped_passage: 'A part was skipped, starting at this word' };
 function tlSay(m) {
   if (TL_SAY[m.c] || !m.x) return TL_SAY[m.c] || 'Noor flagged this word';
@@ -4543,7 +4575,7 @@ function tlRange(g, w) {
 }
 function tlHL() {
   if (!TL_HL) return;
-  const s = TL.sn, now = new Highlight(), sus = new Highlight(), K = { wrong: new Highlight(), miss: new Highlight(), extra: new Highlight(), skip: new Highlight(), pron: new Highlight() };
+  const s = TL.sn, now = new Highlight(), sus = new Highlight(), K = { wrong: new Highlight(), miss: new Highlight(), extra: new Highlight(), skip: new Highlight(), pron: new Highlight(), taj: new Highlight() };
   if (s) {
     const add = (hl, a, w) => { const r = tlRange(s.start + a - 1, w); if (r) hl.add(r); return !!r; };
     if (TL.s && TL.w) add(now, TL.w.ayah, TL.w.word);
@@ -4612,7 +4644,7 @@ function tlSheet(n, from) {
   const m0 = QMETA[n - 1];
   openSheet(`<h3>Check my recitation</h3>
     <div class="about" style="padding:0 0 10px">Recite aloud at your normal pace, from memory or from the page. Noor follows you word by word and marks each mistake on the word itself. Stop whenever you like for a review.</div>
-    <div class="tl-key" aria-hidden="true"><span><i style="background:color-mix(in srgb,var(--accent) 45%,transparent)"></i>Where you are</span><span><i style="background:rgba(150,160,180,.55)"></i>Checking</span><span class="t-wrong"><i class="u" style="background:var(--tc)"></i>Wrong word</span><span class="t-miss"><i class="u" style="background:var(--tc)"></i>Missed word</span><span class="t-extra"><i class="u" style="background:var(--tc)"></i>Extra word</span><span class="t-skip"><i class="u" style="background:var(--tc)"></i>Skipped part</span><span class="t-pron"><i class="u" style="background:var(--tc)"></i>Haraka, madd or letter</span></div>
+    <div class="tl-key" aria-hidden="true"><span><i style="background:color-mix(in srgb,var(--accent) 45%,transparent)"></i>Where you are</span><span><i style="background:rgba(150,160,180,.55)"></i>Checking</span><span class="t-wrong"><i class="u" style="background:var(--tc)"></i>Wrong word</span><span class="t-miss"><i class="u" style="background:var(--tc)"></i>Missed word</span><span class="t-extra"><i class="u" style="background:var(--tc)"></i>Extra word</span><span class="t-skip"><i class="u" style="background:var(--tc)"></i>Skipped part</span><span class="t-pron"><i class="u" style="background:var(--tc)"></i>Haraka, madd or letter</span><span class="t-taj"><i class="u" style="background:var(--tc)"></i>Tajweed</span></div>
     <div class="tl-field"><label>Surah<select class="name-in" id="tlS">${QMETA.map(m => `<option value="${m.n}" ${m.n === n ? 'selected' : ''}>${m.n}. ${esc(m.tr)}</option>`).join('')}</select></label>
       <label style="flex:0 0 100px">From verse<input class="name-in" id="tlA" type="number" inputmode="numeric" min="1" max="${m0.count}" value="${Math.min(from, m0.count)}"></label></div>
     <div class="set-row tl-taj"><div class="lbl">Tajweed rules<div class="sub">Also checks ikhfa, iqlab, idgham and ghunnah</div></div><button class="switch${set.tlTajweed ? ' on' : ''}" id="tlTaj" aria-label="Tajweed rules"></button></div>
@@ -4643,15 +4675,20 @@ async function tlStart(s, from, prep) {
   for (let i = 0; i < 60 && rSurah !== s && TL.state === 'load'; i++) await new Promise(ok => setTimeout(ok, 50));   // the reader may still be opening (tajweed data)
   if (rSurah !== s || TL.state !== 'load') { if (prep) prep.release(); return; }
   const sess = t.startMemorization({ surah: s.n, fromAyah: from, toAyah: s.count }, { confirm: { after: 'next-word' } });
-  Object.assign(TL, { s: sess, sn: s, g: -1, marks: {}, pron: [], from, w: null, far: null, res: null, segs: null });
+  Object.assign(TL, { s: sess, sn: s, g: -1, marks: {}, pron: [], from, w: null, far: null, res: null, segs: null, paused: false, pick: null, stream: null });
+  if (prep && prep.stream) Promise.resolve(prep.stream).then(m => { if (TL.s === sess) { TL.stream = m; tlBar('on'); } }, () => {});
+  const md = navigator.mediaDevices, gum = !prep && md && md.getUserMedia, wrap = gum && function (...a) { return gum.apply(md, a).then(m => { TL.stream = m; return m; }); };
+  if (wrap) md.getUserMedia = wrap;
   sess.subscribe(e => { if (TL.s === sess) tlEvent(e, s); });
-  try { TL.mic = await t.listen(sess, prep ? { prepared: prep } : undefined); }
+  let mic = null, err = null; try { mic = await t.listen(sess, prep ? { prepared: prep } : undefined); } catch (x) { err = x; }
+  if (wrap && md.getUserMedia === wrap) md.getUserMedia = gum;
+  try { if (err) throw err; TL.mic = mic; }
   catch (e) {
     TL.s = null; TL.state = null; try { await sess.end(); } catch (x) {} tlBar(null); updateReaderBar();
     toast(e && e.reason === 'denied' ? 'Allow the microphone for Noor to check your recitation' : "Couldn't open the microphone");
     return;
   }
-  TL.state = 'on'; tlBar('on'); updateReaderBar();
+  TL.state = 'on'; tlBar('on'); tlHide(); updateReaderBar();
 }
 function tlEvent(e, s) {
   const sess = TL.s;
@@ -4667,6 +4704,7 @@ function tlEvent(e, s) {
     const g = s.start + c.ayah - 1;
     if (g !== TL.g) {
       TL.g = g; $$('.tl-now').forEach(x => x.classList.remove('tl-now'));
+      if (set.tlHide) $$('#rInner [data-g], #rBook [data-g]').forEach(x => x.classList.toggle('tl-seen', +x.dataset.g < g));
       const el = tlEl(g);
       if (el) { el.classList.add('tl-now'); if (!BK.on) { const r = el.getBoundingClientRect(); if (r.top < 140 || r.bottom > innerHeight - 110) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
     }
@@ -4703,27 +4741,79 @@ async function tlStop() {
   TL.res = { n: sn.n, from: TL.from, to: far ? Math.max(TL.from, far.ayah) : TL.from, far: far ? [far.ayah, far.word] : null, at: Date.now(),
     m: mw.concat(far ? tlPron(s, sn.n, far.ayah, mw) : []).sort((a, b) => a.a - b.a || a.w - b.w) };
   if (far) { set.tlLast = TL.res; saveSet(); pracRender(); }
-  TL.s = null; TL.w = null; TL.state = 'done'; $$('.tl-now').forEach(x => x.classList.remove('tl-now'));
+  TL.s = null; TL.w = null; TL.state = 'done'; TL.paused = false; TL.pick = null; TL.stream = null; TL.open = false; tlHide(); $$('.tl-now').forEach(x => x.classList.remove('tl-now'));
   tlPaint(); tlBar('done'); updateReaderBar();
   if (far) tlReview();
 }
 // One session at a time on the shared model: a new one waits until the last has finished (ONNX Runtime fails otherwise)
-function tlEnd() { if (TL.s) { const s = TL.s, m = TL.mic; TL.s = TL.mic = null; TL.ending = (m ? m.stop() : s.end()).catch(() => {}).then(() => { TL.ending = null; }); } TL.state = null; tlClear(); tlBar(null); }
+function tlEnd() { if (TL.s) { const s = TL.s, m = TL.mic; TL.s = TL.mic = null; TL.ending = (m ? m.stop() : s.end()).catch(() => {}).then(() => { TL.ending = null; }); } TL.state = null; TL.paused = false; TL.pick = null; TL.stream = null; TL.open = false; tlHide(); tlClear(); tlBar(null); }
 const tlCount = n => n ? `${n} ${n === 1 ? 'mistake' : 'mistakes'}` : 'No mistakes so far';
 function tlWords(r) {   // words recited: from the first declared verse to the furthest word Noor followed
   if (!r.far) return 0; const t = tlTokens(r.n); let k = 0;
   for (let a = r.from; a < r.far[0]; a++) k += (t[a - 1] || []).length;
   return Math.max(0, k + (r.far[0] >= r.from ? r.far[1] : 0));
 }
+/* The recitation panel: the bar pulls up into the live list of mistakes and the controls. */
+const tlKey = m => m.a + ':' + m.w + ':' + m.c;
+const tlKind = m => /^tajweed_/.test(m.c) ? 'taj' : TL_SAY[m.c] ? 'word' : 'voice';
+const tlActs = a => `<button class="pill-btn" data-tlc="listen" data-a="${a}">${AIC.play}Listen</button><button class="pill-btn" data-tlc="show" data-a="${a}">Show</button><button class="pill-btn" data-tlc="again" data-a="${a}">Recite again from here</button>`;
+const tlSet = (el, h) => { if (el && el._h !== h) { el._h = h; el.innerHTML = h; } };
+function tlPanel() {
+  const s = TL.sn, L = tlList().slice().sort((p, q) => p.a - q.a || p.w - q.w), k = { word: 0, voice: 0, taj: 0 };
+  L.forEach(m => k[tlKind(m)]++);
+  const words = TL.far ? tlWords({ n: s.n, from: TL.from, far: [TL.far.ayah, TL.far.word] }) : 0;
+  const sum = [`${words} ${words === 1 ? 'word' : 'words'} checked`, k.word && `${k.word} ${k.word === 1 ? 'word' : 'words'} wrong`, k.voice && `${k.voice} haraka or letter`, k.taj && `${k.taj} tajweed`].filter(Boolean).join(' · ');
+  const chip = (a, on, label, ic) => `<button class="tl-chip${on ? ' on' : ''}" data-tl="${a}" aria-pressed="${!!on}">${ic}${label}</button>`;
+  const item = (m, i) => {
+    const w = tlWordAt(s.n, m.a, m.w), open = TL.pick === tlKey(m), c = tlCol(m.c);
+    return `<div class="tl-pi t-${c}${open ? ' open' : ''}"><button class="tl-pb" data-tlk="${esc(tlKey(m))}" aria-expanded="${open}"><span class="n">${i + 1}</span><span class="tl-k"><b>${esc(tlErr(m))}</b><small>Verse ${m.a}, word ${m.w}</small></span>${w ? `<span class="w" dir="rtl" lang="ar">${esc(w)}</span>` : ''}</button>${open ? `<div class="tl-pc"><p>${esc(tlSay(m))}</p><div class="tl-va">${tlActs(m.a)}</div></div>` : ''}</div>`;
+  };
+  return `<div class="tl-ctl">${TL.stream ? chip('pause', TL.paused, TL.paused ? 'Resume' : 'Pause', TL.paused ? AIC.play : MI('<path d="M9 5v14M15 5v14"/>')) : ''}${chip('taj', set.tlTajweed, 'Tajweed rules', '')}${chip('hide', set.tlHide, 'Hide text', '')}</div>
+    <div class="tl-sumr">${sum}</div>
+    ${L.length ? `<div class="tl-pl">${L.map(item).join('')}</div>` : '<div class="tl-empty">Mistakes show here as you recite. Tap one, or a marked word in the text, to see what was heard and to hear the verse.</div>'}`;
+}
+function tlPause(on) {
+  if (!TL.stream) return;
+  TL.paused = on; TL.stream.getAudioTracks().forEach(t => { t.enabled = !on; });
+  tlBar('on');
+}
+function tlHide() {   // memorisation: the verses ahead stay blurred, each shows once the reciter has moved past it
+  const r = $('#reader'); if (r) r.classList.toggle('tl-hide', !!(TL.s && set.tlHide));
+  if (!TL.s) $$('.tl-seen').forEach(x => x.classList.remove('tl-seen'));
+}
+function tlCardSheet(m) {   // after Stop: a marked word tapped in the text
+  const n = TL.res.n, w = tlWordAt(n, m.a, m.w), c = tlCol(m.c);
+  openSheet(`<h3 class="t-${c}" style="color:var(--tc)">${esc(tlErr(m))}</h3>${w ? `<div class="tl-card-w" dir="rtl" lang="ar">${esc(w)}</div>` : ''}
+    <div class="about" style="padding:0 0 12px">${esc(tlSay(m))}. Verse ${n}:${m.a}, word ${m.w}.</div><div class="tl-va">${tlActs(m.a)}</div>`);
+}
+function tlDo(act, a) {
+  const live = !!TL.s, n = live ? TL.sn.n : TL.res && TL.res.n; if (!n) return;
+  const go = () => { const el = tlEl(QMETA[n - 1].start + a - 1); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+  if (act === 'listen') {
+    if (live && TL.stream && !TL.paused) { tlPause(true); toast('Paused while the verse plays. Tap Resume to carry on'); }
+    playFrom(n, a, a, a); return;
+  }
+  if (!live) closeSheet();
+  if (act === 'show') { if (live) { TL.open = false; tlBar('on'); go(); } else setTimeout(go, 250); }
+  else if (act === 'again') {
+    if (!live) { setTimeout(() => tlSheet(n, a), 250); return; }
+    TL.open = false; if (TL.paused) tlPause(false); tlBar('on'); go();
+    toast(`Recite verse ${a} again. Its marks clear as you pass each word`);
+  }
+}
 function tlBar(mode) {
   const b = $('#tlBar'); if (!b) return;
-  if (!mode) { b.hidden = true; b.innerHTML = ''; return; }
-  b.hidden = false;
+  b.classList.toggle('on', mode === 'on'); if (mode !== 'on') b.classList.remove('open');
+  if (!mode) { b.hidden = true; b.innerHTML = ''; b.dataset.m = ''; return; }
+  b.hidden = false; const was = b.dataset.m; b.dataset.m = mode;
   const s = TL.sn || rSurah, ay = TL.g >= 0 && s ? TL.g - s.start + 1 : 0, X = MI('<path d="M6 6l12 12M18 6L6 18"/>');
   if (mode === 'load') b.innerHTML = `<span class="tl-dot wait"></span><div class="tl-t">Getting ready<small>${TL.pct ? Math.round(TL.pct * 100) + '%' : 'Loading on this device'}</small></div><button class="pill-btn tl-x" data-tl="cancel" aria-label="Cancel">${X}</button>`;
   else if (mode === 'on') {
-    const w = TL.w ? tlWordAt(s.n, TL.w.ayah, TL.w.word) : '';
-    b.innerHTML = `<span class="tl-dot"></span><div class="tl-t">${ay ? `Listening · ${s.n}:${ay}` : 'Listening: start reciting'}${w ? `<span class="tl-live" dir="rtl" lang="ar">${esc(w)}</span>` : ''}<small>${tlCount(tlList().length)}</small></div><button class="pill-btn primary" data-tl="stop">Stop</button>`;
+    if (was !== 'on') b.innerHTML = '<div class="tl-row"></div><div class="tl-pan"></div>';
+    const w = TL.w && !TL.paused ? tlWordAt(s.n, TL.w.ayah, TL.w.word) : '';
+    tlSet(b.firstChild, `<span class="tl-dot${TL.paused ? ' wait' : ''}"></span><div class="tl-t">${TL.paused ? `Paused${ay ? ` · ${s.n}:${ay}` : ''}` : ay ? `Listening · ${s.n}:${ay}` : 'Listening: start reciting'}${w ? `<span class="tl-live" dir="rtl" lang="ar">${esc(w)}</span>` : ''}<small>${tlCount(tlList().length)}</small></div><button class="pill-btn tl-x tl-more" data-tl="more" aria-label="${TL.open ? 'Hide' : 'Show'} mistakes and options" aria-expanded="${!!TL.open}">${MI('<path d="M6 15l6-6 6 6"/>')}</button><button class="pill-btn primary" data-tl="stop">Stop</button>`);
+    tlSet(b.lastChild, TL.open ? tlPanel() : '');
+    b.classList.toggle('open', !!TL.open);
   }
   else if (mode === 'stopping') b.innerHTML = `<span class="tl-dot wait"></span><div class="tl-t">Checking the last words…</div>`;
   else if (mode === 'done') {
@@ -4774,9 +4864,26 @@ function tlReview() {
 }
 document.addEventListener('click', e => {
   const rr = e.target.closest('#rRecite'); if (rr) { haptic(); tlSheet(); return; }
+  const k = e.target.closest('#tlBar [data-tlk]'); if (k) { haptic(); TL.pick = TL.pick === k.dataset.tlk ? null : k.dataset.tlk; tlBar('on'); return; }
+  const c = e.target.closest('[data-tlc]'); if (c) { haptic(); tlDo(c.dataset.tlc, +c.dataset.a); return; }
   const b = e.target.closest('#tlBar [data-tl]'); if (!b) return; haptic();
   const a = b.dataset.tl;
-  if (a === 'stop') tlStop(); else if (a === 'review') tlReview(); else { TL.state = null; tlEnd(); }
+  if (a === 'stop') tlStop(); else if (a === 'review') tlReview();
+  else if (a === 'more') { TL.open = !TL.open; tlBar('on'); }
+  else if (a === 'pause') tlPause(!TL.paused);
+  else if (a === 'taj') { set.tlTajweed = !set.tlTajweed; saveSet(); toast(set.tlTajweed ? 'Tajweed rules on: ikhfa, iqlab, idgham and ghunnah are checked too' : 'Tajweed rules off'); tlBar('on'); }
+  else if (a === 'hide') { set.tlHide = !set.tlHide; saveSet(); if (set.tlHide && TL.g >= 0) $$('#rInner [data-g], #rBook [data-g]').forEach(x => x.classList.toggle('tl-seen', +x.dataset.g < TL.g)); tlHide(); tlBar('on'); }
+  else { TL.state = null; tlEnd(); }
+});
+document.addEventListener('click', e => {   // a marked word in the text: what was heard there
+  if (!TL.sn || !(TL.s || TL.res) || e.target.closest('button,[data-toggle],a,#tlBar')) return;
+  const v = e.target.closest('#rInner [data-g].tl-err, #rBook [data-g].tl-err'); if (!v) return;
+  const g = +v.dataset.g, a = g - TL.sn.start + 1, hit = q => e.clientX >= q.left - 6 && e.clientX <= q.right + 6 && e.clientY >= q.top - 6 && e.clientY <= q.bottom + 6;
+  const m = tlList().find(m => { if (m.a !== a) return false; const r = tlRange(g, m.w); return !!r && [...r.getClientRects()].some(hit); });
+  if (!m) return; haptic();
+  if (!TL.s) { tlCardSheet(m); return; }
+  TL.open = true; TL.pick = tlKey(m); tlBar('on');
+  const it = $('#tlBar .tl-pi.open'); if (it) it.scrollIntoView({ block: 'nearest' });
 });
 document.addEventListener('click', e => {
   if (e.target.closest('#rFocus')) { haptic(); if (FOCUS.on) focusStop(); else if (!set.focusSeen) focusSheet(true); else focusStart(); return; }
