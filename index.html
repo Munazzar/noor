@@ -1187,19 +1187,22 @@ select.name-in option{color:#111}
 .r-recite b{font-size:12.5px;font-weight:700}
 .tl-live{font-family:"Amiri Quran",serif;font-size:19px;line-height:1;margin-left:10px;color:var(--text)}
 ::highlight(tl-now){background-color:color-mix(in srgb,var(--accent) 30%,transparent)}
-/* a word being checked: grey, dotted. Then one colour per kind of mistake: red wrong, orange missed, violet extra, blue skipped */
+/* a word being checked: grey, dotted. Then one colour per kind of mistake: red wrong, orange missed, violet extra, blue skipped,
+   pink voiced wrongly (a haraka, madd, letter or shadda) */
 ::highlight(tl-sus){background-color:rgba(150,160,180,.2);text-decoration:underline dotted 2px rgba(170,180,200,.95)}
 ::highlight(tl-wrong){background-color:rgba(224,82,90,.26);color:#ff7d84;text-decoration:underline wavy 1.5px #e0525a}
 ::highlight(tl-miss){background-color:rgba(240,165,58,.26);color:#ffb54f;text-decoration:underline solid 2px #f0a53a}
 ::highlight(tl-extra){background-color:rgba(168,121,240,.28);color:#c6a6ff;text-decoration:underline solid 2px #a879f0}
 ::highlight(tl-skip){background-color:rgba(78,163,255,.24);color:#85c1ff;text-decoration:underline double 2px #4ea3ff}
+::highlight(tl-pron){background-color:rgba(236,96,160,.24);color:#ff8cc2;text-decoration:underline dashed 2px #ec60a0}
 :root.light ::highlight(tl-sus){background-color:rgba(90,100,120,.12);text-decoration:underline dotted 2px rgba(90,100,120,.8)}
 :root.light ::highlight(tl-wrong){background-color:rgba(214,58,68,.14);color:#bf2b36;text-decoration:underline wavy 1.5px #d63a44}
 :root.light ::highlight(tl-miss){background-color:rgba(230,140,20,.16);color:#a85f00;text-decoration:underline solid 2px #e08a14}
 :root.light ::highlight(tl-extra){background-color:rgba(130,80,220,.13);color:#6a3fc4;text-decoration:underline solid 2px #8a5ae0}
 :root.light ::highlight(tl-skip){background-color:rgba(30,110,220,.12);color:#1c63c4;text-decoration:underline double 2px #2f7fe0}
-.t-wrong{--tc:#e0525a}.t-miss{--tc:#f0a53a}.t-extra{--tc:#a879f0}.t-skip{--tc:#4ea3ff}
-:root.light .t-wrong{--tc:#d63a44}:root.light .t-miss{--tc:#e08a14}:root.light .t-extra{--tc:#8a5ae0}:root.light .t-skip{--tc:#2f7fe0}
+:root.light ::highlight(tl-pron){background-color:rgba(200,40,120,.12);color:#a8195e;text-decoration:underline dashed 2px #c8287a}
+.t-wrong{--tc:#e0525a}.t-miss{--tc:#f0a53a}.t-extra{--tc:#a879f0}.t-skip{--tc:#4ea3ff}.t-pron{--tc:#ec60a0}
+:root.light .t-wrong{--tc:#d63a44}:root.light .t-miss{--tc:#e08a14}:root.light .t-extra{--tc:#8a5ae0}:root.light .t-skip{--tc:#2f7fe0}:root.light .t-pron{--tc:#c8287a}
 .mv.tl-err.tl-word{text-decoration:none}
 .vh-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tl-field{display:flex;gap:10px;margin:0 0 12px}
@@ -1216,8 +1219,8 @@ select.name-in option{color:#111}
 .tl-ar{font-family:"Amiri Quran",serif;font-size:calc(var(--ar-size) * .9);line-height:2.15;direction:rtl;text-align:right;margin:4px 0 6px}
 .tl-ar mark{background:color-mix(in srgb,var(--tc,#e0525a) 20%,transparent);color:inherit;border-radius:7px;padding:0 3px;box-shadow:inset 0 -2.5px 0 var(--tc,#e0525a)}
 .tl-ar mark sup{font:700 10.5px/1 Inter,system-ui,sans-serif;color:var(--tc,#e0525a);margin-inline-start:2px}
-.tl-mi .n.t-wrong,.tl-mi .n.t-miss,.tl-mi .n.t-extra,.tl-mi .n.t-skip{background:var(--tc)}
-.tl-mi b.t-wrong,.tl-mi b.t-miss,.tl-mi b.t-extra,.tl-mi b.t-skip{color:var(--tc)}
+.tl-mi .n.t-wrong,.tl-mi .n.t-miss,.tl-mi .n.t-extra,.tl-mi .n.t-skip,.tl-mi .n.t-pron{background:var(--tc)}
+.tl-mi b.t-wrong,.tl-mi b.t-miss,.tl-mi b.t-extra,.tl-mi b.t-skip,.tl-mi b.t-pron{color:var(--tc)}
 .tl-key i.u{height:4px;border-radius:2px;vertical-align:2px}
 .tl-mi{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:5px 0}
 .tl-mi .n{flex:none;width:19px;height:19px;margin-top:2px;border-radius:50%;background:#e0525a;color:#fff;font:700 11px/19px Inter,system-ui,sans-serif;text-align:center}
@@ -2006,6 +2009,49 @@ select.name-in option{color:#111}
 #srMini .icon-btn{width:40px;height:40px;flex:none}
 #srMini .mini-bar{position:absolute;left:18px;right:18px;bottom:4px;height:2.5px;border-radius:2px;background:var(--field);overflow:hidden}
 #srMini .mini-bar i{display:block;height:100%;background:var(--accent);width:0}
+
+/* ---------- Masjids near you (3.45) ---------- */
+.ms-list{padding:2px 0}
+.ms-row{display:flex;align-items:center;gap:2px;padding-right:6px}
+.ms-row+.ms-row{border-top:1px solid var(--field-border)}
+.ms-main,.ms-hh{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:12px 6px 12px 14px;text-align:left}
+.ms-main:active,.ms-hh:active{opacity:.7}
+.ms-ic{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.ms-ic svg{width:22px;height:22px}
+.ms-t{flex:1;min-width:0}
+.ms-t>b{display:block;font-size:15.5px;font-weight:680;line-height:1.25}
+.ms-t small{display:block;font-size:12.5px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.ms-iq{display:block;font-size:12.5px;font-weight:600;color:var(--accent);margin-top:3px}
+.ms-iq b{font-weight:720}
+.ms-iq.dim{color:var(--text-3);font-weight:560}
+.ms-tag{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:99px;vertical-align:2px;margin-left:4px;color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,transparent)}
+.ms-km{font-size:13px;font-weight:650;color:var(--text-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ms-star{flex:none;color:var(--text-3)}
+.ms-star.on,.ms-star-p.on svg{color:#e0a23a}
+.ms-star svg{width:21px;height:21px}
+.ms-star-p svg{width:17px;height:17px}
+.ms-home{padding:6px 12px 14px}
+.ms-hh{padding:8px 2px 10px}
+.ms-hh .go{font-size:22px;color:var(--text-3)}
+.ms-hero{margin:2px 0 6px}
+#msSheet .pt-row .tm,.ms-home .pt-row .tm{min-width:84px}
+.ms-cols{display:grid;grid-template-columns:1fr 84px 84px;gap:10px;padding:0 4px 2px 12px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);text-align:right}
+.ms-cols span:first-child{text-align:left}
+.pt-row .tm.ms-ad{color:var(--text-2);font-weight:560}
+.ms-sync{padding:12px 4px 4px;margin-top:6px;border-top:1px solid var(--field-border)}
+.ms-wait{padding:18px 8px;text-align:center;color:var(--text-2);font-size:14px}
+.ms-spin{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border-radius:50%;border:2px solid color-mix(in srgb,var(--accent) 30%,transparent);border-top-color:var(--accent);animation:msSpin .8s linear infinite}
+@keyframes msSpin{to{transform:rotate(360deg)}}
+.ms-near-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 8px 10px}
+.ms-near-h .link-btn{max-width:50%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-rad{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.ms-rad .opt-row{flex:1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.ms-rad .opt-row button{flex:1 0 auto;height:36px;padding:0 10px;font-size:13.5px}
+.ms-near-h>span{display:flex;align-items:center;gap:6px;min-width:0}
+.ms-sh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.ms-tip{text-align:center;margin:12px 10px}
+a.pill-btn{color:inherit;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.ms-spin{animation:none}}
 </style>
 <link rel="stylesheet" href="web/desktop.css">
 </head>
@@ -2103,6 +2149,10 @@ select.name-in option{color:#111}
   <section class="view" id="v-salah">
     <div class="t-back"><button class="icon-btn" id="ptBack" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="eyebrow" style="margin:0">Prayer times</span></div>
     <div id="ptBody"></div>
+  </section>
+  <section class="view" id="v-masjid">
+    <div class="t-back sub-back"><button class="icon-btn" id="msBack" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="eyebrow sub-back-l" style="margin:0">More</span></div>
+    <div id="msBody"></div>
   </section>
   <section class="view" id="v-times">
     <div class="t-back sub-back"><button class="icon-btn" data-subback aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="eyebrow sub-back-l" style="margin:0">More</span></div>
@@ -2272,13 +2322,13 @@ select.name-in option{color:#111}
       <p><b>Adhkar &amp; Ruqyah</b>: morning and evening adhkar from the Morning-and-Evening-Adhkar-DB (MIT), which follows Hisn al-Muslim with each source and grading; one narration graded weak there is left out. The other adhkar and the ruqyah are only from the Qur'an, Bukhari and Muslim, or narrations graded sahih or hasan, each shown with its reference. References to Bukhari or Muslim open the full hadith in the app.</p>
       <p><b>Recitations</b> stream from everyayah.com (verse by verse) and mp3quran.net (whole surahs, with their verse timings), and are saved on this device only if you download them. <b>Tajweed colours</b>: the colour scheme of the King Fahd Complex tajweed mushaf, as on quran.com. Rule positions from quran.com's tajweed text (via the MIT-licensed react-native-quran-tajweed package), checked against that mushaf. <b>Madinah page numbers</b>: the quran-meta package (MIT).</p>
       <p><b>Seerah</b>: <i>Seerah in Sahih al-Bukhari</i>, the biography chapters of Sahih al-Bukhari arranged by event, in Arabic, English (Muhsin Khan) and Urdu from the open hadith-api (fawazahmed0), numbered as on sunnah.com, with the chapter order taken from the OpenITI text of Bukhari. <i>Shama'il al-Tirmidhi</i> in Arabic and English from the open hadith-json database (sunnah.com), via the islamic-library-data project. <i>The Great Battles</i>: scenes, maps, questions and recorded narration from the open islamic-library-data project (github.com/mohammed-2-5/islamic-library-data), written from Ibn Hisham, al-Waqidi and the Musnad of Ahmad; the narration is downloaded from the jsDelivr CDN when you first play a battle. Classical biographies in Arabic from the OpenITI corpus (CC BY-NC-SA 4.0, via al-Maktaba al-Shamila), all in the public domain, with the modern editors' footnotes and prefaces left out: <i>Nur al-Yaqin</i> by Muhammad al-Khudari (d. 1927), <i>al-Fusul fi Sirat al-Rasul</i> by Ibn Kathir (d. 1373), <i>Jawami' al-Sira</i> by Ibn Hazm (d. 1064), <i>Mukhtasar Sirat al-Rasul</i> by Muhammad ibn Abd al-Wahhab (d. 1792) and the <i>Sirah</i> of Ibn Hisham (d. 833). Apart from Bukhari, these include some reports graded weak. Reading aloud uses the text-to-speech voice on your device.</p>
-      <p><b>Check my recitation</b> uses Tilawa (github.com/yazinsai/tilawa, MIT licence), which runs entirely on your phone. Its speech model is trained on Tarteel's tlog dataset (CC BY 4.0) and the other datasets in its NOTICE, and its Qur'an reference is from Tanzil (Uthmani). It checks the words recited, not tajweed.</p>
+      <p><b>Check my recitation</b> uses Tilawa (github.com/yazinsai/tilawa, MIT licence), which runs entirely on your phone. Its speech model is trained on Tarteel's tlog dataset (CC BY 4.0) and the other datasets in its NOTICE, and its Qur'an reference is from Tanzil (Uthmani). It checks the words recited and how they're voiced: the harakat, madd and letters that sound alike. It doesn't grade every tajweed rule.</p>
       <p><b>Fonts</b>: Amiri Quran, Inter, Playfair Display, Cormorant Garamond, Dancing Script, Great Vibes, Caveat, Quicksand, Bebas Neue and DSEG7, all under the SIL Open Font License.</p>
       <p><button class="pill-btn" id="openSunnah">Open sunnah.com</button> <button class="pill-btn" id="openQuran">Open quran.com</button></p>
     </div>
     <div class="section-h">Your privacy</div>
     <div id="privFull"></div>
-    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.42</div>
+    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.45</div>
   </section>
 </div></main>
 
@@ -3475,6 +3525,7 @@ const MORE = [
     ['saved', 'Saved', 'Everything you have saved', MI('<path d="M6 3.5h12v17l-6-4-6 4z"/>'), '#8a6cf0']]],
   ['Prayer', [
     ['salah', 'Prayer times', 'Today and the month for your location', MI('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'), '#2d9bd6'],
+    ['masjid', 'Masjids near you', 'Live iqamah times from your masjid', MI('<path d="M12 3.2c2.6 1.9 5 3.6 5 6.3H7c0-2.7 2.4-4.4 5-6.3z"/><path d="M5.5 20.5v-8.2a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v8.2"/><path d="M3 20.5h18M10 20.5v-3.5a2 2 0 0 1 4 0v3.5"/>'), '#2f9e6e'],
     ['qibla', 'Qibla', 'Compass pointing to the Kaaba', MI('<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11z"/>'), '#1f8f86'],
     ['alerts', 'Adhan & alerts', 'A sound or a notice for each prayer', MI('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>'), '#d9822b'],
     ['dock', 'Dock clock', 'Clock, calendar, verses and the next prayer for your stand', MI('<rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M8 20h8M12 16v4"/><path d="M8 10h2.5M13.5 8.5v3"/>'), '#c9763a']]],
@@ -3510,7 +3561,7 @@ const TOP_TABS = ['today', 'read', 'listen', 'tracker', 'more'];
 let lastTop = 'today';
 function go(t) {
   if (TOP_TABS.includes(t)) lastTop = t;
-  else if (['times', 'library', 'mine', 'settings', 'seerah'].includes(t) && lastTop !== 'today') lastTop = 'more';
+  else if (['times', 'library', 'mine', 'settings', 'seerah', 'masjid'].includes(t) && lastTop !== 'today') lastTop = 'more';
   tab = t;
   $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + t));
   const tb = TOP_TABS.includes(t) ? t : lastTop;
@@ -3530,6 +3581,7 @@ function go(t) {
   if (t === 'read') renderRead();
   if (t === 'more') renderMore();
   if (t === 'seerah') srRender();
+  if (t === 'masjid') msRender();
 }
 $('#tabbar').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { haptic(); go(b.dataset.tab); } });
 
@@ -3948,7 +4000,7 @@ function pracRender() {
   const I = p => `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
   const r = set.tlLast, m = r && QMETA[r.n - 1];
   const ago = t => { const d = Math.round((Date.now() - t) / 864e5); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; };
-  el.innerHTML = `<button class="glass" data-prac="recite">${I('<rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>')}<b>Check my recitation</b><small>Recite aloud and Noor marks a missed, wrong or extra word as you go</small></button>`
+  el.innerHTML = `<button class="glass" data-prac="recite">${I('<rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>')}<b>Check my recitation</b><small>Recite aloud and Noor marks a missed or wrong word, haraka or madd as you go</small></button>`
     + `<button class="glass" data-prac="tafsir">${I('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7.5h8M8 11h6"/>')}<b>Tafsir</b><small>Ibn Kathir's explanation of any verse, to read or listen to</small></button>`
     + (m && r.m ? `<button class="glass last" data-prac="last">${I('<path d="M5 12l4.5 4.5L19 7"/>')}<div><b>Last check: ${esc(m.tr)} ${r.from}–${r.to}</b><small>${r.m.length ? r.m.length + (r.m.length === 1 ? ' mistake' : ' mistakes') + ' to review' : 'No mistakes'} · ${ago(r.at)}</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>` : '');
 }
@@ -4384,7 +4436,11 @@ function focusSheet(first) {
    file:// URL, which can't fetch, so the app serves assets/tilawa at https://noor.assets/tilawa/ (Tilawa.java). */
 const TL_MIC = '<rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>';
 const TL_BASE = location.protocol === 'file:' ? 'https://noor.assets/tilawa/' : new URL('tilawa/', location.href).href;
-const TL_ERR = { wrong_word: 'Wrong word', omitted_word: 'Missed word', added_word: 'Extra word', skipped_passage: 'Skipped part' };
+const TL_ERR = { wrong_word: 'Wrong word', omitted_word: 'Missed word', added_word: 'Extra word', skipped_passage: 'Skipped part', short_vowel: 'Wrong haraka', missing_shadda: 'Shadda not held', missing_letter: 'Letter left out', wrong_letter: 'Letter changed' };
+const TL_V = { a: 'fatha', i: 'kasra', u: 'damma', A: 'long ā (madd)', I: 'long ī (madd)', U: 'long ū (madd)' };
+const TL_L = { 'ح': 'ḥā', 'ه': 'hā', 'خ': 'khā', 'ع': "'ayn", 'ء': 'hamza', 'ص': 'ṣād', 'س': 'sīn', 'ض': 'ḍād', 'د': 'dāl', 'ظ': 'ẓā', 'ط': 'ṭā', 'ت': 'tā', 'ق': 'qāf', 'ك': 'kāf', 'ذ': 'dhāl', 'ز': 'zāy', 'ث': 'thā', 'غ': 'ghayn', 'ب': 'bā', 'ج': 'jīm', 'ر': 'rā', 'ش': 'shīn', 'ف': 'fā', 'ل': 'lām', 'م': 'mīm', 'ن': 'nūn', 'و': 'wāw', 'ي': 'yā', 'ں': 'nūn (hidden)' };
+const tlLong = c => 'AIU'.includes(c);
+const tlErr = m => m.o === '' && m.c === 'short_vowel' ? 'Haraka left out' : m.o === '' && m.c === 'madd_natural' ? 'Madd left out' : TL_ERR[m.c] || (m.c === 'madd_natural' ? (tlLong(m.x) ? 'Madd too short' : 'Vowel stretched') : /^consonant_/.test(m.c) ? 'Letter changed' : 'Mistake');
 const TL = { want: 0, from: 1, w: null, far: null, res: null, V: null, lib: null, t: null, loading: null, s: null, mic: null, sn: null, g: -1, marks: {}, last: null, ref: null, words: null, pct: 0, state: null };
 // Tilawa caches nothing here: the files are already on the phone. The reference bytes are kept to show the words.
 const TL_STORE = { get: async () => null, put: async (k, b) => { if (/^reference\//.test(k)) TL.ref = b; }, delete: async () => {}, keys: async () => [] };
@@ -4398,19 +4454,18 @@ if (location.protocol === 'file:' && window.AudioWorklet && URL.createObjectURL)
     return b ? b.text().then(src => add.call(this, 'data:text/javascript;charset=utf-8,' + encodeURIComponent(src), opt)) : add.call(this, u, opt);
   };
 }
-function tlScript() {
-  return TL.lib || (TL.lib = new Promise((ok, no) => {
-    if (window.NoorTilawa) return ok(window.NoorTilawa);
-    const s = document.createElement('script'); s.src = 'tilawa/tilawa.js';
-    s.onload = () => window.NoorTilawa ? ok(window.NoorTilawa) : no(new Error('Tilawa did not load'));
-    s.onerror = () => { TL.lib = null; s.remove(); no(new Error('Tilawa did not load')); };
+function tlScript() {   // Tilawa, and Noor's pronunciation check over its evidence (tilawa/pron.js)
+  return TL.lib || (TL.lib = Promise.all([['NoorTilawa', 'tilawa/tilawa.js'], ['NoorPron', 'tilawa/pron.js']].map(([g, src]) => window[g] || new Promise((ok, no) => {
+    const s = document.createElement('script'); s.src = src;
+    s.onload = () => window[g] ? ok() : no(new Error('Tilawa did not load'));
+    s.onerror = () => { s.remove(); no(new Error('Tilawa did not load')); };
     document.head.appendChild(s);
-  }));
+  }))).then(() => window.NoorTilawa, e => { TL.lib = null; throw e; }));
 }
 function tlLoad() {
   if (TL.t) return Promise.resolve(TL.t);
   if (!TL.loading) TL.loading = tlScript().then(T => T.createTilawa({
-    tier: 'lite', assetBase: TL_BASE, wasmPaths: { wasm: TL_BASE + 'runtime/ort/1.30.0/ort-wasm-simd-threaded.wasm' }, storage: TL_STORE,
+    tier: 'lite', assetBase: TL_BASE, wasmPaths: { wasm: TL_BASE + 'runtime/ort/1.30.0/ort-wasm-simd-threaded.wasm' }, storage: TL_STORE, recordEvidence: true,
     onProgress: p => { const w = { reference: [0, .2], model: [.2, .85], warmup: [.85, 1] }[p.stage] || [0, 1]; TL.pct = w[0] + (w[1] - w[0]) * (p.fraction || 0); if (TL.state === 'load') tlBar('load'); }
   })).then(t => (TL.t = t), e => { TL.loading = null; throw e; });
   return TL.loading;
@@ -4427,8 +4482,16 @@ function tlFrom() {
 const TL_MARK = /^[ۖ-ۭؕ-ؚ࣓-ࣿ]+$/;
 const TL_ODD = new Set(['2:72', '15:7', '27:20', '36:22', '37:164', '41:47']);
 const TL_HL = !!(window.CSS && CSS.highlights && window.Highlight);
-const TL_COL = { wrong_word: 'wrong', omitted_word: 'miss', added_word: 'extra', skipped_passage: 'skip' }, tlCol = c => TL_COL[c] || 'wrong';
+const TL_COL = { wrong_word: 'wrong', omitted_word: 'miss', added_word: 'extra', skipped_passage: 'skip' }, tlCol = c => TL_COL[c] || 'pron';
 const TL_SAY = { wrong_word: 'A different word was recited here', omitted_word: 'This word was left out', added_word: 'An extra word was recited here', skipped_passage: 'A part was skipped, starting at this word' };
+function tlSay(m) {
+  if (TL_SAY[m.c] || !m.x) return TL_SAY[m.c] || 'Noor flagged this word';
+  if (m.o === '') return m.c === 'missing_letter' ? `The letter ${m.x} (${TL_L[m.x] || m.x}) wasn't heard` : `The ${TL_V[m.x]} wasn't heard`;
+  if (m.c === 'short_vowel') return `Heard a ${TL_V[m.o]} where it has a ${TL_V[m.x]}`;
+  if (m.c === 'madd_natural') return tlLong(m.x) ? `The ${TL_V[m.x]} was read short, as a ${TL_V[m.o]}` : `The ${TL_V[m.x]} was stretched into a ${TL_V[m.o]}`;
+  if (m.c === 'missing_shadda') return `The shadda on ${m.x} wasn't held`;
+  return `Sounded like ${m.o} (${TL_L[m.o] || m.o}) instead of ${m.x} (${TL_L[m.x] || m.x})`;
+}
 const tlTok = t => !!t && !TL_MARK.test(t) && !t.includes('۝');
 const tlM = e => ({ c: e.errorClass, s: e.location.surah, a: e.location.ayah, w: e.location.word });
 function tlTokens(n) {   // the words of each verse of surah n, as the app shows them
@@ -4460,7 +4523,7 @@ function tlRange(g, w) {
 }
 function tlHL() {
   if (!TL_HL) return;
-  const s = TL.sn, now = new Highlight(), sus = new Highlight(), K = { wrong: new Highlight(), miss: new Highlight(), extra: new Highlight(), skip: new Highlight() };
+  const s = TL.sn, now = new Highlight(), sus = new Highlight(), K = { wrong: new Highlight(), miss: new Highlight(), extra: new Highlight(), skip: new Highlight(), pron: new Highlight() };
   if (s) {
     const add = (hl, a, w) => { const r = tlRange(s.start + a - 1, w); if (r) hl.add(r); return !!r; };
     if (TL.s && TL.w) add(now, TL.w.ayah, TL.w.word);
@@ -4469,7 +4532,18 @@ function tlHL() {
   }
   CSS.highlights.set('tl-now', now); CSS.highlights.set('tl-sus', sus); for (const k in K) CSS.highlights.set('tl-' + k, K[k]);
 }
-const tlList = () => TL.res ? TL.res.m : TL.sn ? Object.values(TL.marks).filter(e => e.state === 'confirmed').map(tlM).filter(m => m.s === TL.sn.n) : [];
+const tlList = () => TL.res ? TL.res.m : TL.sn ? Object.values(TL.marks).filter(e => e.state === 'confirmed').map(tlM).filter(m => m.s === TL.sn.n).concat(TL.pron || []) : [];
+/* How each word was voiced, verses from..to. Tilawa's checker compares words only; its model also hears every haraka,
+   madd and letter, which tilawa/pron.js compares with the reference. Words Tilawa already marks are left to it.
+   ponytail: re-aligns the whole check each time a verse ends; fine for a surah or a juz', window it if sessions run hours. */
+function tlPron(sess, n, to, ms) {
+  try {
+    tlWord({});   // parses the reference once
+    if (!window.NoorPron || !TL.P || to < TL.from) return [];
+    const skip = new Set(ms.filter(m => m.s === n && m.c !== 'added_word').map(m => m.a + ':' + m.w));
+    return NoorPron.check(sess.evidence(), TL.P, n, TL.from, to, skip).map(i => ({ c: i.errorClass, s: n, a: i.ayah, w: i.word, x: i.expected, o: i.observed }));
+  } catch (e) { return []; }
+}
 
 function tlSheet(n, from) {
   if (TL.s) { tlStop(); return; }
@@ -4479,10 +4553,10 @@ function tlSheet(n, from) {
   const m0 = QMETA[n - 1];
   openSheet(`<h3>Check my recitation</h3>
     <div class="about" style="padding:0 0 10px">Recite aloud at your normal pace, from memory or from the page. Noor follows you word by word and marks each mistake on the word itself. Stop whenever you like for a review.</div>
-    <div class="tl-key" aria-hidden="true"><span><i style="background:color-mix(in srgb,var(--accent) 45%,transparent)"></i>Where you are</span><span><i style="background:rgba(150,160,180,.55)"></i>Checking</span><span class="t-wrong"><i class="u" style="background:var(--tc)"></i>Wrong word</span><span class="t-miss"><i class="u" style="background:var(--tc)"></i>Missed word</span><span class="t-extra"><i class="u" style="background:var(--tc)"></i>Extra word</span><span class="t-skip"><i class="u" style="background:var(--tc)"></i>Skipped part</span></div>
+    <div class="tl-key" aria-hidden="true"><span><i style="background:color-mix(in srgb,var(--accent) 45%,transparent)"></i>Where you are</span><span><i style="background:rgba(150,160,180,.55)"></i>Checking</span><span class="t-wrong"><i class="u" style="background:var(--tc)"></i>Wrong word</span><span class="t-miss"><i class="u" style="background:var(--tc)"></i>Missed word</span><span class="t-extra"><i class="u" style="background:var(--tc)"></i>Extra word</span><span class="t-skip"><i class="u" style="background:var(--tc)"></i>Skipped part</span><span class="t-pron"><i class="u" style="background:var(--tc)"></i>Haraka, madd or letter</span></div>
     <div class="tl-field"><label>Surah<select class="name-in" id="tlS">${QMETA.map(m => `<option value="${m.n}" ${m.n === n ? 'selected' : ''}>${m.n}. ${esc(m.tr)}</option>`).join('')}</select></label>
       <label style="flex:0 0 100px">From verse<input class="name-in" id="tlA" type="number" inputmode="numeric" min="1" max="${m0.count}" value="${Math.min(from, m0.count)}"></label></div>
-    <div class="tl-note">It listens on this device only: nothing is recorded or sent. It checks the words, not tajweed or pronunciation, and isn't made for very fast recitation or children's voices.</div>
+    <div class="tl-note">It listens on this device only: nothing is recorded or sent. It checks the words and how they're voiced (harakat, madd, letters that sound alike), not every tajweed rule, and isn't made for very fast recitation or children's voices.</div>
     <button class="pill-btn primary" id="tlGo" style="width:100%;justify-content:center">${MI(TL_MIC)} Start listening</button>`);
   $('#tlS').onchange = () => { const m = QMETA[$('#tlS').value - 1]; $('#tlA').max = m.count; $('#tlA').value = 1; };
   $('#tlGo').onclick = () => {
@@ -4508,7 +4582,7 @@ async function tlStart(s, from, prep) {
   for (let i = 0; i < 60 && rSurah !== s && TL.state === 'load'; i++) await new Promise(ok => setTimeout(ok, 50));   // the reader may still be opening (tajweed data)
   if (rSurah !== s || TL.state !== 'load') { if (prep) prep.release(); return; }
   const sess = t.startMemorization({ surah: s.n, fromAyah: from, toAyah: s.count }, { confirm: { after: 'next-word' } });
-  Object.assign(TL, { s: sess, sn: s, g: -1, marks: {}, from, w: null, far: null, res: null });
+  Object.assign(TL, { s: sess, sn: s, g: -1, marks: {}, pron: [], from, w: null, far: null, res: null });
   sess.subscribe(e => { if (TL.s === sess) tlEvent(e, s); });
   try { TL.mic = await t.listen(sess, prep ? { prepared: prep } : undefined); }
   catch (e) {
@@ -4519,6 +4593,7 @@ async function tlStart(s, from, prep) {
   TL.state = 'on'; tlBar('on'); updateReaderBar();
 }
 function tlEvent(e, s) {
+  const sess = TL.s;
   if (e.type === 'position') {
     // Openings like the basmala or "al-hamdu lillah" occur in many places, so the tracker stays "ambiguous" for a few
     // seconds before it locks. The passage is known, so follow its candidate inside the passage straight away.
@@ -4529,6 +4604,14 @@ function tlEvent(e, s) {
     if (!TL.far || c.ayah > TL.far.ayah || (c.ayah === TL.far.ayah && c.word > TL.far.word)) TL.far = c;
     const g = s.start + c.ayah - 1;
     if (g !== TL.g) {
+      if (c.ayah > TL.from) setTimeout(() => {   // the verse before is finished: check how it was voiced
+        if (TL.s !== sess) return;
+        const was = new Set((TL.pron || []).map(m => m.a + ':' + m.w + m.c));
+        TL.pron = tlPron(sess, s.n, c.ayah - 1, Object.values(TL.marks).filter(e => e.state === 'confirmed').map(tlM));
+        const nw = TL.pron.filter(m => !was.has(m.a + ':' + m.w + m.c));
+        if (nw.length) { haptic(); const m = nw[0], w = tlWordAt(s.n, m.a, m.w); $('#tlSay').textContent = `${tlErr(m)} in verse ${m.a}${w ? ': ' + w : ''}`; }
+        tlPaint(); tlBar('on');
+      }, 0);
       TL.g = g; $$('.tl-now').forEach(x => x.classList.remove('tl-now'));
       const el = tlEl(g);
       if (el) { el.classList.add('tl-now'); if (!BK.on) { const r = el.getBoundingClientRect(); if (r.top < 140 || r.bottom > innerHeight - 110) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
@@ -4540,7 +4623,7 @@ function tlEvent(e, s) {
       if (e.state === 'confirmed' && (!was || was.state !== 'confirmed')) {
         haptic();
         const w = tlWordAt(s.n, e.location.ayah, e.location.word);
-        $('#tlSay').textContent = `${TL_ERR[e.errorClass] || 'Mistake'} in verse ${e.location.ayah}${w ? ': ' + w : ''}`;
+        $('#tlSay').textContent = `${tlErr(tlM(e))} in verse ${e.location.ayah}${w ? ': ' + w : ''}`;
       }
     } else delete TL.marks[e.id];
     tlPaint(); tlBar('on');
@@ -4555,14 +4638,15 @@ function tlPaint() {
   }
   tlHL();
 }
-function tlClear() { $$('.tl-now').forEach(x => x.classList.remove('tl-now')); TL.marks = {}; TL.res = null; TL.w = null; tlPaint(); }
+function tlClear() { $$('.tl-now').forEach(x => x.classList.remove('tl-now')); TL.marks = {}; TL.pron = []; TL.res = null; TL.w = null; tlPaint(); }
 async function tlStop() {
   const s = TL.s, m = TL.mic; if (!s) return;
   TL.mic = null; TL.state = 'stopping'; tlBar('stopping');
   TL.ending = (m ? m.stop() : s.end()).catch(() => {}); await TL.ending; TL.ending = null;
   const sn = TL.sn, far = TL.far;
+  const mw = s.mistakes().map(tlM).filter(x => x.s === sn.n);
   TL.res = { n: sn.n, from: TL.from, to: far ? Math.max(TL.from, far.ayah) : TL.from, far: far ? [far.ayah, far.word] : null, at: Date.now(),
-    m: s.mistakes().map(tlM).filter(x => x.s === sn.n).sort((a, b) => a.a - b.a || a.w - b.w) };
+    m: mw.concat(far ? tlPron(s, sn.n, far.ayah, mw) : []).sort((a, b) => a.a - b.a || a.w - b.w) };
   if (far) { set.tlLast = TL.res; saveSet(); pracRender(); }
   TL.s = null; TL.w = null; TL.state = 'done'; $$('.tl-now').forEach(x => x.classList.remove('tl-now'));
   tlPaint(); tlBar('done'); updateReaderBar();
@@ -4595,7 +4679,7 @@ function tlBar(mode) {
 }
 function tlWord(l) {   // the Arabic word Tilawa means, from its reference (Tanzil Uthmani)
   try {
-    if (!TL.words && TL.ref) { const r = JSON.parse(new TextDecoder().decode(TL.ref)); TL.words = {}; r.ayahs.forEach(a => { TL.words[a.s + ':' + a.a] = a.w; }); TL.ref = null; }
+    if (!TL.words && TL.ref) { const r = JSON.parse(new TextDecoder().decode(TL.ref)); TL.words = {}; TL.P = []; r.ayahs.forEach(a => { TL.words[a.s + ':' + a.a] = a.w; TL.P.push({ s: a.s, a: a.a, p: a.p, gem: a.aux.gem }); }); TL.ref = null; }
     const w = TL.words && TL.words[l.surah + ':' + l.ayah]; return w ? w[l.word - 1] || '' : '';
   } catch (e) { return ''; }
 }
@@ -4612,7 +4696,7 @@ function tlReview() {
     let k = 0;
     const text = odd ? esc(ar) : ar.split(/(\s+)/).map(t => { if (/^\s*$/.test(t) || !tlTok(t)) return esc(t); k++; return idx[k] ? `<mark class="t-${idx[k].c}">${esc(t)}<sup>${idx[k].k.join(',')}</sup></mark>` : esc(t); }).join('');
     const items = ms.map(m => { const w = odd ? tlWord({ surah: r.n, ayah: a, word: m.w }) : (T[a - 1] || [])[m.w - 1] || '';
-      return `<div class="tl-mi"><span class="n t-${tlCol(m.c)}" aria-hidden="true">${m.k}</span><div><b class="t-${tlCol(m.c)}">${esc(TL_ERR[m.c] || 'Check this word')}</b>${w ? `<span class="w" dir="rtl" lang="ar">${esc(w)}</span>` : ''}<small>${esc(TL_SAY[m.c] || 'Noor flagged this word')}${odd ? '' : ` (word ${m.w})`}</small></div></div>`; }).join('');
+      return `<div class="tl-mi"><span class="n t-${tlCol(m.c)}" aria-hidden="true">${m.k}</span><div><b class="t-${tlCol(m.c)}">${esc(tlErr(m))}</b>${w ? `<span class="w" dir="rtl" lang="ar">${esc(w)}</span>` : ''}<small>${esc(tlSay(m))}${odd ? '' : ` (word ${m.w})`}</small></div></div>`; }).join('');
     return `<section class="tl-v"><h4>Verse ${r.n}:${a}</h4><div class="tl-ar" dir="rtl" lang="ar">${text}</div>${items}
       <div class="tl-va"><button class="pill-btn" data-tlp="${a}">${AIC.play}Listen</button><button class="pill-btn" data-tlg="${a}">Go to verse</button><button class="pill-btn" data-tlr="${a}">Recite from here</button></div></section>`;
   }).join('');
@@ -4620,7 +4704,7 @@ function tlReview() {
   openSheet(`<h3>Your recitation</h3><div class="about" style="padding:0 0 10px">${esc(m0.tr)} · ${new Date(r.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}</div>
     <div class="tl-sum"><div><b>${n}</b><small>${n === 1 ? 'mistake' : 'mistakes'}</small></div><div><b>${words}</b><small>words checked</small></div><div><b>${r.from}–${r.to}</b><small>verses</small></div></div>
     ${n ? verses : `<div class="tl-ok">No mistakes. Masha'Allah!</div>`}
-    <div class="tl-note" style="margin-top:4px">Noor checks the words only. A mark can now and then be wrong, especially with background noise; listen to the verse to be sure.</div>
+    <div class="tl-note" style="margin-top:4px">Noor checks the words, the harakat and madd, and letters that sound alike, not every tajweed rule. A mark can now and then be wrong, especially with background noise; listen to the verse to be sure.</div>
     <div class="actions"><button class="pill-btn" id="tlDone" style="flex:1;justify-content:center">Done</button><button class="pill-btn primary" id="tlAgain" style="flex:1;justify-content:center">Recite again</button></div>`);
   const go = a => { const el = tlEl(m0.start + a - 1); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
   $$('[data-tlp],[data-tlg],[data-tlr]').forEach(b => b.onclick = () => {
@@ -5600,7 +5684,7 @@ function trackerCardHTML() {
   const sk = activityStreak(L); plantAlarmSync();
   const [qs, qv] = QMETA.length ? locate(Q.pos) : [{ tr: '', n: 1 }, 1];
   const ptt = ptTodayTimes();
-  return `<article class="glass trk k-t" id="trkCard">${ptStripHTML()}
+  return `<article class="glass trk k-t" id="trkCard">${ptStripHTML()}${msStripHTML()}
     <button class="streak ${sk.n ? 'on' : ''}" id="streak" data-garden>${plantSVG(sk.n, { size: 60, gap: sk.gap })}<span class="st-t"><b>${sk.n ? sk.n + '-day streak' : 'No streak yet'}</b>${sk.best > sk.n ? `<span class="best">best ${sk.best}</span>` : ''}
       <small class="${sk.graceLeft ? 'wilting' : ''}">${esc(streakMsg(sk))}</small>
       <small class="gname">${esc(gardenStage(sk.n).name)}${sk.died && !sk.n ? ' · the last one withered' : ''}</small>
@@ -6424,6 +6508,7 @@ function loadAllQuran() {
   return QALL;
 }
 const FEATURES = [
+  ['Masjids near you', 'Nearby masjids with their live iqamah times', 'masjid masjids mosque mosques iqamah iqama jamaah jamat congregation jumuah jummah near nearby masjidal', () => go('masjid')],
   ['Prayer times', 'Today\'s times for your location, month timetable', 'prayer times salah salat namaz timetable schedule fajr sunrise dhuhr zuhr asr maghrib isha jummah time location method angle', () => go('salah')],
   ['Adhan & prayer alerts', 'Adhan sound or notification for each prayer', 'adhan azan athan call to prayer alarm alert muezzin makkah madinah mishary notification', () => { go('salah'); setTimeout(() => ptReady(ptCfg()) ? ptOpenSheet('alerts') : 0, 150); }],
   ['Qibla direction', 'Compass pointing to the Kaaba', 'qibla qiblah kaaba kabah direction compass makkah mecca', () => { go('salah'); setTimeout(() => { if (ptReady(ptCfg())) { ptOpenSheet('qibla'); ptQiblaStart(); } }, 150); }],
@@ -6431,7 +6516,7 @@ const FEATURES = [
   ['Listen to the Qur\'an', 'Reciters, repeat, speed, sleep timer', 'listen audio recitation reciter play husary minshawi sudais balushi alafasy repeat memorise memorize sleep timer', () => go('listen')],
   ['Read the Qur\'an', 'All 114 surahs with your progress', 'read reader quran progress khatm surah', () => go('read')],
   ['Tafsir Ibn Kathir', 'Read or listen to the tafsir of any verse', 'tafsir tafseer tafsiir ibn kathir kaseer katheer explanation commentary meaning listen audio read aloud', () => { const [s, a] = locate(Q.pos), g = Q.pos; openReader(s.n, a); setTimeout(() => tfOpen(g), 380); }],
-  ['Check my recitation', 'Recite and Noor marks a missed, wrong or extra word', 'recite recitation check mistakes mistake memorise memorize memorisation hifz hifdh tilawa tilawah microphone mic test revise revision', () => tlSheet()],
+  ['Check my recitation', 'Recite and Noor marks a missed or wrong word, haraka or madd', 'recite recitation check mistakes mistake memorise memorize memorisation hifz hifdh tilawa tilawah microphone mic test revise revision haraka harakat tashkeel fatha kasra damma madd pronunciation makharij', () => tlSheet()],
   ['Move to another phone', 'Back up your progress and restore it on a new phone', 'backup back up restore transfer move new phone export import sync iphone ios android web progress', () => goSettings('#xfer')],
   ['In Times Of…', 'Verses and hadith for how you feel', 'feel feeling emotion help anxious sad depressed grief stress anger', () => go('times')],
   ['My reminders', 'Your own reminders for the widget', 'reminder reminders note notes my mine', () => go('mine')],
@@ -6574,7 +6659,7 @@ const TOUR = [
     pts: [['', "<b>Verse and hadith of the day</b> on the Today page"], ['', '<b>Authentic sources only</b>: Bukhari, Muslim and graded hadith']] },
   { c: ['#5f9c80', '#2d5f86'], i: TI('<rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>'),
     h: 'Check your recitation', p: 'Recite from memory and Noor follows you word by word, right on your phone.',
-    pts: [['', '<b>Check my recitation</b>: tap the microphone in the reader. Missed, wrong or extra words are marked on their verse. Nothing is recorded or sent'], ['', '<b>With the prayers</b>: on the Read tab, the surahs read with Fajr, Jumu\'ah, Maghrib, Witr and at night, each with its hadith'], ['', '<b>Sukoon</b>: a calm theme without the glass, in Settings, Make it yours']] },
+    pts: [['', '<b>Check my recitation</b>: tap the microphone in the reader. Missed or wrong words, harakat and madd are marked on the word. Nothing is recorded or sent'], ['', '<b>With the prayers</b>: on the Read tab, the surahs read with Fajr, Jumu\'ah, Maghrib, Witr and at night, each with its hadith'], ['', '<b>Sukoon</b>: a calm theme without the glass, in Settings, Make it yours']] },
   { c: ['#6f7fe6', '#11b5a4'], i: TI('<rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/>'),
     h: 'Everything in five tabs', p: 'Today, Read, Listen, Progress and More. Swipe left or right to move between them.',
     pts: [['', '<b>Today</b> opens with <b>Pick up where you left off</b>: back to your verse, or resume the recitation where it stopped'], ['', '<b>Shortcuts</b> for the adhkar of the hour, focus reading, Qibla and how you feel'], ['', '<b>Progress</b>: your prayers, Qur\'an and fasting on a calendar, with each month at a glance'], ['', '<b>More</b>: In Times Of, the Library, Bukhari and Muslim, adhkar, prayer times, reminders and settings']] },
@@ -7005,6 +7090,7 @@ function ptPrivacyHTML() {
   return `<div class="glass pt-priv">${PT_ICON.shield}<div><b>Private by design</b><p>Prayer times and the Qibla are calculated on this device. Your location is never uploaded or shared. Noor has no account, no tracking and no database anywhere; everything stays on your device.</p></div></div>`;
 }
 function renderSalahAll() {
+  if (tab === 'masjid') msRender();
   if (tab === 'salah') renderSalah();
   if (tab === 'today') { const card = $('#trkCard'); if (card) card.outerHTML = trackerCardHTML(); }
   if (ptSheet) ptRenderSheet();
@@ -7312,6 +7398,7 @@ window.openFromWidget = (t, ref) => {
   else if (t === 'listen') { go('listen'); try { AU = JSON.parse(B.audioState()); } catch (e) {} if (AU.active) setTimeout(() => openPlayer(), 200); }
   else if (t === 'tracker') go('tracker');
   else if (t === 'salah') go('salah');
+  else if (t === 'masjid') go('masjid');
   else if (t === 'settings-priv') { go('settings'); openSettingsFold('Your privacy'); setTimeout(() => { const el = $('#privCard'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 150); }
   else go(t === 'mine' ? 'mine' : 'today');
 };
@@ -9684,6 +9771,259 @@ function srTodayHTML() {
   return ob();
 }; }
 setTimeout(srSync, 1200);
+
+/* ---------- Masjids near you (3.45): Masjidal directory + live salah/iqamah ----------
+   data/masjidal.json is a snapshot of masjidal.com/api/v2/masjids (that API has no CORS header);
+   rebuild with scripts/refresh-masjidal.mjs. Live times: masjidal.com/api/v1/time/range (CORS *).
+   Distances are worked out on the phone; only the chosen masjid's id is ever sent to Masjidal. */
+const MS = { dir: null, q: '', live: {}, busy: {}, err: {}, sheet: null };
+const MS_KEYS = ['fajr', 'sunrise', 'zuhr', 'asr', 'maghrib', 'isha'];   // Masjidal says zuhr; index = PT_KEYS index
+const MS_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c2.6 1.9 5 3.6 5 6.3H7c0-2.7 2.4-4.4 5-6.3z"/><path d="M5.5 20.5v-8.2a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v8.2"/><path d="M3 20.5h18M10 20.5v-3.5a2 2 0 0 1 4 0v3.5M3.8 20.5V8.5M3.8 8.5c0-1 .5-1.8.9-2.4.4.6.9 1.4.9 2.4"/></svg>';
+const MS_STAR = on => `<svg viewBox="0 0 24 24" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3.5 14.6 9l5.9.6-4.4 4 1.3 5.9L12 16.6l-5.4 2.9 1.3-5.9-4.4-4L9.4 9z"/></svg>`;
+function msCfg() { const m = set.masjid = set.masjid || {}; m.saved = m.saved || {}; m.live = m.live || {}; return m; }
+function msDir() {
+  if (MS.dir) return MS.dir;
+  try {
+    const r = new XMLHttpRequest(); r.open('GET', 'data/masjidal.json', false); r.send();
+    const j = JSON.parse(r.responseText);
+    MS.dir = { at: j.at, list: j.items.map(([id, name, st, city, state, cc, lat, lon]) => ({ id, name, addr: [st, city, state].filter(Boolean).join(', '), cc, lat, lon,
+      key: ptNorm(`${name} ${city} ${state} ${st}`) })) };
+    MS.dir.byId = Object.fromEntries(MS.dir.list.map(m => [m.id, m]));
+  } catch (e) { MS.dir = { at: '', list: [], byId: {} }; }
+  return MS.dir;
+}
+const msGet = id => msDir().byId[id] || (msCfg().saved[id] ? Object.assign({ id }, msCfg().saved[id]) : null);
+const msMi = () => { const m = msCfg(); if (m.unit) return m.unit === 'mi'; const c = ptCfg(); return ['US', 'GB', 'LR', 'MM'].includes((c.loc && c.loc.cc) || '') || /-(US|GB)$/i.test(navigator.language || ''); };
+const msDist = km => { if (km == null) return ''; if (msMi()) { const mi = km / 1.609; return mi < 0.1 ? Math.round(mi * 5280) + ' ft' : (mi < 10 ? mi.toFixed(1) : Math.round(mi)) + ' mi'; } return km < 1 ? Math.round(km * 1000) + ' m' : (km < 10 ? km.toFixed(1) : Math.round(km)) + ' km'; };
+const MS_RADII = [2, 5, 10, 25, 50];
+function msOrigin() { const c = ptCfg(); return ptReady(c) ? { lat: +c.loc.lat, lon: +c.loc.lon, name: ptPlace(c) } : null; }
+function msNear(o, rad) {
+  const lim = msMi() ? rad * 1.609 : rad, out = [];
+  for (const m of msDir().list) { const km = ptDistKm(o.lat, o.lon, m.lat, m.lon); if (km <= lim) out.push(Object.assign({ km }, m)); }
+  return out.sort((a, b) => a.km - b.km);
+}
+
+/* --- live feed --- */
+const msYmdStr = ymd => ymd.map((x, i) => i ? String(x).padStart(2, '0') : x).join('-');
+function msParse(s) { const m = /(\d{1,2}):(\d{2})\s*([AP])?/i.exec(s || ''); if (!m) return null; let h = +m[1] % 12; if (m[3] && /p/i.test(m[3])) h += 12; if (!m[3]) h = +m[1]; return [h, +m[2]]; }
+async function msFetchLive(id) {
+  const tz0 = (MS.live[id] && MS.live[id].tz) || ptTz(ptCfg()), y = ptYmd(tz0, Date.now()), y2 = ptYmd(tz0, ptAt(y, 12, 0, tz0), 1);
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+  try {
+    const r = await fetch(`https://masjidal.com/api/v1/time/range?masjid_id=${encodeURIComponent(id)}&masjid_detail=yes&from_date=${msYmdStr(y)}&to_date=${msYmdStr(y2)}`, { signal: ctl.signal });
+    const j = await r.json();
+    if (j.status !== 'success' || !j.data || !(j.data.salah || []).length) throw new Error((j.message && [].concat(j.message)[0]) || 'This masjid has no times on Masjidal yet');
+    const d = j.data, inf = d.masjid_info || {}, tz = (d.general_setting && d.general_setting.timezone) || tz0;
+    const days = d.salah.map((s, i) => { const q = (d.iqamah || [])[i] || {}; return { date: s.date, hijri: `${s.hijri_date || ''} ${s.hijri_month || ''}`.trim(),
+      salah: MS_KEYS.map(k => s[k] || ''), iq: MS_KEYS.map(k => (k === 'sunrise' ? '' : q[k] || '')), jum: [q.jummah1, q.jummah2].filter(x => x && x !== '-') }; });
+    const o = { at: Date.now(), ymd: msYmdStr(ptYmd(tz, Date.now())), tz, days, name: (inf.name || '').trim(), loc: inf.location || '', phone: inf.phone && inf.phone !== '-' ? inf.phone : '', web: /^https:\/\//.test(inf.website_url || '') ? inf.website_url : '' };
+    MS.live[id] = o; delete MS.err[id];
+    const L = msCfg().live; L[id] = o; const ks = Object.keys(L).sort((a, b) => L[b].at - L[a].at); ks.slice(10).forEach(k => { if (k !== msCfg().home) delete L[k]; });
+    saveSet();
+    if (id === msCfg().home) msSyncIq();
+    return o;
+  } catch (e) { MS.err[id] = e.name === 'AbortError' ? 'Masjidal took too long to answer' : navigator.onLine === false ? "You're offline" : (e.message || 'Could not reach Masjidal'); throw e; }
+  finally { clearTimeout(to); }
+}
+function msLive(id) { const o = MS.live[id] || msCfg().live[id]; if (o) MS.live[id] = o; return o || null; }
+const msFresh = o => o && o.ymd === msYmdStr(ptYmd(o.tz, Date.now())) && Date.now() - o.at < 12 * 3600e3;
+function msLoad(id, force) {
+  const o = msLive(id); if (MS.busy[id] || (!force && msFresh(o))) return;
+  MS.busy[id] = 1;
+  msFetchLive(id).catch(() => {}).finally(() => { delete MS.busy[id]; msRefresh(); });
+}
+/* today's (and tomorrow's) times as epoch ms in the masjid's own time zone */
+function msTimes(o) {
+  if (!o) return null;
+  const today = msYmdStr(ptYmd(o.tz, Date.now())), base = o.ymd.split('-').map(Number), out = [];
+  o.days.forEach((d, di) => {   // feed day di is o.ymd + di days; keep today and later
+    const ymd = ptYmd(o.tz, ptAt(base, 12, 0, o.tz), di); if (msYmdStr(ymd) < today) return;
+    const at = s => { const p = msParse(s); return p ? ptAt(ymd, p[0], p[1], o.tz) : null; };
+    out.push({ d, ymd, adhan: d.salah.map(at), iq: d.iq.map(at) });
+  });
+  return out;
+}
+const msDay = T => T && T.length ? (T.length > 1 && !T[0].iq.concat(T[0].adhan).some(x => x != null && x > Date.now()) ? T[1] : T[0]) : null;   // after today's last time, show tomorrow
+function msNextIq(o) {
+  const T = msTimes(o); if (!T) return null; const now = Date.now();
+  for (const day of T) for (const i of [0, 2, 3, 4, 5]) { const t = day.iq[i] != null ? day.iq[i] : null; if (t != null && t > now) return { i, t, tz: o.tz }; }
+  return null;
+}
+const msFmt = (t, tz) => t == null ? '–' : new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit', hourCycle: ptH24(ptCfg()) ? 'h23' : 'h12' }).format(new Date(t)).replace(/[  ]/g, ' ');
+function msIqLine(id) {
+  const o = msLive(id), n = msNextIq(o);
+  if (n) return `<span class="ms-iq">${PT_NAMES[n.i]} iqamah <b>${esc(msFmt(n.t, n.tz))}</b></span>`;
+  if (MS.busy[id]) return '<span class="ms-iq dim">Getting times…</span>';
+  return '<span class="ms-iq dim">Tap for iqamah times</span>';
+}
+
+/* --- my masjid → the prayer-times iqamah (shown on Today, in alerts and on the widgets) --- */
+function msSyncIq() {
+  const m = msCfg(); if (!m.home || !m.sync) return;
+  const T = msTimes(msLive(m.home)), D = msDay(T); if (!D) return;
+  const c = ptCfg(), d = D.d; let ch = 0; c.iq = c.iq || {};
+  [0, 2, 3, 4, 5].forEach(i => { const p = msParse(d.iq[i]); if (!p) return; const v = String(p[0]).padStart(2, '0') + ':' + String(p[1]).padStart(2, '0');
+    const k = PT_KEYS[i]; if (!c.iq[k] || c.iq[k].t !== 'at' || c.iq[k].v !== v) { c.iq[k] = { t: 'at', v }; ch = 1; } });
+  if (ch) { saveSet(); try { B.refreshPrayer(); } catch (e) {} renderSalahAll(); }
+}
+function msSetSync(on) {
+  const m = msCfg(), c = ptCfg();
+  if (on) { if (!m.sync) m.prevIq = JSON.parse(JSON.stringify(c.iq || {})); m.sync = true; saveSet(); msSyncIq(); msLoad(m.home, true); }
+  else { m.sync = false; if (m.prevIq) { c.iq = m.prevIq; delete m.prevIq; } saveSet(); try { B.refreshPrayer(); } catch (e) {} renderSalahAll(); }
+}
+function msSetHome(id) {
+  const m = msCfg(), x = msGet(id), wasSync = m.sync;
+  if (m.home === id) { if (wasSync) msSetSync(false); delete m.home; saveSet(); toast('No longer your masjid'); return msRefresh(); }
+  m.home = id; if (x) m.saved[id] = { name: x.name, addr: x.addr, lat: x.lat, lon: x.lon };
+  saveSet(); toast((x ? x.name : 'Masjid') + ' is now your masjid');
+  if (wasSync) { msSyncIq(); msLoad(id, true); }
+  msRefresh();
+}
+function msToggleSave(id) {
+  const m = msCfg(), x = msGet(id); if (!x) return;
+  if (m.saved[id] && m.home !== id) { delete m.saved[id]; toast('Removed from saved'); }
+  else if (!m.saved[id]) {
+    const ks = Object.keys(m.saved); if (ks.length >= 30) { toast('You can save up to 30 masjids'); return; }
+    m.saved[id] = { name: x.name, addr: x.addr, lat: x.lat, lon: x.lon }; toast('Saved'); msLoad(id);
+  } else { toast('Your masjid stays saved'); return; }
+  saveSet(); msRefresh();
+}
+/* the strip on Today, under the next prayer */
+function msStripHTML() {
+  try {
+    const m = msCfg(); if (!m.home) return '';
+    const x = msGet(m.home), o = msLive(m.home), n = msNextIq(o);
+    if (!msFresh(o)) setTimeout(() => msLoad(m.home), 400);
+    return `<button class="pt-strip one ms-strip" data-goto="masjid">${MS_ICON}<span class="pt-nx"><b>${n ? `${PT_NAMES[n.i]} iqamah ${esc(msFmt(n.t, n.tz))}` : 'My masjid'}</b><small>${esc((x && x.name) || 'Your masjid')}</small></span>${n ? `<span class="pt-cd" data-pt-left="${n.t}">${ptLeft(n.t - Date.now())}</span>` : ''}<span class="go">›</span></button>`;
+  } catch (e) { return ''; }
+}
+
+/* --- the view --- */
+function msRow(x) {
+  const m = msCfg(), sv = !!m.saved[x.id], home = m.home === x.id;
+  return `<div class="ms-row"><button class="ms-main" data-ms-open="${esc(x.id)}"><span class="ms-ic">${MS_ICON}</span><span class="ms-t"><b>${esc(x.name)}${home ? ' <i class="ms-tag">My masjid</i>' : ''}</b><small>${esc(x.addr)}</small>${msIqLine(x.id)}</span>${x.km != null ? `<span class="ms-km">${msDist(x.km)}</span>` : ''}</button>
+    <button class="icon-btn ms-star ${sv ? 'on' : ''}" data-ms-save="${esc(x.id)}" aria-label="${sv ? 'Remove from saved' : 'Save'} ${esc(x.name)}" aria-pressed="${sv}">${MS_STAR(sv)}</button></div>`;
+}
+function msHomeHTML() {
+  const m = msCfg(); if (!m.home) return '';
+  const x = msGet(m.home); if (!x) return '';
+  const o = msLive(m.home), T = msTimes(o), now = Date.now(), n = msNextIq(o);
+  let rows = '';
+  if (T && T.length) { const d = msDay(T); rows = [0, 1, 2, 3, 4, 5].map(i => `<div class="pt-row ${i === 1 ? 'sun' : ''} ${n && n.i === i && d.iq[i] === n.t ? 'on' : ''}"><span class="nm">${PT_NAMES[i]}</span><span class="tm ms-ad">${esc(msFmt(d.adhan[i], o.tz))}</span><span class="tm">${i === 1 ? '' : esc(d.iq[i] != null ? msFmt(d.iq[i], o.tz) : '–')}</span></div>`).join('')
+    + (d.d.jum.length ? `<div class="pt-row sun extra"><span class="nm">Jumu'ah</span><span class="tm" style="min-width:0">${esc(d.d.jum.join(' · '))}</span></div>` : ''); }
+  else rows = `<div class="ms-wait">${MS.busy[m.home] ? 'Getting today\'s times from Masjidal…' : esc(MS.err[m.home] || 'No times yet')}${MS.busy[m.home] ? '' : ' <button class="link-btn" data-ms-retry="' + esc(m.home) + '">Try again</button>'}</div>`;
+  return `<div class="section-h">My masjid</div>
+    <div class="glass card ms-home"><button class="ms-hh" data-ms-open="${esc(m.home)}"><span class="ms-ic">${MS_ICON}</span><span class="ms-t"><b>${esc(x.name)}</b><small>${esc(x.addr)}</small></span><span class="go">›</span></button>
+      ${n ? `<div class="pt-hero ms-hero"><small>Next iqamah</small><b>${PT_NAMES[n.i]}</b><span class="tm">${esc(msFmt(n.t, n.tz))}</span><span class="pcd" data-pt-left="${n.t}">${ptLeft(n.t - now)}</span></div>` : ''}
+      ${T && T.length ? `<div class="ms-cols"><span>${msDay(T) !== T[0] ? 'Tomorrow' : 'Today'}</span><span>Adhan</span><span>Iqamah</span></div>` : ''}<div class="pt-rows">${rows}</div>
+      ${o ? `<div class="pt-note">From Masjidal · updated ${esc(msFmt(o.at, o.tz))}${o.tz !== Intl.DateTimeFormat().resolvedOptions().timeZone ? ' · ' + esc(o.tz.replace(/_/g, ' ')) + ' time' : ''}</div>` : ''}
+      <div class="set-row flat ms-sync"><div class="lbl">Use for my prayer times<div class="sub">Its iqamah shows on Today, in Prayer times and on the home-screen widgets, and updates by itself</div></div><button class="switch ${m.sync ? 'on' : ''}" data-ms-sync aria-label="Use my masjid's iqamah times"></button></div>
+      <div class="pt-row-btns">${msActions(m.home, x, o)}</div></div>`;
+}
+function msActions(id, x, o) {
+  const dir = `https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}`;
+  return `<a class="pill-btn" href="${dir}" target="_blank" rel="noopener">${PT_ICON.pin}Directions</a>`
+    + (o && o.phone ? `<a class="pill-btn" href="tel:${esc(o.phone.replace(/[^\d+]/g, ''))}">Call</a>` : '')
+    + (o && o.web ? `<a class="pill-btn" href="${esc(o.web)}" target="_blank" rel="noopener">Website</a>` : '')
+    + `<button class="pill-btn" data-ms-share="${esc(id)}">Share times</button>`;
+}
+function msRender() {
+  const el = $('#msBody'); if (!el) return;
+  const m = msCfg(), o = msOrigin(), unit = msMi() ? 'mi' : 'km', rad = m.radius || 10, q = MS.q.trim();
+  const dir = msDir();
+  let list = '', head = '';
+  if (q) {
+    const nq = ptNorm(q), words = nq.split(' ').filter(Boolean);
+    let hits = dir.list.filter(x => words.every(w => x.key.includes(w))).map(x => Object.assign({ km: o ? ptDistKm(o.lat, o.lon, x.lat, x.lon) : null }, x));
+    hits.sort((a, b) => (a.km ?? 0) - (b.km ?? 0)); const n = hits.length; hits = hits.slice(0, 40);
+    head = `<div class="section-h">${n ? `${n} match${n === 1 ? '' : 'es'}${n > 40 ? ' · nearest 40' : ''}` : 'No matches'}</div>`;
+    list = hits.length ? `<div class="glass group ms-list">${hits.map(msRow).join('')}</div>` : `<div class="glass empty"><b>No masjid by that name on Masjidal</b>Only masjids that publish their times on Masjidal are listed. Try the town's name instead.</div>`;
+  } else if (!o) {
+    list = `<div class="glass card pt-setup"><div class="pt-setup-i">${PT_ICON.pin}</div><h3>Where are you?</h3><p>Noor finds masjids near your prayer-times location. It's worked out on this phone.</p>
+      <button class="pill-btn primary" data-ms-gps>${PT_ICON.pin}Use my location</button><button class="pill-btn" data-ms-loc>Pick a city</button></div>`;
+  } else {
+    const near = msNear(o, rad);
+    near.slice(0, 3).forEach(x => msLoad(x.id));
+    head = `<div class="ms-near-h"><div class="section-h" style="margin:0">${near.length ? `${near.length} masjid${near.length === 1 ? '' : 's'} within ${rad} ${unit}` : 'Nearby'}</div><span><button class="link-btn" data-ms-loc>${esc(o.name.split(',')[0])}</button><span style="color:var(--text-3)">·</span><button class="link-btn" data-ms-unit aria-label="Show distances in ${unit === 'mi' ? 'kilometres' : 'miles'}">in ${unit === 'mi' ? 'km' : 'miles'}</button></span></div>
+      <div class="ms-rad"><div class="opt-row">${MS_RADII.map(r => `<button data-ms-rad="${r}" class="${r === rad ? 'on' : ''}">${r} ${unit}</button>`).join('')}</div></div>`;
+    if (near.length) list = `<div class="glass group ms-list">${near.slice(0, 60).map(msRow).join('')}</div>${near.length > 60 ? '<p class="pt-small" style="text-align:center">Showing the nearest 60</p>' : ''}`;
+    else { const any = msNear(o, 100000)[0];
+      list = `<div class="glass empty"><b>No masjid on Masjidal within ${rad} ${unit}</b>${rad < 50 ? 'Try a wider circle. ' : ''}Only masjids that publish their times on Masjidal are listed.${any ? `<div style="margin-top:12px"><button class="pill-btn" data-ms-open="${esc(any.id)}">Nearest: ${esc(any.name)} · ${msDist(any.km)}</button></div>` : ''}</div>`; }
+  }
+  const saved = Object.keys(m.saved).filter(id => id !== m.home).map(id => { const x = msGet(id); return x && Object.assign({ km: o ? ptDistKm(o.lat, o.lon, x.lat, x.lon) : null }, x); }).filter(Boolean).sort((a, b) => (a.km ?? 0) - (b.km ?? 0));
+  saved.forEach(x => msLoad(x.id));
+  if (m.home) msLoad(m.home);
+  const qEl = $('#msQ'), had = qEl && document.activeElement === qEl;
+  el.innerHTML = `<h1 class="title">Masjids near you</h1>
+    <label class="search glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="msQ" type="search" placeholder="Search any masjid by name or town" autocomplete="off" value="${esc(MS.q)}"></label>
+    ${q ? '' : msHomeHTML()}
+    ${!q && saved.length ? `<div class="section-h">Saved</div><div class="glass group ms-list">${saved.map(msRow).join('')}</div>` : ''}
+    ${head}${list}
+    ${!q && !m.home && o ? '<p class="pt-small ms-tip">Tap a masjid, then <b>Make it my masjid</b> to keep its iqamah on Today and on your widgets.</p>' : ''}
+    <div class="glass pt-priv">${PT_ICON.shield}<div><b>From Masjidal, matched on this phone</b><p>The list of ${dir.list.length.toLocaleString('en-US')} masjids is built into Noor${dir.at ? ' (' + esc(dir.at) + ')' : ''} and distances are worked out here: your location is never sent anywhere. Opening a masjid asks Masjidal for that masjid's times. Times are set by each masjid.</p></div></div>`;
+  if (had) { const n = $('#msQ'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
+}
+let msRefreshT = 0;
+function msRefresh() {
+  clearTimeout(msRefreshT);
+  msRefreshT = setTimeout(() => {
+    if (tab === 'masjid' && document.activeElement !== $('#msQ')) msRender();
+    if (MS.sheet) msSheetRender();
+    if (tab === 'today') { const card = $('#trkCard'); if (card) card.outerHTML = trackerCardHTML(); }
+  }, 60);
+}
+
+/* --- the masjid sheet --- */
+function msOpen(id) { openSheet('<div id="msSheet"></div>'); MS.sheet = id; sheetOnClose = () => { MS.sheet = null; }; msSheetRender(); msLoad(id); }
+function msSheetRender() {
+  const el = $('#msSheet'), id = MS.sheet; if (!el || !id) return;
+  const x = msGet(id); if (!x) { el.innerHTML = '<h3>Masjid not found</h3>'; return; }
+  const m = msCfg(), o = msLive(id), T = msTimes(o), org = msOrigin(), km = org ? ptDistKm(org.lat, org.lon, x.lat, x.lon) : null, n = msNextIq(o), home = m.home === id;
+  let body;
+  if (T && T.length) {
+    const day = msDay(T);
+    body = `<p class="pt-small" style="margin:0 0 6px">${day !== T[0] ? 'Tomorrow · ' : ''}${esc(day.d.date)}${day.d.hijri ? ' · ' + esc(day.d.hijri) : ''}</p>
+      <div class="ms-cols"><span></span><span>Adhan</span><span>Iqamah</span></div>
+      <div class="pt-rows">${[0, 1, 2, 3, 4, 5].map(i => `<div class="pt-row ${i === 1 ? 'sun' : ''} ${n && n.i === i && day.iq[i] === n.t ? 'on' : ''}"><span class="nm">${PT_NAMES[i]}</span><span class="tm ms-ad">${esc(msFmt(day.adhan[i], o.tz))}</span><span class="tm">${i === 1 ? '' : esc(day.iq[i] != null ? msFmt(day.iq[i], o.tz) : '–')}</span></div>`).join('')}
+      ${day.d.jum.length ? `<div class="pt-row sun extra"><span class="nm">Jumu'ah</span><span class="tm" style="min-width:0">${esc(day.d.jum.join(' · '))}</span></div>` : ''}</div>
+      <div class="pt-note">Live from Masjidal · updated ${esc(msFmt(o.at, o.tz))}${o.tz !== Intl.DateTimeFormat().resolvedOptions().timeZone ? ' · ' + esc(o.tz.replace(/_/g, ' ')) + ' time' : ''}</div>`;
+  } else if (MS.busy[id]) body = '<div class="ms-wait"><span class="ms-spin"></span>Getting today\'s times from Masjidal…</div>';
+  else body = `<div class="ms-wait">${esc(MS.err[id] || "Couldn't get this masjid's times")}.<div class="pt-row-btns" style="justify-content:center"><button class="pill-btn" data-ms-retry="${esc(id)}">Try again</button></div></div>`;
+  el.innerHTML = `<div class="ms-sh"><span class="ms-ic">${MS_ICON}</span><div><h3 style="margin:0">${esc(x.name)}</h3><p class="pt-small" style="margin:2px 0 0">${esc(x.addr)}${km != null ? ' · ' + msDist(km) : ''}</p></div></div>
+    ${body}
+    <div class="pt-row-btns"><button class="pill-btn ${home ? '' : 'primary'}" data-ms-home="${esc(id)}">${home ? 'Not my masjid' : 'Make it my masjid'}</button>
+      <button class="pill-btn ms-star-p ${m.saved[id] ? 'on' : ''}" data-ms-save="${esc(id)}">${MS_STAR(!!m.saved[id])}${m.saved[id] ? 'Saved' : 'Save'}</button>
+      ${msActions(id, x, o)}</div>`;
+}
+function msShare(id) {
+  const x = msGet(id), o = msLive(id), T = msTimes(o); if (!x) return;
+  let t = x.name + '\n' + x.addr;
+  if (T && T.length) { const d = msDay(T); t += '\n' + d.d.date + '\n' + [0, 2, 3, 4, 5].map(i => `${PT_NAMES[i]}: ${msFmt(d.adhan[i], o.tz)}${d.iq[i] != null ? ' · iqamah ' + msFmt(d.iq[i], o.tz) : ''}`).join('\n') + (d.d.jum.length ? "\nJumu'ah: " + d.d.jum.join(' · ') : ''); }
+  t += `\nhttps://www.google.com/maps/search/?api=1&query=${x.lat},${x.lon}`;
+  try { B.share(t); } catch (e) { try { navigator.share ? navigator.share({ text: t }) : (B.copy(t), toast('Copied')); } catch (e2) {} }
+}
+let msLocAsk = false;
+{ const prev = window.onLocation; window.onLocation = r => { const mine = msLocAsk; msLocAsk = false; prev(r); if (mine && r && r.ok && tab === 'masjid') msRender(); }; }
+document.addEventListener('click', e => {
+  const t = e.target; let b;
+  if ((b = t.closest('[data-ms-save]'))) { e.preventDefault(); haptic(); msToggleSave(b.dataset.msSave); return; }
+  if ((b = t.closest('[data-ms-open]'))) { haptic(); msOpen(b.dataset.msOpen); return; }
+  if ((b = t.closest('[data-ms-home]'))) { haptic(); msSetHome(b.dataset.msHome); return; }
+  if ((b = t.closest('[data-ms-retry]'))) { haptic(); msLoad(b.dataset.msRetry, true); msRefresh(); return; }
+  if ((b = t.closest('[data-ms-share]'))) { haptic(); msShare(b.dataset.msShare); return; }
+  if ((b = t.closest('[data-ms-rad]'))) { haptic(); msCfg().radius = +b.dataset.msRad; saveSet(); msRender(); return; }
+  if (t.closest('[data-ms-unit]')) { haptic(); msCfg().unit = msMi() ? 'km' : 'mi'; saveSet(); msRender(); return; }
+  if (t.closest('[data-ms-sync]')) { haptic(); const on = !msCfg().sync; msSetSync(on); toast(on ? 'Prayer times now use your masjid\'s iqamah' : 'Back to your own iqamah times'); msRender(); return; }
+  if (t.closest('[data-ms-gps]')) { haptic(); msLocAsk = true; ptUseGps(); return; }
+  if (t.closest('[data-ms-loc]')) { haptic(); ptOpenSheet('loc'); return; }
+  if (t.closest('#msBack')) { haptic(); go(lastTop === 'masjid' ? 'today' : lastTop); }
+});
+document.addEventListener('input', e => { if (e.target.id === 'msQ') { MS.q = e.target.value; clearTimeout(MS.qt); MS.qt = setTimeout(msRender, 120); } });
+/* keep my masjid's times fresh: on start and whenever Noor comes back to the front */
+function msWake() { const m = msCfg(); if (m.home && !msFresh(msLive(m.home))) msLoad(m.home); else if (m.home) msSyncIq(); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) msWake(); });
+setTimeout(msWake, 2000);
 
 applyTheme();
 // Opened from a widget's long-press → Settings: show only that widget's settings.
