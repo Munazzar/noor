@@ -1,6 +1,6 @@
 /* Noor service worker: works offline after the first visit. The app shell is cached up front;
    everything else from this site (Qur'an text, hadith books, fonts) is cached the first time it loads. */
-const VERSION = 'noor-3.45-web1';
+const VERSION = 'noor-3.45-web2';
 const SHELL = ['./', 'index.html', 'web/bridge.js', 'web/desktop.css', 'web/desktop.js', 'web/web.js', 'lib/adhan.min.js', 'data/adhans.js', 'data/cities.js', 'data/masjidal.json', 'data/adhkar.js',
   'hadith/bukhari.meta.js', 'hadith/muslim.meta.js', 'cards.json', 'reciters.json', 'times.json', 'quran/meta.json',
   'fonts/inter.woff2', 'fonts/amiri-quran.woff2', 'manifest.webmanifest', 'icons/icon-192.png', 'widgets/prayers.json', 'widgets/verse.json'];
@@ -10,7 +10,7 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  if (e.request.method !== 'GET' || u.origin !== location.origin || u.searchParams.has('fresh')) return;   // ?fresh: always from the network
   if (u.pathname.endsWith('/widgets/data.json')) { e.respondWith(widgetData().then(d => new Response(d, { headers: { 'Content-Type': 'application/json' } }))); return; }
   if (e.request.mode === 'navigate') {   // fresh page when online, cached page when not
     e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(VERSION).then(x => x.put('index.html', c)); return r; }).catch(() => caches.match('index.html')));

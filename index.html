@@ -2328,7 +2328,7 @@ a.pill-btn{color:inherit;text-decoration:none}
     </div>
     <div class="section-h">Your privacy</div>
     <div id="privFull"></div>
-    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.45</div>
+    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.46</div>
   </section>
 </div></main>
 
@@ -9781,16 +9781,34 @@ const MS_KEYS = ['fajr', 'sunrise', 'zuhr', 'asr', 'maghrib', 'isha'];   // Masj
 const MS_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c2.6 1.9 5 3.6 5 6.3H7c0-2.7 2.4-4.4 5-6.3z"/><path d="M5.5 20.5v-8.2a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v8.2"/><path d="M3 20.5h18M10 20.5v-3.5a2 2 0 0 1 4 0v3.5M3.8 20.5V8.5M3.8 8.5c0-1 .5-1.8.9-2.4.4.6.9 1.4.9 2.4"/></svg>';
 const MS_STAR = on => `<svg viewBox="0 0 24 24" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3.5 14.6 9l5.9.6-4.4 4 1.3 5.9L12 16.6l-5.4 2.9 1.3-5.9-4.4-4L9.4 9z"/></svg>`;
 function msCfg() { const m = set.masjid = set.masjid || {}; m.saved = m.saved || {}; m.live = m.live || {}; return m; }
+/* The masjid list: the copy built into Noor, or the newer one downloaded from the web build, which a
+   GitHub workflow rebuilds from Masjidal every day (Masjidal's own list can't be read from an app). */
+const MS_DIR_URL = 'https://munazzar.github.io/noor/data/masjidal.json', MS_DIR_LS = 'noor_masjidal';
+const msDirOk = j => j && j.v === 1 && Array.isArray(j.items) && j.items.length > 500 && typeof j.at === 'string';
 function msDir() {
   if (MS.dir) return MS.dir;
-  try {
-    const r = new XMLHttpRequest(); r.open('GET', 'data/masjidal.json', false); r.send();
-    const j = JSON.parse(r.responseText);
-    MS.dir = { at: j.at, list: j.items.map(([id, name, st, city, state, cc, lat, lon]) => ({ id, name, addr: [st, city, state].filter(Boolean).join(', '), cc, lat, lon,
-      key: ptNorm(`${name} ${city} ${state} ${st}`) })) };
-    MS.dir.byId = Object.fromEntries(MS.dir.list.map(m => [m.id, m]));
-  } catch (e) { MS.dir = { at: '', list: [], byId: {} }; }
+  let j = null;
+  try { const r = new XMLHttpRequest(); r.open('GET', 'data/masjidal.json', false); r.send(); j = JSON.parse(r.responseText); } catch (e) {}
+  try { const d = JSON.parse(localStorage.getItem(MS_DIR_LS) || 'null'); if (msDirOk(d) && (!msDirOk(j) || d.at > j.at)) j = d; } catch (e) {}
+  if (!msDirOk(j)) j = { at: '', items: [] };
+  MS.dir = { at: j.at, list: j.items.map(([id, name, st, city, state, cc, lat, lon]) => ({ id, name, addr: [st, city, state].filter(Boolean).join(', '), cc, lat, lon,
+    key: ptNorm(`${name} ${city} ${state} ${st}`) })) };
+  MS.dir.byId = Object.fromEntries(MS.dir.list.map(m => [m.id, m]));
   return MS.dir;
+}
+/* at most once a day, and only while the Masjids screen or my masjid is in use */
+async function msDirUpdate() {
+  const day = new Date().toISOString().slice(0, 10);
+  try { if (localStorage.getItem(MS_DIR_LS + '_chk') === day) return; } catch (e) { return; }
+  try {
+    const r = await fetch(MS_DIR_URL + '?fresh=' + day, { cache: 'no-store' });   // ?fresh: the web service worker lets it through
+    if (!r.ok) return;
+    const j = await r.json();
+    localStorage.setItem(MS_DIR_LS + '_chk', day);
+    if (!msDirOk(j) || j.at <= msDir().at) return;
+    localStorage.setItem(MS_DIR_LS, JSON.stringify(j));
+    MS.dir = null; msRefresh();
+  } catch (e) {}
 }
 const msGet = id => msDir().byId[id] || (msCfg().saved[id] ? Object.assign({ id }, msCfg().saved[id]) : null);
 const msMi = () => { const m = msCfg(); if (m.unit) return m.unit === 'mi'; const c = ptCfg(); return ['US', 'GB', 'LR', 'MM'].includes((c.loc && c.loc.cc) || '') || /-(US|GB)$/i.test(navigator.language || ''); };
@@ -9930,7 +9948,7 @@ function msActions(id, x, o) {
 function msRender() {
   const el = $('#msBody'); if (!el) return;
   const m = msCfg(), o = msOrigin(), unit = msMi() ? 'mi' : 'km', rad = m.radius || 10, q = MS.q.trim();
-  const dir = msDir();
+  const dir = msDir(); msDirUpdate();
   let list = '', head = '';
   if (q) {
     const nq = ptNorm(q), words = nq.split(' ').filter(Boolean);
@@ -10021,7 +10039,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => { if (e.target.id === 'msQ') { MS.q = e.target.value; clearTimeout(MS.qt); MS.qt = setTimeout(msRender, 120); } });
 /* keep my masjid's times fresh: on start and whenever Noor comes back to the front */
-function msWake() { const m = msCfg(); if (m.home && !msFresh(msLive(m.home))) msLoad(m.home); else if (m.home) msSyncIq(); }
+function msWake() { const m = msCfg(); if (m.home) msDirUpdate(); if (m.home && !msFresh(msLive(m.home))) msLoad(m.home); else if (m.home) msSyncIq(); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) msWake(); });
 setTimeout(msWake, 2000);
 
