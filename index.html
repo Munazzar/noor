@@ -2050,6 +2050,9 @@ select.name-in option{color:#111}
 .ms-near-h>span{display:flex;align-items:center;gap:6px;min-width:0}
 .ms-sh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
 .ms-tip{text-align:center;margin:12px 10px}
+.ms-sp-h{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin:12px 4px 2px 12px}
+.pt-row.ms-sp .nm{font-size:15px}
+.pt-row.ms-sp .tm{min-width:0;white-space:nowrap}
 a.pill-btn{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.ms-spin{animation:none}}
 </style>
@@ -2328,7 +2331,7 @@ a.pill-btn{color:inherit;text-decoration:none}
     </div>
     <div class="section-h">Your privacy</div>
     <div id="privFull"></div>
-    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.47</div>
+    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.48</div>
   </section>
 </div></main>
 
@@ -9791,7 +9794,7 @@ function msDir() {
   try { const r = new XMLHttpRequest(); r.open('GET', 'data/masjidal.json', false); r.send(); j = JSON.parse(r.responseText); } catch (e) {}
   try { const d = JSON.parse(localStorage.getItem(MS_DIR_LS) || 'null'); if (msDirOk(d) && (!msDirOk(j) || d.at > j.at)) j = d; } catch (e) {}
   if (!msDirOk(j)) j = { at: '', items: [] };
-  MS.dir = { at: j.at, list: j.items.map(([id, name, st, city, state, cc, lat, lon]) => ({ id, name, addr: [st, city, state].filter(Boolean).join(', '), cc, lat, lon,
+  MS.dir = { at: j.at, extra: j.extra || {}, list: j.items.map(([id, name, st, city, state, cc, lat, lon]) => ({ id, name, addr: [st, city, state].filter(Boolean).join(', '), cc, lat, lon,
     key: ptNorm(`${name} ${city} ${state} ${st}`) })) };
   MS.dir.byId = Object.fromEntries(MS.dir.list.map(m => [m.id, m]));
   return MS.dir;
@@ -9847,7 +9850,7 @@ async function msFetchLive(id) {
   } catch (e) { MS.err[id] = e.name === 'AbortError' ? 'Masjidal took too long to answer' : navigator.onLine === false ? "You're offline" : (e.message || 'Could not reach Masjidal'); throw e; }
   finally { clearTimeout(to); }
 }
-function msLive(id) { const o = MS.live[id] || msCfg().live[id]; if (o) MS.live[id] = o; return o || null; }
+function msLive(id) { const o = MS.live[id] || msCfg().live[id]; if (o) { MS.live[id] = o; o.id = id; } return o || null; }
 const msFresh = o => o && o.ymd === msYmdStr(ptYmd(o.tz, Date.now())) && Date.now() - o.at < 12 * 3600e3;
 function msLoad(id, force) {
   const o = msLive(id); if (MS.busy[id] || (!force && msFresh(o))) return;
@@ -9858,10 +9861,11 @@ function msLoad(id, force) {
 function msTimes(o) {
   if (!o) return null;
   const today = msYmdStr(ptYmd(o.tz, Date.now())), base = o.ymd.split('-').map(Number), out = [];
+  const xj = ((msDir().extra[o.id] || {}).j) || [];
   o.days.forEach((d, di) => {   // feed day di is o.ymd + di days; keep today and later
     const ymd = ptYmd(o.tz, ptAt(base, 12, 0, o.tz), di); if (msYmdStr(ymd) < today) return;
     const at = s => { const p = msParse(s); return p ? ptAt(ymd, p[0], p[1], o.tz) : null; };
-    out.push({ d, ymd, adhan: d.salah.map(at), iq: d.iq.map(at), jum: (d.jum || []).map(s => ({ s, t: at(s) })),
+    out.push({ d, ymd, adhan: d.salah.map(at), iq: d.iq.map(at), jum: (xj.length > (d.jum || []).length ? xj : d.jum || []).map(s => ({ s, t: at(s) })),
       fri: new Date(ptAt(ymd, 12, 0, o.tz)).toLocaleDateString('en-US', { weekday: 'short', timeZone: o.tz }) === 'Fri' });
   });
   return out;
@@ -9878,6 +9882,17 @@ function msNextIq(o) {
   for (const day of T) { const x = msIqList(day).find(x => x.t > now); if (x) return Object.assign({ tz: o.tz }, x); }
   return null;
 }
+/* special prayers the masjid lists (Eid, Taraweeh, Qiyam, a second Isha…), each shown in its season */
+const MS_RAMADAN = /taraw|tarav|traw|tarwah|qiyam|qiam|tahajjud|sehri|sahur|suhoor|suhur|iftar|ramadan|ramzan|itikaf|i'tikaf|khatam|khatm|laylat|lailat/i;
+function msSpecial(id) {
+  const sp = ((msDir().extra[id] || {}).sp) || []; if (!sp.length) return [];
+  const h = hijriParts(new Date(Date.now() + (+(set.hijriAdjust || 0)) * 864e5)), m = h.month, d = h.day;
+  const ram = m === 9 || (m === 8 && d >= 25), fitr = (m === 9 && d >= 15) || (m === 10 && d <= 3), adha = (m === 11 && d >= 25) || (m === 12 && d <= 13);
+  return sp.filter(([t]) => /adha|azha|qurban|kurban/i.test(t) ? adha : /eid|fitr/i.test(t) ? fitr || adha : MS_RAMADAN.test(t) ? ram : true)
+    .map(([title, sub, reciter, type, time]) => ({ title, sub: [sub, reciter].filter(Boolean).join(' · '),
+      time: type === 1 ? time : /eid/i.test(title) || !/^\d+$/.test(time) ? '' : +time ? `${+time} min after Isha` : 'After Isha' }));
+}
+const msSpecialRows = id => { const L = msSpecial(id); return L.length ? `<div class="ms-sp-h">Special prayers</div>${L.map(p => `<div class="pt-row ms-sp"><span class="nm">${esc(p.title)}${p.sub ? `<small class="xs">${esc(p.sub)}</small>` : ''}</span><span class="tm">${esc(p.time)}</span></div>`).join('')}` : ''; };
 const msJumRows = (day, n, tz) => day.jum.map((j, k) => `<div class="pt-row ${n && n.jum && j.t === n.t ? 'on' : ''}"><span class="nm">${msJumLbl(k, day.jum.length)}</span><span class="tm ms-ad"></span><span class="tm">${esc(j.t != null ? msFmt(j.t, tz) : j.s)}</span></div>`).join('');
 const msFmt = (t, tz) => t == null ? '–' : new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit', hourCycle: ptH24(ptCfg()) ? 'h23' : 'h12' }).format(new Date(t)).replace(/[  ]/g, ' ');
 function msIqLine(id) {
@@ -9940,7 +9955,7 @@ function msHomeHTML() {
   const o = msLive(m.home), T = msTimes(o), now = Date.now(), n = msNextIq(o);
   let rows = '';
   if (T && T.length) { const d = msDay(T); rows = [0, 1, 2, 3, 4, 5].map(i => `<div class="pt-row ${i === 1 ? 'sun' : ''} ${n && n.i === i && d.iq[i] === n.t ? 'on' : ''}"><span class="nm">${PT_NAMES[i]}</span><span class="tm ms-ad">${esc(msFmt(d.adhan[i], o.tz))}</span><span class="tm">${i === 1 ? '' : esc(d.iq[i] != null && !(i === 2 && d.fri && d.jum.length) ? msFmt(d.iq[i], o.tz) : '–')}</span></div>`).join('')
-    + msJumRows(d, n, o.tz); }
+    + msJumRows(d, n, o.tz) + msSpecialRows(m.home); }
   else rows = `<div class="ms-wait">${MS.busy[m.home] ? 'Getting today\'s times from Masjidal…' : esc(MS.err[m.home] || 'No times yet')}${MS.busy[m.home] ? '' : ' <button class="link-btn" data-ms-retry="' + esc(m.home) + '">Try again</button>'}</div>`;
   return `<div class="section-h">My masjid</div>
     <div class="glass card ms-home"><button class="ms-hh" data-ms-open="${esc(m.home)}"><span class="ms-ic">${MS_ICON}</span><span class="ms-t"><b>${esc(x.name)}</b><small>${esc(x.addr)}</small></span><span class="go">›</span></button>
@@ -10016,7 +10031,7 @@ function msSheetRender() {
     body = `<p class="pt-small" style="margin:0 0 6px">${day !== T[0] ? 'Tomorrow · ' : ''}${esc(day.d.date)}${day.d.hijri ? ' · ' + esc(day.d.hijri) : ''}</p>
       <div class="ms-cols"><span></span><span>Adhan</span><span>Iqamah</span></div>
       <div class="pt-rows">${[0, 1, 2, 3, 4, 5].map(i => `<div class="pt-row ${i === 1 ? 'sun' : ''} ${n && n.i === i && day.iq[i] === n.t ? 'on' : ''}"><span class="nm">${PT_NAMES[i]}</span><span class="tm ms-ad">${esc(msFmt(day.adhan[i], o.tz))}</span><span class="tm">${i === 1 ? '' : esc(day.iq[i] != null && !(i === 2 && day.fri && day.jum.length) ? msFmt(day.iq[i], o.tz) : '–')}</span></div>`).join('')}
-      ${msJumRows(day, n, o.tz)}</div>
+      ${msJumRows(day, n, o.tz)}${msSpecialRows(id)}</div>
       <div class="pt-note">Live from Masjidal · updated ${esc(msFmt(o.at, o.tz))}${o.tz !== Intl.DateTimeFormat().resolvedOptions().timeZone ? ' · ' + esc(o.tz.replace(/_/g, ' ')) + ' time' : ''}</div>`;
   } else if (MS.busy[id]) body = '<div class="ms-wait"><span class="ms-spin"></span>Getting today\'s times from Masjidal…</div>';
   else body = `<div class="ms-wait">${esc(MS.err[id] || "Couldn't get this masjid's times")}.<div class="pt-row-btns" style="justify-content:center"><button class="pill-btn" data-ms-retry="${esc(id)}">Try again</button></div></div>`;
