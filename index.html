@@ -2328,7 +2328,7 @@ a.pill-btn{color:inherit;text-decoration:none}
     </div>
     <div class="section-h">Your privacy</div>
     <div id="privFull"></div>
-    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.46</div>
+    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.47</div>
   </section>
 </div></main>
 
@@ -9824,6 +9824,10 @@ function msNear(o, rad) {
 /* --- live feed --- */
 const msYmdStr = ymd => ymd.map((x, i) => i ? String(x).padStart(2, '0') : x).join('-');
 function msParse(s) { const m = /(\d{1,2}):(\d{2})\s*([AP])?/i.exec(s || ''); if (!m) return null; let h = +m[1] % 12; if (m[3] && /p/i.test(m[3])) h += 12; if (!m[3]) h = +m[1]; return [h, +m[2]]; }
+/* every Jumu'ah the masjid publishes (jummah1, jummah2, jummah3, … in order); one slot may also list several times */
+const msJum = q => Object.keys(q || {}).filter(k => /^jum/i.test(k)).sort((a, b) => (+a.replace(/\D/g, '') || 0) - (+b.replace(/\D/g, '') || 0))
+  .flatMap(k => String(q[k] || '').split(/\s*(?:,|;|&|\band\b|\|)\s*/i)).map(s => s.trim()).filter(s => s && s !== '-');
+const msJumLbl = (k, n) => n > 1 ? `Jumu'ah ${k + 1}` : "Jumu'ah";
 async function msFetchLive(id) {
   const tz0 = (MS.live[id] && MS.live[id].tz) || ptTz(ptCfg()), y = ptYmd(tz0, Date.now()), y2 = ptYmd(tz0, ptAt(y, 12, 0, tz0), 1);
   const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
@@ -9833,7 +9837,7 @@ async function msFetchLive(id) {
     if (j.status !== 'success' || !j.data || !(j.data.salah || []).length) throw new Error((j.message && [].concat(j.message)[0]) || 'This masjid has no times on Masjidal yet');
     const d = j.data, inf = d.masjid_info || {}, tz = (d.general_setting && d.general_setting.timezone) || tz0;
     const days = d.salah.map((s, i) => { const q = (d.iqamah || [])[i] || {}; return { date: s.date, hijri: `${s.hijri_date || ''} ${s.hijri_month || ''}`.trim(),
-      salah: MS_KEYS.map(k => s[k] || ''), iq: MS_KEYS.map(k => (k === 'sunrise' ? '' : q[k] || '')), jum: [q.jummah1, q.jummah2].filter(x => x && x !== '-') }; });
+      salah: MS_KEYS.map(k => s[k] || ''), iq: MS_KEYS.map(k => (k === 'sunrise' ? '' : q[k] || '')), jum: msJum(q) }; });
     const o = { at: Date.now(), ymd: msYmdStr(ptYmd(tz, Date.now())), tz, days, name: (inf.name || '').trim(), loc: inf.location || '', phone: inf.phone && inf.phone !== '-' ? inf.phone : '', web: /^https:\/\//.test(inf.website_url || '') ? inf.website_url : '' };
     MS.live[id] = o; delete MS.err[id];
     const L = msCfg().live; L[id] = o; const ks = Object.keys(L).sort((a, b) => L[b].at - L[a].at); ks.slice(10).forEach(k => { if (k !== msCfg().home) delete L[k]; });
@@ -9857,20 +9861,28 @@ function msTimes(o) {
   o.days.forEach((d, di) => {   // feed day di is o.ymd + di days; keep today and later
     const ymd = ptYmd(o.tz, ptAt(base, 12, 0, o.tz), di); if (msYmdStr(ymd) < today) return;
     const at = s => { const p = msParse(s); return p ? ptAt(ymd, p[0], p[1], o.tz) : null; };
-    out.push({ d, ymd, adhan: d.salah.map(at), iq: d.iq.map(at) });
+    out.push({ d, ymd, adhan: d.salah.map(at), iq: d.iq.map(at), jum: (d.jum || []).map(s => ({ s, t: at(s) })),
+      fri: new Date(ptAt(ymd, 12, 0, o.tz)).toLocaleDateString('en-US', { weekday: 'short', timeZone: o.tz }) === 'Fri' });
   });
   return out;
 }
 const msDay = T => T && T.length ? (T.length > 1 && !T[0].iq.concat(T[0].adhan).some(x => x != null && x > Date.now()) ? T[1] : T[0]) : null;   // after today's last time, show tomorrow
+/* a day's iqamahs in order; on Friday the Jumu'ahs take Dhuhr's place */
+function msIqList(day) {
+  const L = [0, 2, 3, 4, 5].map(i => ({ i, t: day.iq[i], lbl: PT_NAMES[i] })), J = day.jum.filter(j => j.t != null);
+  if (day.fri && J.length) L.splice(1, 1, ...day.jum.map((j, k) => ({ i: 2, t: j.t, lbl: msJumLbl(k, day.jum.length), jum: true })));
+  return L.filter(x => x.t != null).sort((a, b) => a.t - b.t);
+}
 function msNextIq(o) {
   const T = msTimes(o); if (!T) return null; const now = Date.now();
-  for (const day of T) for (const i of [0, 2, 3, 4, 5]) { const t = day.iq[i] != null ? day.iq[i] : null; if (t != null && t > now) return { i, t, tz: o.tz }; }
+  for (const day of T) { const x = msIqList(day).find(x => x.t > now); if (x) return Object.assign({ tz: o.tz }, x); }
   return null;
 }
+const msJumRows = (day, n, tz) => day.jum.map((j, k) => `<div class="pt-row ${n && n.jum && j.t === n.t ? 'on' : ''}"><span class="nm">${msJumLbl(k, day.jum.length)}</span><span class="tm ms-ad"></span><span class="tm">${esc(j.t != null ? msFmt(j.t, tz) : j.s)}</span></div>`).join('');
 const msFmt = (t, tz) => t == null ? '–' : new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit', hourCycle: ptH24(ptCfg()) ? 'h23' : 'h12' }).format(new Date(t)).replace(/[  ]/g, ' ');
 function msIqLine(id) {
   const o = msLive(id), n = msNextIq(o);
-  if (n) return `<span class="ms-iq">${PT_NAMES[n.i]} iqamah <b>${esc(msFmt(n.t, n.tz))}</b></span>`;
+  if (n) return `<span class="ms-iq">${esc(n.lbl)} iqamah <b>${esc(msFmt(n.t, n.tz))}</b></span>`;
   if (MS.busy[id]) return '<span class="ms-iq dim">Getting times…</span>';
   return '<span class="ms-iq dim">Tap for iqamah times</span>';
 }
@@ -9912,7 +9924,7 @@ function msStripHTML() {
     const m = msCfg(); if (!m.home) return '';
     const x = msGet(m.home), o = msLive(m.home), n = msNextIq(o);
     if (!msFresh(o)) setTimeout(() => msLoad(m.home), 400);
-    return `<button class="pt-strip one ms-strip" data-goto="masjid">${MS_ICON}<span class="pt-nx"><b>${n ? `${PT_NAMES[n.i]} iqamah ${esc(msFmt(n.t, n.tz))}` : 'My masjid'}</b><small>${esc((x && x.name) || 'Your masjid')}</small></span>${n ? `<span class="pt-cd" data-pt-left="${n.t}">${ptLeft(n.t - Date.now())}</span>` : ''}<span class="go">›</span></button>`;
+    return `<button class="pt-strip one ms-strip" data-goto="masjid">${MS_ICON}<span class="pt-nx"><b>${n ? `${esc(n.lbl)} iqamah ${esc(msFmt(n.t, n.tz))}` : 'My masjid'}</b><small>${esc((x && x.name) || 'Your masjid')}</small></span>${n ? `<span class="pt-cd" data-pt-left="${n.t}">${ptLeft(n.t - Date.now())}</span>` : ''}<span class="go">›</span></button>`;
   } catch (e) { return ''; }
 }
 
@@ -9927,12 +9939,12 @@ function msHomeHTML() {
   const x = msGet(m.home); if (!x) return '';
   const o = msLive(m.home), T = msTimes(o), now = Date.now(), n = msNextIq(o);
   let rows = '';
-  if (T && T.length) { const d = msDay(T); rows = [0, 1, 2, 3, 4, 5].map(i => `<div class="pt-row ${i === 1 ? 'sun' : ''} ${n && n.i === i && d.iq[i] === n.t ? 'on' : ''}"><span class="nm">${PT_NAMES[i]}</span><span class="tm ms-ad">${esc(msFmt(d.adhan[i], o.tz))}</span><span class="tm">${i === 1 ? '' : esc(d.iq[i] != null ? msFmt(d.iq[i], o.tz) : '–')}</span></div>`).join('')
-    + (d.d.jum.length ? `<div class="pt-row sun extra"><span class="nm">Jumu'ah</span><span class="tm" style="min-width:0">${esc(d.d.jum.join(' · '))}</span></div>` : ''); }
+  if (T && T.length) { const d = msDay(T); rows = [0, 1, 2, 3, 4, 5].map(i => `<div class="pt-row ${i === 1 ? 'sun' : ''} ${n && n.i === i && d.iq[i] === n.t ? 'on' : ''}"><span class="nm">${PT_NAMES[i]}</span><span class="tm ms-ad">${esc(msFmt(d.adhan[i], o.tz))}</span><span class="tm">${i === 1 ? '' : esc(d.iq[i] != null && !(i === 2 && d.fri && d.jum.length) ? msFmt(d.iq[i], o.tz) : '–')}</span></div>`).join('')
+    + msJumRows(d, n, o.tz); }
   else rows = `<div class="ms-wait">${MS.busy[m.home] ? 'Getting today\'s times from Masjidal…' : esc(MS.err[m.home] || 'No times yet')}${MS.busy[m.home] ? '' : ' <button class="link-btn" data-ms-retry="' + esc(m.home) + '">Try again</button>'}</div>`;
   return `<div class="section-h">My masjid</div>
     <div class="glass card ms-home"><button class="ms-hh" data-ms-open="${esc(m.home)}"><span class="ms-ic">${MS_ICON}</span><span class="ms-t"><b>${esc(x.name)}</b><small>${esc(x.addr)}</small></span><span class="go">›</span></button>
-      ${n ? `<div class="pt-hero ms-hero"><small>Next iqamah</small><b>${PT_NAMES[n.i]}</b><span class="tm">${esc(msFmt(n.t, n.tz))}</span><span class="pcd" data-pt-left="${n.t}">${ptLeft(n.t - now)}</span></div>` : ''}
+      ${n ? `<div class="pt-hero ms-hero"><small>Next iqamah</small><b>${esc(n.lbl)}</b><span class="tm">${esc(msFmt(n.t, n.tz))}</span><span class="pcd" data-pt-left="${n.t}">${ptLeft(n.t - now)}</span></div>` : ''}
       ${T && T.length ? `<div class="ms-cols"><span>${msDay(T) !== T[0] ? 'Tomorrow' : 'Today'}</span><span>Adhan</span><span>Iqamah</span></div>` : ''}<div class="pt-rows">${rows}</div>
       ${o ? `<div class="pt-note">From Masjidal · updated ${esc(msFmt(o.at, o.tz))}${o.tz !== Intl.DateTimeFormat().resolvedOptions().timeZone ? ' · ' + esc(o.tz.replace(/_/g, ' ')) + ' time' : ''}</div>` : ''}
       <div class="set-row flat ms-sync"><div class="lbl">Use for my prayer times<div class="sub">Its iqamah shows on Today, in Prayer times and on the home-screen widgets, and updates by itself</div></div><button class="switch ${m.sync ? 'on' : ''}" data-ms-sync aria-label="Use my masjid's iqamah times"></button></div>
@@ -10003,8 +10015,8 @@ function msSheetRender() {
     const day = msDay(T);
     body = `<p class="pt-small" style="margin:0 0 6px">${day !== T[0] ? 'Tomorrow · ' : ''}${esc(day.d.date)}${day.d.hijri ? ' · ' + esc(day.d.hijri) : ''}</p>
       <div class="ms-cols"><span></span><span>Adhan</span><span>Iqamah</span></div>
-      <div class="pt-rows">${[0, 1, 2, 3, 4, 5].map(i => `<div class="pt-row ${i === 1 ? 'sun' : ''} ${n && n.i === i && day.iq[i] === n.t ? 'on' : ''}"><span class="nm">${PT_NAMES[i]}</span><span class="tm ms-ad">${esc(msFmt(day.adhan[i], o.tz))}</span><span class="tm">${i === 1 ? '' : esc(day.iq[i] != null ? msFmt(day.iq[i], o.tz) : '–')}</span></div>`).join('')}
-      ${day.d.jum.length ? `<div class="pt-row sun extra"><span class="nm">Jumu'ah</span><span class="tm" style="min-width:0">${esc(day.d.jum.join(' · '))}</span></div>` : ''}</div>
+      <div class="pt-rows">${[0, 1, 2, 3, 4, 5].map(i => `<div class="pt-row ${i === 1 ? 'sun' : ''} ${n && n.i === i && day.iq[i] === n.t ? 'on' : ''}"><span class="nm">${PT_NAMES[i]}</span><span class="tm ms-ad">${esc(msFmt(day.adhan[i], o.tz))}</span><span class="tm">${i === 1 ? '' : esc(day.iq[i] != null && !(i === 2 && day.fri && day.jum.length) ? msFmt(day.iq[i], o.tz) : '–')}</span></div>`).join('')}
+      ${msJumRows(day, n, o.tz)}</div>
       <div class="pt-note">Live from Masjidal · updated ${esc(msFmt(o.at, o.tz))}${o.tz !== Intl.DateTimeFormat().resolvedOptions().timeZone ? ' · ' + esc(o.tz.replace(/_/g, ' ')) + ' time' : ''}</div>`;
   } else if (MS.busy[id]) body = '<div class="ms-wait"><span class="ms-spin"></span>Getting today\'s times from Masjidal…</div>';
   else body = `<div class="ms-wait">${esc(MS.err[id] || "Couldn't get this masjid's times")}.<div class="pt-row-btns" style="justify-content:center"><button class="pill-btn" data-ms-retry="${esc(id)}">Try again</button></div></div>`;
@@ -10017,7 +10029,7 @@ function msSheetRender() {
 function msShare(id) {
   const x = msGet(id), o = msLive(id), T = msTimes(o); if (!x) return;
   let t = x.name + '\n' + x.addr;
-  if (T && T.length) { const d = msDay(T); t += '\n' + d.d.date + '\n' + [0, 2, 3, 4, 5].map(i => `${PT_NAMES[i]}: ${msFmt(d.adhan[i], o.tz)}${d.iq[i] != null ? ' · iqamah ' + msFmt(d.iq[i], o.tz) : ''}`).join('\n') + (d.d.jum.length ? "\nJumu'ah: " + d.d.jum.join(' · ') : ''); }
+  if (T && T.length) { const d = msDay(T); t += '\n' + d.d.date + '\n' + [0, 2, 3, 4, 5].map(i => `${PT_NAMES[i]}: ${msFmt(d.adhan[i], o.tz)}${d.iq[i] != null ? ' · iqamah ' + msFmt(d.iq[i], o.tz) : ''}`).join('\n') + d.jum.map((j, k) => '\n' + msJumLbl(k, d.jum.length) + ': ' + (j.t != null ? msFmt(j.t, o.tz) : j.s)).join(''); }
   t += `\nhttps://www.google.com/maps/search/?api=1&query=${x.lat},${x.lon}`;
   try { B.share(t); } catch (e) { try { navigator.share ? navigator.share({ text: t }) : (B.copy(t), toast('Copied')); } catch (e2) {} }
 }
