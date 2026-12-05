@@ -1302,6 +1302,28 @@ select.name-in option{color:#111}
 .wn-i>i{flex:none;width:8px;height:8px;border-radius:4px;margin-top:7px;background:var(--accent)}
 .wn-i b{display:block;font-size:15px;font-weight:650}
 .wn-i span{display:block;font-size:13.5px;line-height:1.45;color:var(--text-2);margin-top:2px}
+.tl-cds{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.tl-cd{padding:12px 12px 12px 14px;border-radius:18px;background:var(--field);box-shadow:inset 0 0 0 1px var(--field-border)}
+.tl-ch{display:flex;align-items:center;gap:10px}
+.tl-ref{flex:none;min-width:38px;height:26px;padding:0 7px;border-radius:9px;box-shadow:inset 0 0 0 1.5px var(--tc);color:var(--tc);font:700 12.5px/26px Inter,system-ui,sans-serif;text-align:center}
+.tl-ch b{flex:1;min-width:0;font-size:15px;font-weight:700;color:var(--tc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-ibs{display:flex;gap:2px;flex:none}
+.tl-ib{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--text-2)}
+.tl-ib:active{background:color-mix(in srgb,var(--text) 10%,transparent)}
+.tl-ib svg{width:19px;height:19px}
+.tl-cd>p{margin:6px 0 0;font-size:13px;line-height:1.45;color:var(--text-2)}
+.tl-cmp{margin-top:10px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--field-border);background:color-mix(in srgb,var(--bg) 45%,transparent)}
+.tl-cmp .r{display:flex;align-items:center;gap:10px;padding:4px 12px}
+.tl-cmp .r+.r{border-top:1px solid var(--field-border)}
+.tl-cmp .r>span{flex:none;width:64px;font-size:12.5px;font-weight:600;color:var(--text-2)}
+.tl-cmp .ar{flex:1;min-width:0;font-family:"Amiri Quran",serif;font-size:calc(var(--ar-size) * .78);line-height:2.1;text-align:right}
+.tl-cmp mark{background:none;color:var(--tc)}
+.tl-cmp mark.x{color:#2f9e72}
+.tl-cmp .r.one mark.x{color:var(--tc)}
+.tl-pc .tl-cmp{margin:6px 0 2px}
+.tl-hn{flex:none;font-size:12.5px;font-weight:650;color:#e0525a}
+.tl-hn.ok{color:#2f9e72}
+.tl-past{display:flex;width:100%;justify-content:center;margin:0 0 12px}
 .vh-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tl-field{display:flex;gap:10px;margin:0 0 12px}
 .tl-field label{flex:1;min-width:0;font-size:12.5px;font-weight:650;color:var(--text-2)}
@@ -2442,7 +2464,7 @@ a.pill-btn{color:inherit;text-decoration:none}
     </div>
     <div class="section-h">Your privacy</div>
     <div id="privFull"></div>
-    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.58</div>
+    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.59</div>
   </section>
 </div></main>
 
@@ -4666,7 +4688,7 @@ function focusSheet(first) {
    file:// URL, which can't fetch, so the app serves assets/tilawa at https://noor.assets/tilawa/ (Tilawa.java). */
 const TL_MIC = '<rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>';
 const TL_BASE = location.protocol === 'file:' ? 'https://noor.assets/tilawa/' : new URL('tilawa/', location.href).href;
-const TL_ERR = { wrong_word: 'Wrong word', omitted_word: 'Missed word', added_word: 'Extra word', skipped_passage: 'Skipped part', short_vowel: 'Wrong haraka', missing_shadda: 'Shadda not held', missing_letter: 'Letter left out', wrong_letter: 'Letter changed', tajweed_ikhfa: 'Ikhfa', tajweed_iqlab: 'Iqlab', tajweed_idgham: 'Idgham', tajweed_ghunnah: 'Ghunnah not held' };
+const TL_ERR = { wrong_word: 'Wrong word', omitted_word: 'Missed word', added_word: 'Extra word', skipped_passage: 'Skipped part', short_vowel: 'Wrong haraka', missing_shadda: 'Shadda not held', missing_letter: 'Letter left out', wrong_letter: 'Letter changed', tajweed_ikhfa: 'Ikhfa', tajweed_iqlab: 'Iqlab', tajweed_idgham: 'Idgham', tajweed_ghunnah: 'Ghunnah not held', tajweed_madd_muttasil: 'Madd too short', tajweed_madd_lazim: 'Madd too short' };
 const TL_V = { a: 'fatha', i: 'kasra', u: 'damma', A: 'long ā (madd)', I: 'long ī (madd)', U: 'long ū (madd)' };
 const TL_L = { 'ح': 'ḥā', 'ه': 'hā', 'خ': 'khā', 'ع': "'ayn", 'ء': 'hamza', 'ص': 'ṣād', 'س': 'sīn', 'ض': 'ḍād', 'د': 'dāl', 'ظ': 'ẓā', 'ط': 'ṭā', 'ت': 'tā', 'ق': 'qāf', 'ك': 'kāf', 'ذ': 'dhāl', 'ز': 'zāy', 'ث': 'thā', 'غ': 'ghayn', 'ب': 'bā', 'ج': 'jīm', 'ر': 'rā', 'ش': 'shīn', 'ف': 'fā', 'ل': 'lām', 'م': 'mīm', 'ن': 'nūn', 'و': 'wāw', 'ي': 'yā', 'ں': 'nūn (hidden)' };
 const tlLong = c => 'AIU'.includes(c);
@@ -4734,11 +4756,13 @@ function tlSay(m) {
   if (m.c === 'tajweed_ikhfa') return 'The nūn should be hidden with a ghunnah (ikhfa), not said clearly';
   if (m.c === 'tajweed_iqlab') return 'Before bā the nūn turns into a hidden mīm with a ghunnah (iqlab), not a clear nūn';
   if (m.c === 'tajweed_idgham') return m.o === 'ن' ? 'The nūn should merge into the next letter (idgham), not be said clearly' : `The nūn should merge into ${m.x} (${TL_L[m.x] || m.x}) with a held ghunnah (idgham)`;
+  if (m.c === 'tajweed_madd_muttasil') return `The ${TL_V[m.x]} before the hamza should be held 4–5 counts (madd muttasil)`;
+  if (m.c === 'tajweed_madd_lazim') return `The ${TL_V[m.x]} before the shadda should be held 6 counts (madd lazim)`;
   if (m.c === 'tajweed_ghunnah') return `The ghunnah on ${m.x} (${TL_L[m.x] || m.x}) with shadda wasn't held for two counts`;
   return `Sounded like ${m.o} (${TL_L[m.o] || m.o}) instead of ${m.x} (${TL_L[m.x] || m.x})`;
 }
 const tlTok = t => !!t && !TL_MARK.test(t) && !t.includes('۝');
-const tlM = e => ({ c: e.errorClass, s: e.location.surah, a: e.location.ayah, w: e.location.word });
+const tlM = e => ({ c: e.errorClass, s: e.location.surah, a: e.location.ayah, w: e.location.word, h: e.observed || '' });
 function tlTokens(n) {   // the words of each verse of surah n, as the app shows them
   if (TL.V && TL.V.n === n) return TL.V.t;
   let v = []; try { v = JSON.parse(B.getSurah(n)); } catch (e) {}
@@ -4808,7 +4832,7 @@ function tlPron(sess, n, to, ms) {
       const e = ev.slice(g.ev, segs[j + 1] ? segs[j + 1].ev : ev.length); if (!e.length || to < g.a) return;
       NoorPron.check(e, TL.P, n, g.a, to, skip, { tajweed: !!set.tlTajweed }).forEach(i => {
         if (segs.some((k, kk) => kk > j && k.a <= i.ayah && tlPast(k.far, i.ayah, i.word))) return;
-        out.push({ c: i.errorClass, s: n, a: i.ayah, w: i.word, x: i.expected, o: i.observed });
+        out.push({ c: i.errorClass, s: n, a: i.ayah, w: i.word, x: i.expected, o: i.observed, k: i.k });
       });
     });
     return out.sort((p, q) => p.a - q.a || p.w - q.w);
@@ -4840,7 +4864,7 @@ function tlSheet(n, from) {
     <div class="tl-key" aria-hidden="true"><span><i style="background:color-mix(in srgb,var(--accent) 45%,transparent)"></i>Where you are</span><span><i style="background:rgba(150,160,180,.55)"></i>Checking</span><span class="t-wrong"><i class="u" style="background:var(--tc)"></i>Wrong word</span><span class="t-miss"><i class="u" style="background:var(--tc)"></i>Missed word</span><span class="t-extra"><i class="u" style="background:var(--tc)"></i>Extra word</span><span class="t-skip"><i class="u" style="background:var(--tc)"></i>Skipped part</span><span class="t-pron"><i class="u" style="background:var(--tc)"></i>Haraka, madd or letter</span><span class="t-taj"><i class="u" style="background:var(--tc)"></i>Tajweed</span></div>
     <div class="tl-field"><label>Surah<select class="name-in" id="tlS">${QMETA.map(m => `<option value="${m.n}" ${m.n === n ? 'selected' : ''}>${m.n}. ${esc(m.tr)}</option>`).join('')}</select></label>
       <label style="flex:0 0 100px">From verse<input class="name-in" id="tlA" type="number" inputmode="numeric" min="1" max="${m0.count}" value="${Math.min(from, m0.count)}"></label></div>
-    <div class="set-row tl-taj"><div class="lbl">Tajweed rules<div class="sub">Also checks ikhfa, iqlab, idgham and ghunnah</div></div><button class="switch${set.tlTajweed ? ' on' : ''}" id="tlTaj" aria-label="Tajweed rules"></button></div>
+    <div class="set-row tl-taj"><div class="lbl">Tajweed rules<div class="sub">Also checks long madds, ikhfa, iqlab, idgham and ghunnah</div></div><button class="switch${set.tlTajweed ? ' on' : ''}" id="tlTaj" aria-label="Tajweed rules"></button></div>
     <div class="tl-note">It listens on this device only: nothing is recorded or sent. It checks the words and how they're voiced (harakat, madd, letters that sound alike), and with Tajweed rules on the nūn and mīm rules too. Qalqalah, heavy letters and madd lengths aren't checked. It isn't made for very fast recitation or children's voices.</div>
     <button class="pill-btn primary" id="tlGo" style="width:100%;justify-content:center">${MI(TL_MIC)} Start listening</button>`);
   $('#tlTaj').onclick = () => { haptic(); set.tlTajweed = !set.tlTajweed; saveSet(); $('#tlTaj').classList.toggle('on', set.tlTajweed); };
@@ -4932,7 +4956,7 @@ async function tlStop() {
   const mev = Object.values(TL.marks), mw = s.mistakes().filter(x => { const e = mev.find(y => y.errorClass === x.errorClass && y.location.ayah === x.location.ayah && y.location.word === x.location.word); return !(e && tlCleared(e)); }).map(tlM).filter(x => x.s === sn.n);
   TL.res = { n: sn.n, from: TL.from, to: far ? Math.max(TL.from, far.ayah) : TL.from, far: far ? [far.ayah, far.word] : null, at: Date.now(),
     m: mw.concat(far ? tlPron(s, sn.n, far.ayah, mw) : []).sort((a, b) => a.a - b.a || a.w - b.w) };
-  if (far) { set.tlLast = TL.res; saveSet(); pracRender(); }
+  if (far) { set.tlHist = [TL.res].concat(set.tlHist || (set.tlLast ? [set.tlLast] : [])).slice(0, 30); set.tlLast = TL.res; saveSet(); pracRender(); }
   TL.s = null; TL.w = null; TL.state = 'done'; TL.paused = false; TL.pick = null; TL.stream = null; TL.open = false; tlHide(); $$('.tl-now').forEach(x => x.classList.remove('tl-now'));
   tlPaint(); tlBar('done'); updateReaderBar();
   if (far) tlReview();
@@ -4958,7 +4982,7 @@ function tlPanel() {
   const chip = (a, on, label, ic) => `<button class="tl-chip${on ? ' on' : ''}" data-tl="${a}" aria-pressed="${!!on}">${ic}${label}</button>`;
   const item = (m, i) => {
     const w = tlWordAt(s.n, m.a, m.w), open = TL.pick === tlKey(m), c = tlCol(m.c);
-    return `<div class="tl-pi t-${c}${open ? ' open' : ''}"><button class="tl-pb" data-tlk="${esc(tlKey(m))}" aria-expanded="${open}"><span class="n">${i + 1}</span><span class="tl-k"><b>${esc(tlErr(m))}</b><small>Verse ${m.a}, word ${m.w}</small></span>${w ? `<span class="w" dir="rtl" lang="ar">${esc(w)}</span>` : ''}</button>${open ? `<div class="tl-pc"><p>${esc(tlSay(m))}</p><div class="tl-va">${tlActs(m.a)}</div></div>` : ''}</div>`;
+    return `<div class="tl-pi t-${c}${open ? ' open' : ''}"><button class="tl-pb" data-tlk="${esc(tlKey(m))}" aria-expanded="${open}"><span class="n">${i + 1}</span><span class="tl-k"><b>${esc(tlErr(m))}</b><small>Verse ${m.a}, word ${m.w}</small></span>${w ? `<span class="w" dir="rtl" lang="ar">${esc(w)}</span>` : ''}</button>${open ? `<div class="tl-pc"><p>${esc(tlSay(m))}</p>${tlCmpBox(m, s.n)}<div class="tl-va">${tlActs(m.a)}</div></div>` : ''}</div>`;
   };
   return `<div class="tl-ctl">${TL.stream ? chip('pause', TL.paused, TL.paused ? 'Resume' : 'Pause', TL.paused ? AIC.play : MI('<path d="M9 5v14M15 5v14"/>')) : ''}${chip('taj', set.tlTajweed, 'Tajweed rules', '')}${chip('hide', set.tlHide, 'Hide text', '')}</div>
     <div class="tl-sumr">${sum}</div>
@@ -5016,41 +5040,99 @@ function tlBar(mode) {
 }
 function tlWord(l) {   // the Arabic word Tilawa means, from its reference (Tanzil Uthmani)
   try {
-    if (!TL.words && TL.ref) { const r = JSON.parse(new TextDecoder().decode(TL.ref)); TL.words = {}; TL.P = []; r.ayahs.forEach(a => { TL.words[a.s + ':' + a.a] = a.w; TL.P.push({ s: a.s, a: a.a, p: a.p, gem: a.aux.gem, gh: a.aux.ghunna }); }); TL.ref = null; }
+    if (!TL.words && TL.ref) { const r = JSON.parse(new TextDecoder().decode(TL.ref)); TL.words = {}; TL.P = []; TL.PI = {}; TL.PW = new Map(); r.ayahs.forEach(a => { TL.words[a.s + ':' + a.a] = a.w; TL.P.push({ s: a.s, a: a.a, p: a.p, gem: a.aux.gem, gh: a.aux.ghunna, md: a.aux.madd }); TL.PI[a.s + ':' + a.a] = a.p;
+      a.p.split('|').forEach((q, i) => { if (!TL.PW.has(q)) TL.PW.set(q, a.w[i]); }); (a.iso || []).forEach((q, i) => { if (q && q[0] && !TL.PW.has(q[0])) TL.PW.set(q[0], a.w[i]); }); }); TL.ref = null; }
     const w = TL.words && TL.words[l.surah + ':' + l.ayah]; return w ? w[l.word - 1] || '' : '';
   } catch (e) { return ''; }
 }
-/* The review: what was covered, then each verse with a mistake, its words marked in place, what each mark means,
-   and buttons to hear the verse, go to it, or recite again from it. */
+/* Mistake cards (3.59): each mistake with its verse, what it is, and the words around it as the verse has them
+   ("Expected") and as Noor heard them ("Heard"). Heard words come from the phonemes the model decoded: shown as the
+   Qur'an word they spell when there is one, otherwise spelled out letter by letter with harakat. */
+const TL_AR = { a: 'َ', i: 'ِ', u: 'ُ' };
+function tlPh2Ar(ph, gem) {   // phonemes → Arabic letters with harakat (a rough spelling, not the mushaf's); gem: '0'/'1' per phoneme
+  let o = '';
+  for (let i = 0; i < ph.length; i++) {
+    const c = ph[i], n = ph[i + 1] || '';
+    if (c === '|') { o += ' '; continue; }
+    if ('aiu'.includes(c)) { if (!o || o.endsWith(' ')) o += 'ا'; o += TL_AR[c]; continue; }
+    if ('AIU'.includes(c)) { if (!o || o.endsWith(' ')) o += 'ا'; o += c === 'A' ? 'َا' : c === 'I' ? 'ِي' : 'ُو'; continue; }
+    if (c === '~') continue;
+    o += c === 'ں' ? 'ن' : c;
+    if (gem && gem[i] === '1') o += 'ّ';
+    else if (n && !'aiuAIU~'.includes(n) && n !== '|') o += 'ْ';
+  }
+  return o;
+}
+function tlPhWord(ph, gem, like) {   // one heard word: the Qur'an word it spells, or a spelled-out guess
+  tlWord({});
+  const q = TL.PW && TL.PW.get(ph); if (q) return q;
+  let o = tlPh2Ar(ph, gem);
+  // the article before a sun letter isn't heard (ٱلصَّلَوٰةَ is "aṣ-ṣalāh"): keep it as the verse writes it
+  if (like && /^ٱل/.test(like) && !/^[اءل]/.test(o)) o = 'ٱل' + o;
+  return o;
+}
+// phonemes and shadda flags of word w of verse n:a, from the reference
+function tlRefW(n, a, w) {
+  tlWord({}); const P = TL.P && TL.P.find(x => x.s === n && x.a === a); if (!P) return null;
+  let at = 0; const ws = P.p.split('|'); for (let j = 0; j < w - 1 && j < ws.length; j++) at += ws[j].length + 1;
+  const p = ws[w - 1]; return p ? { p, gem: P.gem.slice(at, at + p.length) } : null;
+}
+// The two rows for mistake m in surah n: [expected html, heard html or ''], a word either side
+function tlCmp(m, n) {
+  const odd = TL_ODD.has(n + ':' + m.a), W = odd ? ((TL.words || {})[n + ':' + m.a] || []) : (tlTokens(n)[m.a - 1] || []);
+  if (!W.length) return ['', ''];
+  const i = Math.min(Math.max(m.w - 1, 0), W.length - 1), lo = Math.max(0, i - 1), hi = Math.min(W.length, i + 2);
+  const ctx = (mid, cls) => W.slice(lo, i).map(esc).concat(mid == null ? [] : [`<mark class="${cls}">${mid}</mark>`], W.slice(i + 1, hi).map(esc)).join(' ');
+  const exp = ctx(esc(W[i]), 'x');
+  let heard = null;
+  if (m.c === 'wrong_word' && m.h) heard = ctx(esc(m.h.split('|').filter(Boolean).map(tlPhWord).join(' ')), 'h');
+  else if (m.c === 'added_word' && m.h) heard = W.slice(lo, i).map(esc).concat([`<mark class="h">${esc(m.h.split('|').filter(Boolean).map(tlPhWord).join(' '))}</mark>`], W.slice(i, hi).map(esc)).join(' ');
+  else if ((m.c === 'short_vowel' || m.c === 'madd_natural' || /^consonant_/.test(m.c) || m.c === 'wrong_letter' || m.c === 'missing_letter') && m.k != null && !odd) {
+    const r = tlRefW(n, m.a, m.w);
+    if (r && r.p[m.k] === m.x) heard = ctx(esc(tlPhWord(r.p.slice(0, m.k) + (m.o || '') + r.p.slice(m.k + 1), r.gem.slice(0, m.k) + (m.o ? r.gem[m.k] : '') + r.gem.slice(m.k + 1), W[i])), 'h');
+  }
+  if (m.c === 'added_word') return [W.slice(lo, hi).map(esc).join(' '), heard || ''];
+  return [exp, heard || ''];
+}
+const TL_IC = {
+  listen: MI('<path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>'),
+  show: MI('<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>'),
+  again: MI('<rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>'),
+};
+const tlIcons = a => [['listen', 'Listen to the verse'], ['show', 'Show the verse'], ['again', 'Recite again from here']].map(([k, l]) => `<button class="tl-ib" data-tlc="${k}" data-a="${a}" aria-label="${l}" title="${l}">${TL_IC[k]}</button>`).join('');
+function tlCmpBox(m, n) {
+  const [e, h] = tlCmp(m, n); if (!e) return '';
+  return `<div class="tl-cmp">${h ? `<div class="r"><span>Expected</span><div class="ar" dir="rtl" lang="ar">${e}</div></div><div class="r"><span>Heard</span><div class="ar" dir="rtl" lang="ar">${h}</div></div>` : `<div class="r one"><div class="ar" dir="rtl" lang="ar">${e}</div></div>`}</div>`;
+}
+function tlCard(m, n) {
+  return `<div class="tl-cd t-${tlCol(m.c)}"><div class="tl-ch"><span class="tl-ref">${n}:${m.a}</span><b>${esc(tlErr(m))}</b><span class="tl-ibs">${tlIcons(m.a)}</span></div>
+    <p>${esc(tlSay(m))}</p>${tlCmpBox(m, n)}</div>`;
+}
+// Past recitations: the last 30 checks, newest first
+function tlPastSheet() {
+  const H = (set.tlHist || []).filter(r => QMETA[r.n - 1]);
+  openSheet(`<h3>Past recitations</h3>${H.length ? `<div class="tl-list">${H.map((r, i) => `<button data-tlh="${i}"><span class="tl-k"><b>${esc(QMETA[r.n - 1].tr)} ${r.from}–${r.to}</b><small>${new Date(r.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}</small></span><span class="tl-hn${r.m.length ? '' : ' ok'}">${r.m.length ? r.m.length + (r.m.length === 1 ? ' mistake' : ' mistakes') : 'No mistakes'}</span></button>`).join('')}</div>` : '<div class="tl-ok">Your checks will show here.</div>'}
+    <div class="actions"><button class="pill-btn" id="tlPastOk" style="flex:1;justify-content:center">Close</button></div>`);
+  $('#tlPastOk').onclick = () => { haptic(); closeSheet(); };
+  $$('[data-tlh]').forEach(b => b.onclick = () => {
+    haptic(); const r = H[+b.dataset.tlh]; closeSheet();
+    const show = () => { TL.res = r; TL.sn = QMETA[r.n - 1]; tlPaint(); tlBar('done'); tlReview(); };
+    if (rSurah && rSurah.n === r.n) setTimeout(show, 260); else { openReader(r.n, r.from); setTimeout(show, 420); }
+  });
+}
+/* The review: what was covered, then a card for each mistake (see tlCard) with buttons to hear the verse, go to it,
+   or recite again from it, and the past recitations. */
 function tlReview() {
   const r = TL.res; if (!r) return;
-  const m0 = QMETA[r.n - 1], T = tlTokens(r.n), V = TL.V.v, by = {};
-  r.m.forEach(m => (by[m.a] = by[m.a] || []).push(Object.assign({}, m)));
-  let num = 0;
-  const verses = Object.keys(by).map(Number).sort((a, b) => a - b).map(a => {
-    const ms = by[a], odd = TL_ODD.has(r.n + ':' + a), ar = String((V[a - 1] || [])[0] || ''), idx = {};
-    ms.forEach(m => { m.k = ++num; if (!idx[m.w]) idx[m.w] = { k: [], c: tlCol(m.c) }; idx[m.w].k.push(m.k); });
-    let k = 0;
-    const text = odd ? esc(ar) : ar.split(/(\s+)/).map(t => { if (/^\s*$/.test(t) || !tlTok(t)) return esc(t); k++; return idx[k] ? `<mark class="t-${idx[k].c}">${esc(t)}<sup>${idx[k].k.join(',')}</sup></mark>` : esc(t); }).join('');
-    const items = ms.map(m => { const w = odd ? tlWord({ surah: r.n, ayah: a, word: m.w }) : (T[a - 1] || [])[m.w - 1] || '';
-      return `<div class="tl-mi"><span class="n t-${tlCol(m.c)}" aria-hidden="true">${m.k}</span><div><b class="t-${tlCol(m.c)}">${esc(tlErr(m))}</b>${w ? `<span class="w" dir="rtl" lang="ar">${esc(w)}</span>` : ''}<small>${esc(tlSay(m))}${odd ? '' : ` (word ${m.w})`}</small></div></div>`; }).join('');
-    return `<section class="tl-v"><h4>Verse ${r.n}:${a}</h4><div class="tl-ar" dir="rtl" lang="ar">${text}</div>${items}
-      <div class="tl-va"><button class="pill-btn" data-tlp="${a}">${AIC.play}Listen</button><button class="pill-btn" data-tlg="${a}">Go to verse</button><button class="pill-btn" data-tlr="${a}">Recite from here</button></div></section>`;
-  }).join('');
-  const n = r.m.length, words = tlWords(r);
+  const m0 = QMETA[r.n - 1];
+  const n = r.m.length, words = tlWords(r), past = (set.tlHist || []).length > 1;
   openSheet(`<h3>Your recitation</h3><div class="about" style="padding:0 0 10px">${esc(m0.tr)} · ${new Date(r.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}</div>
     <div class="tl-sum"><div><b>${n}</b><small>${n === 1 ? 'mistake' : 'mistakes'}</small></div><div><b>${words}</b><small>words checked</small></div><div><b>${r.from}–${r.to}</b><small>verses</small></div></div>
-    ${n ? verses : `<div class="tl-ok">No mistakes. Masha'Allah!</div>`}
-    <div class="tl-note" style="margin-top:4px">Noor checks the words, the harakat and madd, and letters that sound alike, not every tajweed rule. A mark can now and then be wrong, especially with background noise; listen to the verse to be sure.</div>
+    ${n ? `<div class="tl-cds">${r.m.map(m => tlCard(m, r.n)).join('')}</div>` : `<div class="tl-ok">No mistakes. Masha'Allah!</div>`}
+    ${past ? '<button class="pill-btn tl-past" id="tlPast">Past recitations</button>' : ''}
+    <div class="tl-note" style="margin-top:4px">Noor checks the words, the harakat and madd, and letters that sound alike; with Tajweed rules on, also long madds, ikhfa, iqlab, idgham and ghunnah. Not every tajweed rule is checked. “Heard” is spelled from the sounds Noor picked up. A mark can now and then be wrong, especially with background noise; listen to the verse to be sure.</div>
     <div class="actions"><button class="pill-btn" id="tlDone" style="flex:1;justify-content:center">Done</button><button class="pill-btn primary" id="tlAgain" style="flex:1;justify-content:center">Recite again</button></div>`);
-  const go = a => { const g = m0.start + a - 1; if (BK.on) { if (BK.vs[g] != null) bookShow(BK.vs[g]); return; } const el = tlEl(g); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
-  $$('[data-tlp],[data-tlg],[data-tlr]').forEach(b => b.onclick = () => {
-    haptic(); const a = +(b.dataset.tlp || b.dataset.tlg || b.dataset.tlr);
-    if (b.dataset.tlp) { playFrom(r.n, a, a, a); return; }
-    closeSheet();
-    if (b.dataset.tlg) { if (!rSurah || rSurah.n !== r.n) openReader(r.n, a); else go(a); }
-    else setTimeout(() => tlSheet(r.n, a), 250);
-  });
+  if (past) $('#tlPast').onclick = () => { haptic(); closeSheet(); setTimeout(tlPastSheet, 250); };
   $('#tlDone').onclick = () => { haptic(); closeSheet(); };
   $('#tlAgain').onclick = () => { haptic(); closeSheet(); tlBar(null); TL.state = null; tlClear(); setTimeout(() => tlSheet(r.n, r.from), 250); };
 }
@@ -5063,7 +5145,7 @@ document.addEventListener('click', e => {
   if (a === 'stop') tlStop(); else if (a === 'review') tlReview();
   else if (a === 'more') { TL.open = !TL.open; tlBar('on'); }
   else if (a === 'pause') tlPause(!TL.paused);
-  else if (a === 'taj') { set.tlTajweed = !set.tlTajweed; saveSet(); toast(set.tlTajweed ? 'Tajweed rules on: ikhfa, iqlab, idgham and ghunnah are checked too' : 'Tajweed rules off'); tlBar('on'); }
+  else if (a === 'taj') { set.tlTajweed = !set.tlTajweed; saveSet(); toast(set.tlTajweed ? 'Tajweed rules on: long madds, ikhfa, iqlab, idgham and ghunnah are checked too' : 'Tajweed rules off'); tlBar('on'); }
   else if (a === 'hide') { set.tlHide = !set.tlHide; saveSet(); if (set.tlHide && TL.g >= 0) $$('#rInner [data-g], #rBook [data-g]').forEach(x => x.classList.toggle('tl-seen', +x.dataset.g < TL.g)); tlHide(); tlBar('on'); }
   else { TL.state = null; tlEnd(); }
 });
@@ -7012,6 +7094,8 @@ const searchEverywhere = q => q ? `<div style="margin-top:12px"><button class="p
    People updating see, once, the features added since they last looked (set.newV); new installs get them in the tour and
    skip this. Add an item at the top for each release with something people should know; app: true = Android/iOS only. */
 const WHATS_NEW = [
+  { v: '3.59', t: 'Clearer mistakes', d: 'Each mistake now has its own card: the verse, what went wrong, and the words around it as written and as Noor heard them. Past recitations keeps your last 30 checks.' },
+  { v: '3.59', t: 'Tajweed: long madds', d: 'With Tajweed rules on, Recite now also catches a madd read short where it must be long: before a hamza in the same word (4–5 counts, as in أُو۟لَـٰٓئِكَ) and before a shadda (6 counts, as in وَلَا ٱلضَّآلِّينَ).' },
   { v: '3.58', t: 'Recite follows you on every page', d: 'The word you\'re reciting now lights up in Pages and Continuous too, just like in Verses, and the page turns by itself as you read on.' },
   { v: '3.57', t: 'My Masjid widget, your way', d: 'Give it its own background in Settings → Widgets, and see sunrise in its top corner.', app: true },
   { v: '3.56', t: 'Bookmarks with labels', d: 'Tap the bookmark beside any verse, or hold a verse number, and add a label like “To memorise”. All bookmarks are in one list, newest first. “Last read” moves by itself to the last verse you mark read.' },
