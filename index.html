@@ -1288,6 +1288,15 @@ select.name-in option{color:#111}
 .qbm-go{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 14px;gap:2px}
 .qbm-go b{font-size:14.5px}
 .qbm-go small{font-size:12.5px;color:var(--text-2);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vbm{margin-left:auto;width:28px;height:28px;border-radius:14px;display:inline-grid;place-items:center;flex:none;color:var(--text-2);background:var(--field);box-shadow:inset 0 0 0 1px var(--field-border)}
+.vbm svg{width:14px;height:14px}
+.verse.here .vbm{margin-left:0}
+.verse .vh .vbm+.vtaf{margin-left:6px}
+.qbm-h{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}
+.qbm-h b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qbm-lbl{flex:none;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;color:#c98a22;background:color-mix(in srgb,#f0a53a 15%,transparent)}
+.qbm-lbl.last,.qbm-tags .qbm-last{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.qbm-tags .qbm-last.on{color:#fff;background:var(--accent)}
 .vh-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tl-field{display:flex;gap:10px;margin:0 0 12px}
 .tl-field label{flex:1;min-width:0;font-size:12.5px;font-weight:650;color:var(--text-2)}
@@ -2428,7 +2437,7 @@ a.pill-btn{color:inherit;text-decoration:none}
     </div>
     <div class="section-h">Your privacy</div>
     <div id="privFull"></div>
-    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.54</div>
+    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.55</div>
   </section>
 </div></main>
 
@@ -2867,7 +2876,7 @@ function shortcutsHTML() {
   const it = [['adhkar:' + dk[0], dk[1], '<circle cx="12" cy="5" r="1.6"/><circle cx="17" cy="8" r="1.6"/><circle cx="18.5" cy="13.5" r="1.6"/><circle cx="15.5" cy="18.5" r="1.6"/><circle cx="7" cy="8" r="1.6"/><circle cx="5.5" cy="13.5" r="1.6"/><circle cx="8.5" cy="18.5" r="1.6"/>', '#2fa77a'],
     ['focus', 'Focus reading', '<circle cx="12" cy="12" r="3.2"/><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"/>', '#6f7fe6'],
     ['qibla', 'Qibla', '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11z"/>', '#1f8f86'],
-    ['times', 'In times of…', '<path d="M4.5 3.5c4.6-.4 7.1 2.1 6.7 6.7-4.6.4-7.1-2.1-6.7-6.7z"/><path d="M4.5 3.5l6.7 6.7"/><path d="M13.6 13.3c3.7-1.4 6.5-.2 7.2 3.5-3.7 1.4-6.5.2-7.2-3.5z"/><path d="M13.6 13.3l7.2 3.5"/><path d="M17.5 5.5v2.2M20 8.5v1.6M7.5 16v2.2M10 19v1.6"/>', '#d9843b'],
+    ['times', 'In times of…', '<path d="M7.5 19h9.2a3.8 3.8 0 0 0 .3-7.6 5.2 5.2 0 0 0-9.9 1.3A3.2 3.2 0 0 0 7.5 19z"/><path d="M16.5 3.5v1.6M21 8h-1.6M20 4.5l-1.1 1.1M13 4.5l1.1 1.1"/><path d="M14.2 8.4a3 3 0 0 1 4.6 2.6"/>', '#d9843b'],
     ['library', 'Library', '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5z"/>', '#6f7fe6'],
     ['dock', 'Dock clock', '<rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M8 20h8M12 16v4"/><path d="M8 10h2.5M13.5 8.5v3"/>', '#c9763a'],
     ['mine', 'My reminders', '<path d="M5 4.5h14v12H9l-4 3.5z"/><path d="M8.5 9h7M8.5 12.5h4.5"/>', '#8a6cf0'],
@@ -3616,7 +3625,7 @@ $$('.seg').forEach(el => el.addEventListener('click', e => {
 const MI = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const MORE = [
   ['Qur\'an & Sunnah', [
-    ['times', 'In Times Of…', 'Verses and hadith for how you feel', MI('<path d="M4.5 3.5c4.6-.4 7.1 2.1 6.7 6.7-4.6.4-7.1-2.1-6.7-6.7z"/><path d="M4.5 3.5l6.7 6.7"/><path d="M13.6 13.3c3.7-1.4 6.5-.2 7.2 3.5-3.7 1.4-6.5.2-7.2-3.5z"/><path d="M13.6 13.3l7.2 3.5"/><path d="M17.5 5.5v2.2M20 8.5v1.6M7.5 16v2.2M10 19v1.6"/>'), '#d9843b'],
+    ['times', 'In Times Of…', 'Verses and hadith for how you feel', MI('<path d="M7.5 19h9.2a3.8 3.8 0 0 0 .3-7.6 5.2 5.2 0 0 0-9.9 1.3A3.2 3.2 0 0 0 7.5 19z"/><path d="M16.5 3.5v1.6M21 8h-1.6M20 4.5l-1.1 1.1M13 4.5l1.1 1.1"/><path d="M14.2 8.4a3 3 0 0 1 4.6 2.6"/>'), '#d9843b'],
     ['adhkar', 'Adhkar & Ruqyah', 'Morning, evening, sleep, after prayer', MI('<circle cx="12" cy="5" r="1.6"/><circle cx="17" cy="8" r="1.6"/><circle cx="18.5" cy="13.5" r="1.6"/><circle cx="15.5" cy="18.5" r="1.6"/><circle cx="7" cy="8" r="1.6"/><circle cx="5.5" cy="13.5" r="1.6"/><circle cx="8.5" cy="18.5" r="1.6"/>'), '#2fa77a'],
     ['library', 'Library', 'Verses and hadith to read and save', MI('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5z"/>'), '#6f7fe6'],
     ['bukhari', 'Sahih al-Bukhari', 'The complete collection, offline', MI('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>'), '#c08a2e'],
@@ -4029,6 +4038,7 @@ function openReader(n, verse) {
   if (!(TL.state === 'load' && TL.want === n)) tlEnd();
   rSurah = s;
   if (!set.tlHint) { set.tlHint = true; saveSet(); setTimeout(() => { if (rSurah === s && !TL.s) toast('New: tap Recite and Noor checks your recitation word by word', 'Try it', () => tlSheet()); }, 1200); }
+  else if (!set.qbmTip) { set.qbmTip = true; saveSet(); setTimeout(() => { if (rSurah === s && !TL.s) toast('New: bookmark verses with a label. Tap the bookmark, or hold a verse number', 'Bookmarks', () => qbmList()); }, 1200); }
   tjBar();
   let verses = [];
   try { verses = JSON.parse(B.getSurah(n)); } catch (e) {}
@@ -4053,8 +4063,8 @@ function openReader(n, verse) {
     const g = s.start + i;
     return `<div class="verse ${isRead(g) ? 'read' : ''} ${g === Q.pos ? 'here' : ''}" data-g="${g}" id="v${g}">
       <div class="vh"><button class="vnum" data-toggle="${g}" aria-label="Mark verse ${i + 1} read">${i + 1}</button>
-        <span class="vhint">${isRead(g) ? 'Read' : 'Tap the number to mark as read'}</span><span class="here-tag">YOU'RE HERE</span>
-        <button class="vtaf" data-taf="${g}" aria-label="Tafsir Ibn Kathir for verse ${i + 1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>Tafsir</button></div>
+        <span class="vhint">${isRead(g) ? 'Read' : 'Tap to mark read'}</span><span class="here-tag">YOU'RE HERE</span>
+        <button class="vbm" data-qbmv="${g}" aria-label="Bookmark verse ${i + 1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg></button><button class="vtaf" data-taf="${g}" aria-label="Tafsir Ibn Kathir for verse ${i + 1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>Tafsir</button></div>
       <div class="ar">${qAr(n, i, ar)} <span style="font-size:.8em">۝${toArabicDigits(i + 1)}</span></div>
       <div class="en">${esc(en)}</div></div>`;
   }).join('');
@@ -4092,7 +4102,7 @@ function toArabicDigits(n) { return String(n).replace(/\d/g, d => '٠١٢٣٤٥�
 function markVerseEl(g) {
   const el = $('#v' + g); if (!el) return;
   el.classList.toggle('read', isRead(g));
-  const h = el.querySelector('.vhint'); if (h) h.textContent = isRead(g) ? 'Read' : 'Tap the number to mark as read';
+  const h = el.querySelector('.vhint'); if (h) h.textContent = isRead(g) ? 'Read' : 'Tap to mark read';
 }
 /* Read tab: the recitation check and the tafsir, each a labelled tile, plus the last check to review again */
 function pracRender() {
@@ -4163,16 +4173,18 @@ const qbmName = g => { const [s, a] = locate(g); return s.tr + ' ' + s.n + ':' +
 function qbmCss() {
   let st = $('#qbmCss'); if (!st) { st = document.createElement('style'); st.id = 'qbmCss'; document.head.appendChild(st); }
   const sel = qbms().map(m => '#reader [data-toggle="' + m.g + '"]');
-  st.textContent = sel.length ? sel.join(',') + '{position:relative}' + sel.map(x => x + '::after').join(',') + '{content:"";position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:#f0a53a;box-shadow:0 0 6px rgba(240,165,58,.8)}' : '';
+  const sv = qbms().map(m => '#reader [data-qbmv="' + m.g + '"]');
+  st.textContent = (sv.length ? sv.join(',') + '{color:#e39a2d;background:color-mix(in srgb,#f0a53a 16%,transparent);box-shadow:none}' + sv.map(x => x + ' svg').join(',') + '{fill:currentColor}' : '') + (sel.length ? sel.join(',') + '{position:relative}' + sel.map(x => x + '::after').join(',') + '{content:"";position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:#f0a53a;box-shadow:0 0 6px rgba(240,165,58,.8)}' : '');
 }
 function qbmChanged() { saveSet(); qbmCss(); if (tab === 'read') renderRead(); }
+const QBM_LAST = 'Last read';   // the one label that is on a single verse: giving it to a verse moves it there
 function qbmSheet(g, back) {
   const L = qbms(), old = L.find(m => m.g === g);
-  const tags = [...new Set(L.slice().sort((a, b) => b.at - a.at).map(m => m.t).filter(Boolean))].slice(0, 10);
+  const labels = [QBM_LAST, ...new Set(L.slice().sort((a, b) => b.at - a.at).map(m => m.t).filter(t => t && t !== QBM_LAST))].slice(0, 10);
   openSheet(`<h3>${old ? 'Edit bookmark' : 'Bookmark this verse'}</h3>
     <div class="about" style="padding:0 0 6px">${esc(qbmName(g))}</div>
-    <input class="note" id="qbmT" maxlength="40" placeholder="Tag (optional), e.g. To memorise" value="${esc(old ? old.t : '')}" autocomplete="off">
-    ${tags.length ? `<div class="chips qbm-tags" data-noswipe>${tags.map(t => `<button data-qbmtag="${esc(t)}" class="${old && old.t === t ? 'on' : ''}">${esc(t)}</button>`).join('')}</div>` : ''}
+    <input class="note" id="qbmT" maxlength="40" placeholder="Label (optional), e.g. To memorise" value="${esc(old ? old.t : '')}" autocomplete="off">
+    <div class="chips qbm-tags" data-noswipe>${labels.map(t => `<button data-qbmtag="${esc(t)}" class="${t === QBM_LAST ? 'qbm-last ' : ''}${old && old.t === t ? 'on' : ''}">${esc(t)}</button>`).join('')}</div>
     <div class="actions"><button class="pill-btn primary" id="qbmSave">${old ? 'Save' : 'Bookmark'}</button>${old ? '<button class="pill-btn" id="qbmDel">Remove</button>' : ''}</div>`);
   const inp = $('#qbmT');
   $('#sheetBody').onclick = e => {
@@ -4180,30 +4192,31 @@ function qbmSheet(g, back) {
     if (tb) { haptic(); const on = !tb.classList.contains('on'); $$('#sheetBody [data-qbmtag]').forEach(x => x.classList.toggle('on', on && x === tb)); inp.value = on ? tb.dataset.qbmtag : ''; return; }
     if (e.target.closest('#qbmSave')) {
       haptic(); const t = inp.value.trim().slice(0, 40);
-      if (old) { old.t = t; old.at = Date.now(); } else L.push({ g, t, at: Date.now() });
+      let moved = false;
+      if (t.toLowerCase() === QBM_LAST.toLowerCase()) for (let i = L.length - 1; i >= 0; i--) if (L[i].g !== g && L[i].t === QBM_LAST) { L.splice(i, 1); moved = true; }
+      const lbl = t.toLowerCase() === QBM_LAST.toLowerCase() ? QBM_LAST : t;
+      if (old) { old.t = lbl; old.at = Date.now(); } else L.push({ g, t: lbl, at: Date.now() });
       qbmChanged(); if (back) qbmList(); else closeSheet();
-      toast((old ? 'Bookmark saved' : 'Bookmarked') + (t ? ' · ' + t : ''));
+      toast(moved ? QBM_LAST + ' moved to ' + qbmName(g) : (old ? 'Bookmark saved' : 'Bookmarked') + (lbl ? ' · ' + lbl : ''));
     } else if (e.target.closest('#qbmDel')) {
       haptic(); L.splice(L.indexOf(old), 1); qbmChanged(); if (back) qbmList(); else closeSheet();
       toast('Bookmark removed', 'Undo', () => { L.push(old); qbmChanged(); });
     }
   };
 }
-// the list: grouped by tag (newest first), untagged last; while reading, a button to bookmark the verse you're on
+// one list, newest first, each with the label it was given; while reading, a button to bookmark the verse you're on
 function qbmList() {
   const L = qbms().slice().sort((a, b) => b.at - a.at), here = rSurah ? Q.pos : null, mine = here != null && L.find(m => m.g === here);
-  const G = new Map(); L.forEach(m => { const k = m.t || ''; if (!G.has(k)) G.set(k, []); G.get(k).push(m); });
-  const keys = [...G.keys()].sort((a, b) => (a === '') - (b === ''));
   const txt = new Map(), en = g => {
     const [s, a] = locate(g);
     if (!txt.has(s.n)) { let v = []; try { v = JSON.parse(B.getSurah(s.n)); } catch (e) {} txt.set(s.n, v); }
     const x = (txt.get(s.n)[a - 1] || [])[1] || ''; return x.length > 90 ? x.slice(0, 88).replace(/\s+\S*$/, '') + '…' : x;
   };
-  const row = m => `<div class="qbm-row"><button class="qbm-go" data-qbmgo="${m.g}"><b>${esc(qbmName(m.g))}</b><small>${esc(en(m.g))}</small></button><button class="icon-btn" data-qbmadd="${m.g}" aria-label="Edit bookmark">${MI('<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/>')}</button></div>`;
+  const row = m => `<div class="qbm-row"><button class="qbm-go" data-qbmgo="${m.g}"><span class="qbm-h"><b>${esc(qbmName(m.g))}</b>${m.t ? `<span class="qbm-lbl${m.t === QBM_LAST ? ' last' : ''}">${esc(m.t)}</span>` : ''}</span><small>${esc(en(m.g))}</small></button><button class="icon-btn" data-qbmadd="${m.g}" aria-label="Edit bookmark">${MI('<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/>')}</button></div>`;
   openSheet(`<h3>Bookmarks</h3>
     ${here != null ? `<button class="pill-btn qbm-here" data-qbmadd="${here}">${MI(QBM_IC)}${mine ? 'Edit bookmark · ' : 'Bookmark '}${esc(qbmName(here))}</button>` : ''}
-    ${L.length ? keys.map(k => `<div class="section-h">${esc(k || 'No tag')}<span class="qbm-n">${G.get(k).length}</span></div><div class="glass qbm-list">${G.get(k).map(row).join('')}</div>`).join('')
-      : '<div class="about">Hold a verse number while reading to bookmark it, with a tag like “To memorise” or “For the kids”. It works in every reading mode.</div>'}`);
+    ${L.length ? `<div class="glass qbm-list">${L.map(row).join('')}</div>`
+      : '<div class="about">Tap the bookmark beside a verse, or hold a verse number in any reading mode, to bookmark it with a label like “To memorise”. “Last read” is one place you can move as you go.</div>'}`);
   $('#sheetBody').onclick = e => {
     const a = e.target.closest('[data-qbmadd]'); if (a) { haptic(); qbmSheet(+a.dataset.qbmadd, true); return; }
     const o = e.target.closest('[data-qbmgo]'); if (!o) return; haptic();
@@ -4225,7 +4238,8 @@ function qbmList() {
   document.addEventListener('contextmenu', e => { if (e.target.closest('#reader [data-toggle]')) e.preventDefault(); });
 })();
 document.addEventListener('click', e => {
-  if (e.target.closest('#rBm') || e.target.closest('[data-qbml]')) { haptic(); qbmList(); }
+  if (e.target.closest('#rBm') || e.target.closest('[data-qbml]')) { haptic(); qbmList(); return; }
+  const v = e.target.closest('[data-qbmv]'); if (v) { haptic(); qbmSheet(+v.dataset.qbmv); }
 });
 qbmCss();
 function closeReader() {
