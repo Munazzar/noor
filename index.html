@@ -1297,6 +1297,11 @@ select.name-in option{color:#111}
 .qbm-lbl{flex:none;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;color:#c98a22;background:color-mix(in srgb,#f0a53a 15%,transparent)}
 .qbm-lbl.last,.qbm-tags .qbm-last{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .qbm-tags .qbm-last.on{color:#fff;background:var(--accent)}
+.wn-list{display:flex;flex-direction:column;gap:14px;margin:4px 0 16px}
+.wn-i{display:flex;gap:12px;align-items:flex-start}
+.wn-i>i{flex:none;width:8px;height:8px;border-radius:4px;margin-top:7px;background:var(--accent)}
+.wn-i b{display:block;font-size:15px;font-weight:650}
+.wn-i span{display:block;font-size:13.5px;line-height:1.45;color:var(--text-2);margin-top:2px}
 .vh-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tl-field{display:flex;gap:10px;margin:0 0 12px}
 .tl-field label{flex:1;min-width:0;font-size:12.5px;font-weight:650;color:var(--text-2)}
@@ -2332,7 +2337,7 @@ a.pill-btn{color:inherit;text-decoration:none}
     <div class="glass group">
       <div class="set-block"><div class="lbl">Your name<div class="sub" style="font-size:12.5px;color:var(--text-2);font-weight:450;margin-top:2px">Used to greet you on the Today page</div></div>
         <input class="name-in" id="userName" maxlength="30" placeholder="e.g. Munazzar" autocomplete="off"></div>
-      <div class="set-row"><div class="lbl">Welcome tour<div class="sub">What each part of the app does</div></div><button class="pill-btn" id="tourOpen">Show tour</button></div>
+      <div class="set-row"><div class="lbl">What's new<div class="sub">What the latest updates added</div></div><button class="pill-btn" id="wnOpen">Show</button></div><div class="set-row"><div class="lbl">Welcome tour<div class="sub">What each part of the app does</div></div><button class="pill-btn" id="tourOpen">Show tour</button></div>
       <div class="set-block"><div class="lbl">App background</div><div class="swatches" id="appBgPick"></div></div>
       <div class="set-block"><div class="lbl">Background pattern</div><div class="pats" id="patPick"></div></div>
       <div class="set-block"><div class="lbl">Garden style<div class="sub" style="font-size:12.5px;color:var(--text-2);font-weight:450;margin-top:2px">How your streak garden looks. "Match theme" shows the olive grove in light mode and the moonlit garden in dark mode.</div></div><div id="gsPick"></div></div>
@@ -2437,7 +2442,7 @@ a.pill-btn{color:inherit;text-decoration:none}
     </div>
     <div class="section-h">Your privacy</div>
     <div id="privFull"></div>
-    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.57</div>
+    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.58</div>
   </section>
 </div></main>
 
@@ -4448,6 +4453,7 @@ function bookShow(p) {
   const g = bookReadVerse(BK.p);
   if (g != null && g !== Q.pos) { Q.pos = g; saveQ(); }
   updateReaderBar();
+  if (TL.sn) tlHL();
 }
 function bookFoot() {
   const fi = $('#fInfo'); if (fi && BK.s) fi.textContent = `${BK.s.tr} · page ${BK.p + 1} of ${BK.pages}`;
@@ -4694,7 +4700,18 @@ function tlLoad() {
   })).then(t => (TL.t = t), e => { TL.loading = null; throw e; });
   return TL.loading;
 }
-const tlEl = g => $(`#rInner [data-g="${g}"]`) || $(`#rBook [data-g="${g}"]`);
+const tlEl = g => BK.on ? BK.top.querySelector(`[data-g="${g}"]`) : $(`#rInner [data-g="${g}"]`);
+// keep the word being recited in view: turn the page (Pages) or scroll (Verses, Continuous)
+function tlFollow() {
+  const s = TL.sn; if (!s || !TL.w || TL.paused) return;
+  const r = tlRange(s.start + TL.w.ayah - 1, TL.w.word), b = r && r.getBoundingClientRect(); if (!b || (!b.width && !b.height)) return;
+  if (BK.on) {
+    if (BK.drag) return;
+    const c = BK.top.querySelector('.pg-clip').getBoundingClientRect(), d = Math.floor((b.left + b.width / 2 - c.left) / (BK.W + BK.G));
+    if (d === 1 || d === -1) bookTurn(d > 0 ? 'fwd' : 'back'); else if (d) bookShow(BK.p + d);
+  } else if (b.top < 140 || b.bottom > innerHeight - 110) $('#rScroll').scrollBy({ top: b.top - innerHeight * 0.4, behavior: 'smooth' });
+}
+
 function tlFrom() {
   const s = rSurah; let g = BK.on ? (s.start + (bookCurVerse() || 1) - 1) : Q.pos;
   if (g < s.start || g >= s.start + s.count) g = s.start;
@@ -4732,7 +4749,7 @@ function tlRange(g, w) {
   const s = TL.sn; if (!s || !w || TL_ODD.has(s.n + ':' + (g - s.start + 1))) return null;
   let k = 0, cur = null, hit = null;
   const end = () => { if (cur && tlTok(cur.t) && ++k === w) hit = cur; cur = null; };
-  for (const el of $$(`#rInner [data-g="${g}"], #rBook [data-g="${g}"]`)) {
+  for (const el of BK.on ? BK.top.querySelectorAll(`[data-g="${g}"]`) : $$(`#rInner [data-g="${g}"]`)) {
     const box = el.querySelector('.ar, .bv-ar') || el, tw = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
     let n;
     while (!hit && (n = tw.nextNode())) {
@@ -4881,11 +4898,10 @@ function tlEvent(e, s) {
     if (g !== TL.g) {
       TL.g = g; $$('.tl-now').forEach(x => x.classList.remove('tl-now'));
       if (set.tlHide) $$('#rInner [data-g], #rBook [data-g]').forEach(x => x.classList.toggle('tl-seen', +x.dataset.g < g));
-      const el = tlEl(g);
-      if (el) { el.classList.add('tl-now'); if (!BK.on) { const r = el.getBoundingClientRect(); if (r.top < 140 || r.bottom > innerHeight - 110) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
+      $$(`#rInner [data-g="${g}"], #rBook [data-g="${g}"]`).forEach(x => x.classList.add('tl-now'));
     }
     tlPronLive(sess, s);
-    tlHL(); tlBar('on');
+    tlHL(); tlFollow(); tlBar('on');
   } else if (e.type === 'checker') {
     if (e.state === 'confirmed' || e.state === 'suspected') {
       const was = TL.marks[e.id]; TL.marks[e.id] = e; e._t = was ? was._t : Date.now();
@@ -4964,7 +4980,7 @@ function tlCardSheet(m) {   // after Stop: a marked word tapped in the text
 }
 function tlDo(act, a) {
   const live = !!TL.s, n = live ? TL.sn.n : TL.res && TL.res.n; if (!n) return;
-  const go = () => { const el = tlEl(QMETA[n - 1].start + a - 1); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+  const go = () => { const g = QMETA[n - 1].start + a - 1; if (BK.on) { if (BK.vs[g] != null) bookShow(BK.vs[g]); return; } const el = tlEl(g); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
   if (act === 'listen') {
     if (live && TL.stream && !TL.paused) { tlPause(true); toast('Paused while the verse plays. Tap Resume to carry on'); }
     playFrom(n, a, a, a); return;
@@ -5027,7 +5043,7 @@ function tlReview() {
     ${n ? verses : `<div class="tl-ok">No mistakes. Masha'Allah!</div>`}
     <div class="tl-note" style="margin-top:4px">Noor checks the words, the harakat and madd, and letters that sound alike, not every tajweed rule. A mark can now and then be wrong, especially with background noise; listen to the verse to be sure.</div>
     <div class="actions"><button class="pill-btn" id="tlDone" style="flex:1;justify-content:center">Done</button><button class="pill-btn primary" id="tlAgain" style="flex:1;justify-content:center">Recite again</button></div>`);
-  const go = a => { const el = tlEl(m0.start + a - 1); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+  const go = a => { const g = m0.start + a - 1; if (BK.on) { if (BK.vs[g] != null) bookShow(BK.vs[g]); return; } const el = tlEl(g); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
   $$('[data-tlp],[data-tlg],[data-tlr]').forEach(b => b.onclick = () => {
     haptic(); const a = +(b.dataset.tlp || b.dataset.tlg || b.dataset.tlr);
     if (b.dataset.tlp) { playFrom(r.n, a, a, a); return; }
@@ -6992,6 +7008,30 @@ $('#gRes').addEventListener('click', e => {
 document.addEventListener('click', e => { const b = e.target.closest('[data-gsearch]'); if (b) { haptic(); openSearch(b.dataset.gsearch); } });
 const searchEverywhere = q => q ? `<div style="margin-top:12px"><button class="pill-btn" data-gsearch="${esc(q)}">Search everywhere for “${esc(q)}”</button></div>` : '';
 
+/* ---------- what's new (3.58) ----------
+   People updating see, once, the features added since they last looked (set.newV); new installs get them in the tour and
+   skip this. Add an item at the top for each release with something people should know; app: true = Android/iOS only. */
+const WHATS_NEW = [
+  { v: '3.58', t: 'Recite follows you on every page', d: 'The word you\'re reciting now lights up in Pages and Continuous too, just like in Verses, and the page turns by itself as you read on.' },
+  { v: '3.57', t: 'My Masjid widget, your way', d: 'Give it its own background in Settings → Widgets, and see sunrise in its top corner.', app: true },
+  { v: '3.56', t: 'Bookmarks with labels', d: 'Tap the bookmark beside any verse, or hold a verse number, and add a label like “To memorise”. All bookmarks are in one list, newest first. “Last read” moves by itself to the last verse you mark read.' },
+  { v: '3.54', t: 'My Masjid widget', d: 'Your masjid\'s iqamah times on the home screen with a countdown, Jumu\'ah on Fridays, in a small, row or full-table size.', app: true },
+  { v: '3.53', t: 'Recitation, step by step', d: 'Pause and carry on, hide the text to test your memory, check tajweed rules, and see harakat and madd marked while you recite. Go back and re-read a verse and its marks clear as you get it right.' },
+  { v: '3.50', t: 'Masjids near you', d: 'Find masjids around you with their iqamah and Jumu\'ah times, and Eid or Taraweeh in season. Choose your masjid and its iqamah shows on Today, in Prayer times and in your prayer notifications.' },
+  { v: '3.39', t: 'Check your recitation', d: 'Tap Recite in the reader and recite from memory or from the page. Noor follows you word by word and marks missed or wrong words on the word. Nothing is recorded or sent.' },
+  { v: '3.39', t: 'Your garden keeps its days', d: 'Miss a day and your plant wilts, but your days are kept and it recovers when you come back. Want the old way? Turn on “Reset when it withers” in the garden.' },
+];
+const vNum = v => v.split('.').reduce((a, x) => a * 1000 + +x, 0);
+const wnItems = since => WHATS_NEW.filter(x => (!x.app || !!window.Noor) && (!since || vNum(x.v) > vNum(since)));
+function openWhatsNew(all) {
+  const L = all ? wnItems() : wnItems(set.newV);
+  set.newV = WHATS_NEW[0].v; set.qbmTip = true; saveSet();   // bookmarks are explained here, so no separate tip
+  if (!L.length) return;
+  openSheet(`<h3>What's new in Noor</h3>
+    <div class="wn-list">${L.map(x => `<div class="wn-i"><i></i><div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></div>`).join('')}</div>
+    <div class="actions"><button class="pill-btn primary" id="wnOk">Got it</button></div>`);
+  $('#wnOk').onclick = () => { haptic(); closeSheet(); };
+}
 /* ---------- welcome tour ---------- */
 const TI = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const TOUR = [
@@ -7012,19 +7052,22 @@ const TOUR = [
     pts: [['', '<b>Six ways to track</b>: yes or no, a count (100 istighfar), an amount with your unit, minutes, a 1 to 5 rating, or days you stayed away from something'], ['', '<b>Your schedule</b>: every day, chosen days, or a number of times a week, with a daily reminder'], ['', '<b>Streaks and history</b>: a month view for each tracker; tap any day to change it']] },
   { c: ['#f0a53a', '#22c58b'], i: TI('<path d="M12 6.5C10 5 7.5 4.5 4 4.8v13.4c3.5-.3 6 .2 8 1.8 2-1.6 4.5-2.1 8-1.8V4.8c-3.5-.3-6 .2-8 1.7z"/><path d="M12 6.5V20"/>'),
     h: "Read the whole Qur'an", p: 'All 6,236 verses with English translation. Verses are marked read as you scroll, and your progress map fills in from amber to green.',
-    pts: [['', '<b>Pages</b>: turn each page with your finger, like a printed mushaf (or an English book, in the reader menu)'], ['', '<b>Focus mode</b>: full screen, and the screen stays on while you read'], ['', '<b>Clear progress</b>: surah, juz, the whole Qur\'an and today\'s goal at the top of the reader'], ['', '<b>Progress map</b> of all 114 surahs'], ['', '<b>Continue</b> exactly where you stopped'], ['', '<b>Tap the headphones</b> in the reader to listen from that verse']] },
+    pts: [['', '<b>Bookmarks with labels</b>: tap the bookmark beside a verse; <b>Last read</b> follows the last verse you mark read'], ['', '<b>Pages</b>: turn each page with your finger, like a printed mushaf (or an English book, in the reader menu)'], ['', '<b>Focus mode</b>: full screen, and the screen stays on while you read'], ['', '<b>Clear progress</b>: surah, juz, the whole Qur\'an and today\'s goal at the top of the reader'], ['', '<b>Progress map</b> of all 114 surahs'], ['', '<b>Continue</b> exactly where you stopped'], ['', '<b>Tap the headphones</b> in the reader to listen from that verse']] },
   { c: ['#7cc4ff', '#5a4fe0'], i: TI('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15a2 2 0 0 1 2-2h1.5v7H6a2 2 0 0 1-2-2zM20 15a2 2 0 0 0-2-2h-1.5v7H18a2 2 0 0 0 2-2z"/>'),
     h: 'Listen', p: 'Beautiful recitations by Nasser Al-Qatami, Al-Husary, Abdul Basit, Minshawi, Alafasy, Al-Balushi and more, with the text following along.',
     pts: [['', '<b>Seamless</b>: each verse flows straight into the next'], ['', '<b>Favourite reciters</b>: star them and they stay at the top, one tap away'], ['', '<b>Repeat</b> verses or a range, to memorise'], ['', '<b>Speed</b>, sleep timer and English translation audio'], ['', '<b>Keeps playing</b> with the app closed; control it from the lock screen'], ['', '<b>Save surahs</b> to listen offline']] },
   { c: ['#ff8fb1', '#7a2f9e'], i: TI('<path d="M7.5 19h9.2a3.8 3.8 0 0 0 .5-7.6 5.2 5.2 0 0 0-10-.9A4.3 4.3 0 0 0 7.5 19z"/><path d="M15.5 4.5V3M19.8 6.3l1-1M21.5 10.5H23"/>'),
     h: 'In Times Of…', p: "Anxious, low, grieving, grateful? Choose what you're going through and find verses, hadith and duas for it.",
     pts: [['', '<b>Feeling meter</b>: duas come first when feelings run high'], ['', '<b>Tafsir Ibn Kathir</b> under any verse'], ['', '<b>Scholars</b> like Ibn Taymiyyah and al-Ghazali, with book references']] },
+  { c: ['#2f9e7a', '#1d4f86'], i: TI('<path d="M4 20h16M6 20v-7h12v7M12 4c-2.2 1.8-3.5 3.6-3.5 5.5h7C15.5 7.6 14.2 5.8 12 4zM10.5 20v-3.2a1.5 1.5 0 0 1 3 0V20"/>'),
+    h: 'Masjids near you', p: 'Pray with your masjid: its iqamah and Jumu\'ah times, right in Noor.',
+    pts: [['', '<b>Masjids around you</b> with iqamah and Jumu\'ah times, and Eid or Taraweeh in season'], ['', '<b>Your masjid</b>: its iqamah shows on Today, in Prayer times and in your prayer notifications'], ['', '<b>My Masjid widget</b> on the home screen, with a countdown to the next iqamah']] },
   { c: ['#3f8cff', '#0f6e4c'], i: TI('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>'),
     h: 'Prayer times, adhan & Qibla', p: 'Times for where you are, worked out on this device. Your location never leaves it: no uploads, no accounts, no database.',
     pts: [['', '<b>Adhan</b> from Makkah, Madinah, Mishary Alafasy, Abdul Basit and more, or just a notification, chosen for each prayer'], ['', '<b>Qibla compass</b> that turns to the Kaaba'], ['', '<b>Your method</b>: angles, Hanafi Asr, high-latitude rules, minute adjustments and iqamah times'], ['', '<b>Month timetable</b>']] },
   { c: ['#ffb547', '#e2553a'], i: TI('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>'),
     h: 'Prayers, Qur\'an & your garden', p: 'Tick off your five prayers on the Today page. Reading and listening count automatically, and every active day helps your plant grow.', plant: true,
-    pts: [['', '<b>A plant that grows</b>: from a seed to flowers in the first weeks, a tree after about six months, then fruit; each year adds a tree'], ['', '<b>Keep it alive</b>: missing a day starts again from a seed; once it\'s a tree you have a week to come back'], ['', '<b>Month calendar</b> with Hijri dates: a ring for each day\'s five prayers; tap a day to see and change it'], ['', '<b>Each prayer\'s month</b> at a glance, so you can see which one needs care'], ['', "<b>Daily Qur'an goal</b> you choose"]] },
+    pts: [['', '<b>A plant that grows</b>: from a seed to flowers in the first weeks, a tree after about six months, then fruit; each year adds a tree'], ['', '<b>Keep it alive</b>: miss a day and it wilts, but your days are kept and it recovers when you come back'], ['', '<b>Month calendar</b> with Hijri dates: a ring for each day\'s five prayers; tap a day to see and change it'], ['', '<b>Each prayer\'s month</b> at a glance, so you can see which one needs care'], ['', "<b>Daily Qur'an goal</b> you choose"]] },
   { c: ['#f6c343', '#0f6e4c'], i: TI('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>'),
     h: 'Library, adhkar & ruqyah', p: 'The complete Sahih al-Bukhari and Sahih Muslim, the daily adhkar and authentic ruqyah, all built in and searchable offline.',
     pts: [['', '<b>Bukhari &amp; Muslim</b>: every hadith in book order; search by word, Arabic or number'], ['', '<b>Adhkar</b> for morning, evening, after prayer, before sleep and on waking, each with its source'], ['', '<b>Tap to count</b>: 33 Subhan Allah, 33 Alhamdulillah, 33 Allahu akbar, step by step, with a reset on every card'], ['', '<b>Listen</b> to the adhkar and ruqyah, with repeat, speed, pauses and a sleep timer'], ['', '<b>Arabic only</b>: hide the English in Settings → Language or from the reader menu']] },
@@ -7061,7 +7104,7 @@ function tourGo(i, instant) {
 function closeTour() {
   const n = $('#tourName'); if (n && n.value.trim() !== (set.name || '')) set.name = n.value.trim().slice(0, 30);
   if (n) n.blur();
-  set.onboarded = true; set.tourV = 10; saveSet();
+  set.onboarded = true; set.tourV = 10; set.newV = WHATS_NEW[0].v; set.qbmTip = true; saveSet();
   $('#tour').classList.remove('on'); $('#tour').setAttribute('aria-hidden', 'true');
   if (tab === 'today') renderToday(); if (tab === 'settings') renderSettings();
 }
@@ -7070,6 +7113,7 @@ $('#tourBack').onclick = () => { haptic(); tourGo(tourI - 1); };
 $('#tourSkip').onclick = () => { haptic(); tourGo(TOUR.length - 1); };
 $('#tourDots').onclick = e => { const d = e.target.closest('i'); if (d) tourGo([...d.parentNode.children].indexOf(d)); };
 $('#tourOpen').onclick = () => { haptic(); openTour(); };
+$('#wnOpen').onclick = () => { haptic(); openWhatsNew(true); };
 (() => {   // swipe left/right between slides
   let x0 = null, y0 = 0, dx = 0;
   const v = $('#tourView'), tr = $('#tourTrack');
@@ -10497,6 +10541,7 @@ else {
   // First launch only: people updating from an older version already have settings, so they skip it.
   // Show the tour once to everyone (new installs and people updating to this version); later from Settings.
   if ((set.tourV || 0) < 10) setTimeout(openTour, 350);
+  else if (wnItems(set.newV).length) setTimeout(() => openWhatsNew(false), 900);
   setTimeout(ptAutoLocate, 1500);
   setTimeout(snWatchCharge, 2500);
   setTimeout(plantAlarmSync, 3000);
