@@ -1236,6 +1236,58 @@ select.name-in option{color:#111}
 :root.light ::highlight(tl-taj){background-color:rgba(15,138,144,.12);color:#0b6e73;text-decoration:underline dotted 2.5px #0f8a90}
 .t-taj{--tc:#33c3c9}:root.light .t-taj{--tc:#0f8a90}
 .tl-mi .n.t-taj{background:var(--tc)}.tl-mi b.t-taj{color:var(--tc)}
+.dk-count{min-width:84px;justify-content:center;text-align:center}
+.f-end{background:#e5484d;color:#fff;box-shadow:0 8px 20px -10px #e5484d}
+.cd.fut{pointer-events:auto}
+.prac{gap:8px;margin:0 0 14px}
+.prac button:not(.last){flex-direction:row;align-items:center;gap:10px;padding:10px 12px;border-radius:20px}
+.prac button:not(.last) .ic{margin:0;flex:none;width:32px;height:32px;border-radius:11px}
+.prac .pt{min-width:0;display:flex;flex-direction:column}
+.prac .pt b{font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prac .pt small{font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-slide{display:flex;align-items:center;gap:14px;padding:14px 16px 10px 14px;border-radius:26px;margin:0 0 12px}
+.ms-radar{position:relative;width:88px;height:88px;flex:none;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 16%,transparent),color-mix(in srgb,var(--accent) 4%,transparent) 70%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent)}
+.ms-radar svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ms-radar .rg{fill:none;stroke:color-mix(in srgb,var(--accent) 28%,transparent);stroke-width:.8;stroke-dasharray:2 3}
+.ms-radar .dot{fill:var(--accent);transition:transform .35s cubic-bezier(.2,.9,.3,1.1),opacity .3s;filter:drop-shadow(0 0 2px color-mix(in srgb,var(--accent) 70%,transparent))}
+.ms-radar .dot.hm{fill:#f6c343;filter:drop-shadow(0 0 3px #f6c343)}
+.ms-radar .me{fill:var(--text);stroke:var(--accent);stroke-width:1.6}
+.ms-sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,color-mix(in srgb,var(--accent) 38%,transparent),transparent 22%);animation:msSweep 3.6s linear infinite;-webkit-mask:radial-gradient(circle,#000 68%,transparent 70%);mask:radial-gradient(circle,#000 68%,transparent 70%)}
+@keyframes msSweep{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ms-sweep{animation:none;opacity:.5}.ms-radar .dot{transition:none}}
+.ms-sl{flex:1;min-width:0}
+.ms-sl-h{display:flex;align-items:baseline;gap:5px;margin:0 2px 2px}
+.ms-sl-h b{font-size:30px;font-weight:780;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;color:var(--accent)}
+.ms-sl-h span{font-size:14px;font-weight:700;color:var(--text-2)}
+.ms-sl-h small{margin-left:auto;font-size:12.5px;font-weight:650;color:var(--text-2);white-space:nowrap}
+.ms-track{position:relative;height:40px;margin:0 2px}
+.ms-rail{position:absolute;left:0;right:0;top:50%;height:8px;margin-top:-4px;border-radius:99px;background:var(--field);box-shadow:inset 0 0 0 1px var(--field-border);overflow:hidden}
+.ms-rail::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 55%,#3cc3a0),var(--accent));box-shadow:0 0 12px color-mix(in srgb,var(--accent) 60%,transparent)}
+.ms-track input{position:absolute;inset:0;width:100%;height:100%;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:pan-y}
+.ms-track input:focus{outline:none}
+.ms-track input::-webkit-slider-runnable-track{height:40px;background:transparent}
+.ms-track input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 35%,transparent),0 4px 14px -2px rgba(0,0,0,.45);transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
+.ms-track input::-moz-range-track{height:40px;background:transparent}
+.ms-track input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 35%,transparent),0 4px 14px -2px rgba(0,0,0,.45)}
+.ms-slide.drag .ms-track input::-webkit-slider-thumb,.ms-track input:focus-visible::-webkit-slider-thumb{transform:scale(1.18);box-shadow:0 0 0 9px color-mix(in srgb,var(--accent) 28%,transparent),0 6px 18px -2px rgba(0,0,0,.5)}
+.ms-bub{position:absolute;bottom:100%;left:calc(14px + (100% - 28px) * var(--p) / 100%);transform:translate(-50%,6px) scale(.6);opacity:0;pointer-events:none;padding:4px 9px;border-radius:10px;font-size:12.5px;font-weight:750;white-space:nowrap;color:#fff;background:var(--accent);box-shadow:0 6px 16px -6px var(--accent);transition:transform .2s cubic-bezier(.34,1.56,.64,1),opacity .15s}
+.ms-slide.drag .ms-bub{transform:translate(-50%,-2px) scale(1);opacity:1}
+.ms-ticks{position:relative;height:22px;margin:0 16px 0 16px}
+.ms-ticks button{position:absolute;top:0;transform:translateX(-50%);min-width:26px;height:22px;padding:0 4px;border-radius:8px;font-size:11.5px;font-weight:700;color:var(--text-3);font-variant-numeric:tabular-nums;transition:color .2s}
+.ms-ticks button.on{color:var(--accent)}
+.r-bm+.r-focus{margin-left:0}
+.qbm-chip{display:inline-flex;align-items:center;gap:6px;color:#c98a22!important}
+.qbm-chip svg{width:15px;height:15px}
+.qbm-here{width:100%;justify-content:center;margin:2px 0 8px}
+.qbm-here svg{width:17px;height:17px}
+.qbm-tags{margin:10px 0 2px}
+.qbm-n{margin-left:8px;opacity:.6}
+.qbm-list{border-radius:20px;padding:2px 0;margin-bottom:6px}
+.qbm-row{display:flex;align-items:center;gap:6px;padding:2px 6px 2px 0}
+.qbm-row+.qbm-row{border-top:1px solid var(--field-border)}
+.qbm-go{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 14px;gap:2px}
+.qbm-go b{font-size:14.5px}
+.qbm-go small{font-size:12.5px;color:var(--text-2);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .vh-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tl-field{display:flex;gap:10px;margin:0 0 12px}
 .tl-field label{flex:1;min-width:0;font-size:12.5px;font-weight:650;color:var(--text-2)}
@@ -2135,10 +2187,10 @@ a.pill-btn{color:inherit;text-decoration:none}
     <h1 class="title">Read</h1>
     <div class="glass hero" id="qHero"></div>
     <div class="stats" id="qStats"></div>
+    <div class="prac" id="qPrac"></div>
     <div class="section-h">Quick read</div>
     <div class="chips" id="qQuick" data-noswipe></div>
     <div class="glass pr-list" id="qPrayer"></div>
-    <div class="prac" id="qPrac"></div>
     <div class="glass map"><div class="map-h"><span>Progress map</span>
       <span class="legend"><span><i style="background:var(--field);box-shadow:inset 0 0 0 1px var(--field-border)"></i>Not yet</span><span><i style="background:linear-gradient(90deg,#f0a53a,#3cc3a0)"></i>Reading</span><span><i style="background:#22c58b"></i>Done</span></span></div>
       <div class="tiles" id="qTiles"></div></div>
@@ -2376,7 +2428,7 @@ a.pill-btn{color:inherit;text-decoration:none}
     </div>
     <div class="section-h">Your privacy</div>
     <div id="privFull"></div>
-    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.53</div>
+    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.54</div>
   </section>
 </div></main>
 
@@ -2815,7 +2867,7 @@ function shortcutsHTML() {
   const it = [['adhkar:' + dk[0], dk[1], '<circle cx="12" cy="5" r="1.6"/><circle cx="17" cy="8" r="1.6"/><circle cx="18.5" cy="13.5" r="1.6"/><circle cx="15.5" cy="18.5" r="1.6"/><circle cx="7" cy="8" r="1.6"/><circle cx="5.5" cy="13.5" r="1.6"/><circle cx="8.5" cy="18.5" r="1.6"/>', '#2fa77a'],
     ['focus', 'Focus reading', '<circle cx="12" cy="12" r="3.2"/><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"/>', '#6f7fe6'],
     ['qibla', 'Qibla', '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11z"/>', '#1f8f86'],
-    ['times', 'How I feel', '<path d="M12 20.5s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.8-7.5 10.2-7.5 10.2z"/>', '#e0708a'],
+    ['times', 'In times of…', '<path d="M4.5 3.5c4.6-.4 7.1 2.1 6.7 6.7-4.6.4-7.1-2.1-6.7-6.7z"/><path d="M4.5 3.5l6.7 6.7"/><path d="M13.6 13.3c3.7-1.4 6.5-.2 7.2 3.5-3.7 1.4-6.5.2-7.2-3.5z"/><path d="M13.6 13.3l7.2 3.5"/><path d="M17.5 5.5v2.2M20 8.5v1.6M7.5 16v2.2M10 19v1.6"/>', '#d9843b'],
     ['library', 'Library', '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5z"/>', '#6f7fe6'],
     ['dock', 'Dock clock', '<rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M8 20h8M12 16v4"/><path d="M8 10h2.5M13.5 8.5v3"/>', '#c9763a'],
     ['mine', 'My reminders', '<path d="M5 4.5h14v12H9l-4 3.5z"/><path d="M8.5 9h7M8.5 12.5h4.5"/>', '#8a6cf0'],
@@ -3076,7 +3128,7 @@ function dkCardHTML(sec, i, st) {
   const cnt = done ? `✓ ${it.n > 1 ? it.n : ''}`.trim() : sp ? `${sp[1]} / ${it.steps[sp[0]][2]}` : `${c} / ${it.n}`;
   const steps = it.steps ? `<div class="dk-steps">${it.steps.map((x, j) => `<span class="${sp[0] > j || done ? 'ok' : sp[0] === j ? 'cur' : ''}"><b dir="rtl">${esc(x[0])}</b><small>${esc(x[1])} · ${x[2]}×</small></span>`).join('')}</div>` : '';
   return `<article class="glass card dk k-hadith ${done ? 'done' : ''}" data-dk="${id}">
-    <div class="card-top"><span class="chip hadith">${tag}</span><span class="dk-t"></span>${c ? `<button class="dk-reset icon-btn" data-dkr aria-label="Reset this count">${DK_RESET}</button>` : ''}${dkHasAudio(it) ? `<button class="dk-play icon-btn" aria-label="Play">${AIC.play}</button>` : ''}<button class="dk-count" aria-label="Count">${cnt}</button><button class="dk-open icon-btn" data-dkopen aria-label="Open full view">${DK_OPEN}</button></div>
+    <div class="card-top"><span class="chip hadith">${tag}</span><span class="dk-t"></span><button class="dk-reset icon-btn" data-dkr aria-label="Reset this count"${c ? '' : ' style="visibility:hidden" tabindex="-1" aria-hidden="true"'}>${DK_RESET}</button>${dkHasAudio(it) ? `<button class="dk-play icon-btn" aria-label="Play">${AIC.play}</button>` : ''}<button class="dk-count" aria-label="Count">${cnt}</button><button class="dk-open icon-btn" data-dkopen aria-label="Open full view">${DK_OPEN}</button></div>
     ${it.t ? `<h4 class="dk-h">${esc(it.t)}</h4>` : ''}
     <div class="ar" dir="rtl">${esc(it.ar)}</div>
     ${it.tl ? `<div class="dk-tl">${esc(it.tl)}</div>` : ''}
@@ -3564,7 +3616,7 @@ $$('.seg').forEach(el => el.addEventListener('click', e => {
 const MI = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const MORE = [
   ['Qur\'an & Sunnah', [
-    ['times', 'In Times Of…', 'Verses and hadith for how you feel', MI('<path d="M12 20.5s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.8-7.5 10.2-7.5 10.2z"/>'), '#e0708a'],
+    ['times', 'In Times Of…', 'Verses and hadith for how you feel', MI('<path d="M4.5 3.5c4.6-.4 7.1 2.1 6.7 6.7-4.6.4-7.1-2.1-6.7-6.7z"/><path d="M4.5 3.5l6.7 6.7"/><path d="M13.6 13.3c3.7-1.4 6.5-.2 7.2 3.5-3.7 1.4-6.5.2-7.2-3.5z"/><path d="M13.6 13.3l7.2 3.5"/><path d="M17.5 5.5v2.2M20 8.5v1.6M7.5 16v2.2M10 19v1.6"/>'), '#d9843b'],
     ['adhkar', 'Adhkar & Ruqyah', 'Morning, evening, sleep, after prayer', MI('<circle cx="12" cy="5" r="1.6"/><circle cx="17" cy="8" r="1.6"/><circle cx="18.5" cy="13.5" r="1.6"/><circle cx="15.5" cy="18.5" r="1.6"/><circle cx="7" cy="8" r="1.6"/><circle cx="5.5" cy="13.5" r="1.6"/><circle cx="8.5" cy="18.5" r="1.6"/>'), '#2fa77a'],
     ['library', 'Library', 'Verses and hadith to read and save', MI('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5z"/>'), '#6f7fe6'],
     ['bukhari', 'Sahih al-Bukhari', 'The complete collection, offline', MI('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>'), '#c08a2e'],
@@ -3860,13 +3912,13 @@ const PRAYER_READS = [
   ["On Friday", "Al-Kahf", "18:1", "al-Hakim · sahih (al-Albani, Sahih al-Jami' 6470)"]];
 function renderRead() {
   { const el = $('#qPrayer'); if (el && !el.childElementCount) {
-    el.innerHTML = `<button class="pr-head" id="qPrayerHead" aria-expanded="false"><div class="pr-t"><b>With the prayers</b><small>What the Prophet read with each prayer, from authentic hadith</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`
+    el.innerHTML = `<button class="pr-head" id="qPrayerHead" aria-expanded="false"><div class="pr-t"><b>Read after prayers</b><small>What the Prophet read with each prayer, from authentic hadith</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`
       + `<div class="pr-rows">${PRAYER_READS.map(([w, t, k, ref]) => `<button data-qread="${k}"><div class="pr-t"><div class="pr-w">${esc(w)}</div><b>${esc(t)}</b><small>${esc(ref)}</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`).join('')}</div>`;
     const tg = open => { el.classList.toggle('open', open); $('#qPrayerHead').setAttribute('aria-expanded', open); };
     tg(!!set.prOpen); $('#qPrayerHead').onclick = () => { haptic(); set.prOpen = !set.prOpen; saveSet(); tg(set.prOpen); };
   } }
   pracRender();
-  { const el = $('#qQuick'); if (el) el.innerHTML = QREAD.map(([k, l]) => `<button data-qread="${k}">${esc(l)}</button>`).join(''); }
+  { const el = $('#qQuick'); if (el) el.innerHTML = (qbms().length ? `<button class="qbm-chip" data-qbml>${MI(QBM_IC)}Bookmarks · ${qbms().length}</button>` : '') + QREAD.map(([k, l]) => `<button data-qread="${k}">${esc(l)}</button>`).join(''); }
   const done = readCount(), pct = done / QTOTAL;
   const [cs, cv] = locate(Q.pos);
   const R = 48, C = 2 * Math.PI * R;
@@ -3996,7 +4048,7 @@ function openReader(n, verse) {
   if (mushaf) $('#rInner').innerHTML = `<div class="mushaf"><div class="m-head"><span></span><b>سُورَةُ ${esc(s.ar.replace(/^سورة\s*/, ''))}</b><span></span></div>${n !== 1 && n !== 9 ? '<div class="m-bism">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>' : ''}
     <p class="m-text" dir="rtl">${verses.map(([ar], i) => { const g = s.start + i;
       return `<span class="mv ${isRead(g) ? 'read' : ''} ${g === Q.pos ? 'here' : ''}" data-g="${g}" id="v${g}">${qAr(n, i, ar)} <span class="m-end" data-toggle="${g}" role="button" aria-label="Verse ${i + 1}">۝${toArabicDigits(i + 1)}</span></span> `; }).join('')}</p>
-    <div class="m-foot">Tap a verse number to mark it read</div></div>`;
+    <div class="m-foot">Tap a verse number to mark it read · hold it to bookmark</div></div>`;
   else $('#rInner').innerHTML = bism + verses.map(([ar, en], i) => {
     const g = s.start + i;
     return `<div class="verse ${isRead(g) ? 'read' : ''} ${g === Q.pos ? 'here' : ''}" data-g="${g}" id="v${g}">
@@ -4048,8 +4100,8 @@ function pracRender() {
   const I = p => `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
   const r = set.tlLast, m = r && QMETA[r.n - 1];
   const ago = t => { const d = Math.round((Date.now() - t) / 864e5); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; };
-  el.innerHTML = `<button class="glass" data-prac="recite">${I('<rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>')}<b>Check my recitation</b><small>Recite aloud and Noor marks a missed or wrong word, haraka or madd as you go</small></button>`
-    + `<button class="glass" data-prac="tafsir">${I('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7.5h8M8 11h6"/>')}<b>Tafsir</b><small>Ibn Kathir's explanation of any verse, to read or listen to</small></button>`
+  el.innerHTML = `<button class="glass" data-prac="recite">${I('<rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>')}<span class="pt"><b>Recitation</b><small>Live check</small></span></button>`
+    + `<button class="glass" data-prac="tafsir">${I('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7.5h8M8 11h6"/>')}<span class="pt"><b>Tafsir</b><small>Ibn Kathir</small></span></button>`
     + (m && r.m ? `<button class="glass last" data-prac="last">${I('<path d="M5 12l4.5 4.5L19 7"/>')}<div><b>Last check: ${esc(m.tr)} ${r.from}–${r.to}</b><small>${r.m.length ? r.m.length + (r.m.length === 1 ? ' mistake' : ' mistakes') + ' to review' : 'No mistakes'} · ${ago(r.at)}</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>` : '');
 }
 document.addEventListener('click', e => {
@@ -4069,6 +4121,7 @@ function updateReaderBar() {
   $('#rProg').innerHTML = `<span><b>${pc(f)}</b> surah</span><span><b>${pc(jf)}</b> juz ${j}</span><span><b>${pc(qf)}</b> Qur'an</span>`
     + (gl ? `<span class="${today >= gl ? 'ok' : ''}"><b>${Math.min(today, 9999)}/${gl}</b> today</span>` : '')
     + `<button class="r-focus r-recite ${TL.s ? 'on' : ''}" id="rRecite" aria-label="${TL.s ? 'Stop checking my recitation' : 'Check my recitation'}">${MI(TL_MIC)}<b>${TL.s ? 'Stop' : 'Recite'}</b></button>`
+    + `<button class="r-focus r-bm" id="rBm" aria-label="Bookmarks">${MI(QBM_IC)}</button>`
     + `<button class="r-focus" id="rFocus" aria-label="Focus mode">${MI('<circle cx="12" cy="12" r="3.2"/><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"/>')}</button>`;
   const fl = $('#fLine'); if (fl) fl.style.width = (f * 100).toFixed(1) + '%';
   if (BK.on) bookFoot(); else { const fi = $('#fInfo'); if (fi) fi.textContent = `${rSurah.tr} · ${pc(f)}`; }
@@ -4102,6 +4155,79 @@ $('#rInner').addEventListener('click', e => {
   const g = +b.dataset.toggle; setBit(g, !isRead(g)); markVerseEl(g); updateReaderBar();
   if (!checkKhatm()) saveQ();
 });
+/* 3.54: verse bookmarks with tags (set.qbm = [{ g, t, at }]) */
+const QBM_IC = '<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/>';
+const qbms = () => set.qbm || (set.qbm = []);
+const qbmName = g => { const [s, a] = locate(g); return s.tr + ' ' + s.n + ':' + a; };
+// one generated rule marks every bookmarked verse number, whichever reading mode drew it
+function qbmCss() {
+  let st = $('#qbmCss'); if (!st) { st = document.createElement('style'); st.id = 'qbmCss'; document.head.appendChild(st); }
+  const sel = qbms().map(m => '#reader [data-toggle="' + m.g + '"]');
+  st.textContent = sel.length ? sel.join(',') + '{position:relative}' + sel.map(x => x + '::after').join(',') + '{content:"";position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:#f0a53a;box-shadow:0 0 6px rgba(240,165,58,.8)}' : '';
+}
+function qbmChanged() { saveSet(); qbmCss(); if (tab === 'read') renderRead(); }
+function qbmSheet(g, back) {
+  const L = qbms(), old = L.find(m => m.g === g);
+  const tags = [...new Set(L.slice().sort((a, b) => b.at - a.at).map(m => m.t).filter(Boolean))].slice(0, 10);
+  openSheet(`<h3>${old ? 'Edit bookmark' : 'Bookmark this verse'}</h3>
+    <div class="about" style="padding:0 0 6px">${esc(qbmName(g))}</div>
+    <input class="note" id="qbmT" maxlength="40" placeholder="Tag (optional), e.g. To memorise" value="${esc(old ? old.t : '')}" autocomplete="off">
+    ${tags.length ? `<div class="chips qbm-tags" data-noswipe>${tags.map(t => `<button data-qbmtag="${esc(t)}" class="${old && old.t === t ? 'on' : ''}">${esc(t)}</button>`).join('')}</div>` : ''}
+    <div class="actions"><button class="pill-btn primary" id="qbmSave">${old ? 'Save' : 'Bookmark'}</button>${old ? '<button class="pill-btn" id="qbmDel">Remove</button>' : ''}</div>`);
+  const inp = $('#qbmT');
+  $('#sheetBody').onclick = e => {
+    const tb = e.target.closest('[data-qbmtag]');
+    if (tb) { haptic(); const on = !tb.classList.contains('on'); $$('#sheetBody [data-qbmtag]').forEach(x => x.classList.toggle('on', on && x === tb)); inp.value = on ? tb.dataset.qbmtag : ''; return; }
+    if (e.target.closest('#qbmSave')) {
+      haptic(); const t = inp.value.trim().slice(0, 40);
+      if (old) { old.t = t; old.at = Date.now(); } else L.push({ g, t, at: Date.now() });
+      qbmChanged(); if (back) qbmList(); else closeSheet();
+      toast((old ? 'Bookmark saved' : 'Bookmarked') + (t ? ' · ' + t : ''));
+    } else if (e.target.closest('#qbmDel')) {
+      haptic(); L.splice(L.indexOf(old), 1); qbmChanged(); if (back) qbmList(); else closeSheet();
+      toast('Bookmark removed', 'Undo', () => { L.push(old); qbmChanged(); });
+    }
+  };
+}
+// the list: grouped by tag (newest first), untagged last; while reading, a button to bookmark the verse you're on
+function qbmList() {
+  const L = qbms().slice().sort((a, b) => b.at - a.at), here = rSurah ? Q.pos : null, mine = here != null && L.find(m => m.g === here);
+  const G = new Map(); L.forEach(m => { const k = m.t || ''; if (!G.has(k)) G.set(k, []); G.get(k).push(m); });
+  const keys = [...G.keys()].sort((a, b) => (a === '') - (b === ''));
+  const txt = new Map(), en = g => {
+    const [s, a] = locate(g);
+    if (!txt.has(s.n)) { let v = []; try { v = JSON.parse(B.getSurah(s.n)); } catch (e) {} txt.set(s.n, v); }
+    const x = (txt.get(s.n)[a - 1] || [])[1] || ''; return x.length > 90 ? x.slice(0, 88).replace(/\s+\S*$/, '') + '…' : x;
+  };
+  const row = m => `<div class="qbm-row"><button class="qbm-go" data-qbmgo="${m.g}"><b>${esc(qbmName(m.g))}</b><small>${esc(en(m.g))}</small></button><button class="icon-btn" data-qbmadd="${m.g}" aria-label="Edit bookmark">${MI('<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/>')}</button></div>`;
+  openSheet(`<h3>Bookmarks</h3>
+    ${here != null ? `<button class="pill-btn qbm-here" data-qbmadd="${here}">${MI(QBM_IC)}${mine ? 'Edit bookmark · ' : 'Bookmark '}${esc(qbmName(here))}</button>` : ''}
+    ${L.length ? keys.map(k => `<div class="section-h">${esc(k || 'No tag')}<span class="qbm-n">${G.get(k).length}</span></div><div class="glass qbm-list">${G.get(k).map(row).join('')}</div>`).join('')
+      : '<div class="about">Hold a verse number while reading to bookmark it, with a tag like “To memorise” or “For the kids”. It works in every reading mode.</div>'}`);
+  $('#sheetBody').onclick = e => {
+    const a = e.target.closest('[data-qbmadd]'); if (a) { haptic(); qbmSheet(+a.dataset.qbmadd, true); return; }
+    const o = e.target.closest('[data-qbmgo]'); if (!o) return; haptic();
+    const g = +o.dataset.qbmgo, [s, v] = locate(g); closeSheet(); Q.pos = g; openReader(s.n, v);
+  };
+}
+// hold a verse number for half a second: bookmark it (the click that follows is not a "mark read")
+(() => {
+  let t = 0, x = 0, y = 0, fired = false, eat = false;
+  document.addEventListener('pointerdown', e => {
+    const v = e.target.closest('#reader [data-toggle]'); if (!v) return;
+    x = e.clientX; y = e.clientY; fired = false; clearTimeout(t);
+    t = setTimeout(() => { fired = true; haptic(); qbmSheet(+v.dataset.toggle); }, 480);
+  });
+  document.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - x, e.clientY - y) > 10) clearTimeout(t); });
+  const up = () => { clearTimeout(t); if (fired) { fired = false; eat = true; setTimeout(() => { eat = false; }, 450); } };
+  document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+  document.addEventListener('click', e => { if (eat) { eat = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  document.addEventListener('contextmenu', e => { if (e.target.closest('#reader [data-toggle]')) e.preventDefault(); });
+})();
+document.addEventListener('click', e => {
+  if (e.target.closest('#rBm') || e.target.closest('[data-qbml]')) { haptic(); qbmList(); }
+});
+qbmCss();
 function closeReader() {
   if (FOCUS.on) focusStop(true);
   tlEnd();
@@ -4473,7 +4599,8 @@ function focusSheet(first) {
       ${(o.notif || o.calls) && !ok ? '<div class="set-row"><div class="lbl">Allow Do Not Disturb<div class="sub">Browsers cannot silence notifications. Turn on Do Not Disturb on your device</div></div><button class="pill-btn" id="fDndAllow">Allow</button></div>' : ''}
       ${row('fPin', 'Keep Noor full screen', 'Other apps can\'t open until you leave focus. Tap <b>Unlock</b> at the top, or press Back, to unlock.', o.pin)}
     </div>
-    <div class="actions" style="margin-top:14px"><button class="pill-btn primary" id="fGo" style="flex:1;justify-content:center">${inFocus ? 'Apply' : 'Start focus'}</button></div>`);
+    <div class="actions" style="margin-top:14px">${inFocus ? '<button class="pill-btn f-end" id="fEnd" style="flex:1;justify-content:center">End focus</button>' : ''}<button class="pill-btn primary" id="fGo" style="flex:1;justify-content:center">${inFocus ? 'Apply' : 'Start focus'}</button></div>`);
+  if ($('#fEnd')) $('#fEnd').onclick = () => { haptic(); closeSheet(); focusStop(); };
   const flip = k => () => { haptic(); const n = fOpt(); n[k] = !n[k]; set.focusOpt = n; saveSet(); focusSheet(first); };
   $('#fNotif').onclick = flip('notif'); $('#fCalls').onclick = flip('calls'); $('#fPin').onclick = flip('pin');
   if ($('#fDndAllow')) $('#fDndAllow').onclick = () => { haptic(); try { B.focusOpenDnd(); } catch (e) {} };
@@ -5896,7 +6023,8 @@ function renderTracker() {
   const st = streaks(L), past = Math.max(0, Math.min(days, calM > now ? 0 : (y === now.getFullYear() && m === now.getMonth()) ? now.getDate() : days));
   const ring = (f, c) => { const R = 15, C = 2 * Math.PI * R; return `<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="${R}" fill="none" stroke="var(--field-border)" stroke-width="4"/><circle cx="18" cy="18" r="${R}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(C * Math.min(1, f)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 18 18)"/></svg>`; };
   const futM = new Date(y, m, 1) > now;
-  $('#calSum').innerHTML = futM ? `<div class="glass cs cs-fut"><div><b>${esc(calM.toLocaleDateString('en-US', { month: 'long' }))} hasn't started yet</b><span>Tap a day to see its Hijri date, sunnah fasts and prayer times. You can mark prayers and fasts once the day comes.</span></div></div>` : [
+  $('#calSum').hidden = futM;
+  $('#calSum').innerHTML = futM ? '' : [
     [possible ? prayed / possible : 0, '#22c58b', `${prayed}<small>/${possible}</small>`, 'prayers'],
     [g && past ? goalDays / past : qDays / Math.max(1, past), '#f0a53a', qSum.toLocaleString(), g ? `verses · goal ${goalDays}/${past} days` : `verses · ${qDays} days`],
     [past ? (Object.keys(L.l).filter(k2 => k2.startsWith(`${y}-${String(m + 1).padStart(2, '0')}`) && L.l[k2] > 0).length) / past : 0, 'var(--mine)', lSum.toLocaleString(), 'verses listened'],
@@ -5940,16 +6068,17 @@ function activityStreak(L) {
       if (dayActive(k, L)) { n++; gap = 0; last = t; best = Math.max(best, n); continue; }
       if (k === todayK) break;                       // today isn't over yet
       gap++;
-      if (gap > graceFor(n)) { if (n > 0) died = k; n = 0; gap = 0; }
+      if (set.plantReset && gap > graceFor(n)) { if (n > 0) died = k; n = 0; gap = 0; }
     }
   }
   const grace = graceFor(n);
   // the moment it would wither if nothing more is done: midnight after the last day of grace
   const dies = n > 0 && last ? new Date(last.getFullYear(), last.getMonth(), last.getDate() + grace + 2, 0, 0, 0).getTime() : 0;
-  return { n, todayOn, best: Math.max(best, n), gap, grace, graceLeft: n > 0 && gap > 0 ? grace - gap + 1 : null, died, dies };
+  return { n, todayOn, best: Math.max(best, n), gap, grace, graceLeft: n > 0 && gap > 0 ? grace - gap + 1 : null, withered: n > 0 && gap > grace, died, dies };
 }
 /* what to tell you under the plant */
 function streakMsg(sk, tree) {
+  if (sk.withered) { const it = gardenStage(sk.n).key === 'tree' ? 'tree' : 'plant'; return `Your ${it} is withering, but your ${sk.n} days are kept. Pray, read or listen to bring it back.`; }
   if (sk.graceLeft) {
     const it = gardenStage(sk.n).key === 'tree' ? 'tree' : 'plant';
     return sk.graceLeft === 1 ? `Your ${it} is wilting. Pray, read or listen today to save it.` : `Your ${it} is wilting. Come back within ${sk.graceLeft} days (today counts) and it will recover.`;
@@ -5966,7 +6095,7 @@ function plantAlarmNow() {
     const sk = activityStreak(dayLog()), at = sk.dies ? sk.dies - 6 * 3600e3 : 0;
     if (set.plantWarn === false || !sk.n || at <= Date.now()) { B.plantAlarm('0', '', ''); return; }
     const it = gardenStage(sk.n).key === 'tree' ? 'tree' : 'plant';
-    B.plantAlarm(String(Math.round(at)), `Your ${it} will wither in 6 hours`, `Your ${sk.n}-day streak ends at midnight. Pray, read or listen before then to save it.`);
+    B.plantAlarm(String(Math.round(at)), `Your ${it} will wither in 6 hours`, set.plantReset ? `Your ${sk.n}-day streak ends at midnight. Pray, read or listen before then to save it.` : `Pray, read or listen before midnight to keep your ${sk.n}-day garden green.`);
   } catch (e) {}
 }
 /* What the garden looks like after n active days. */
@@ -6217,7 +6346,7 @@ function plantSVG(n, opt = {}) {
   const vy = st.key === 'tree' ? 121 - span : Math.min(121 - span, Math.max(0, (cTop + cBot) / 2 - span / 2));
   const size = opt.size || 48, uid = 'p' + (++plantSeq) + '-';
   // 3.28: wilting — browner and drooping the closer it is to withering, with a few leaves falling
-  const gr = graceFor(n), ws = opt.gap > 0 && n > 0 ? (gr <= 1 ? .85 : .4 + .5 * Math.min(1, (opt.gap - 1) / Math.max(1, gr - 1))) : 0, wilt = ws > 0;
+  const gr = graceFor(n), ws = opt.gap > 0 && n > 0 ? Math.min(1, (gr <= 1 ? .85 : .4 + .5 * Math.min(1, (opt.gap - 1) / Math.max(1, gr - 1))) + Math.max(0, opt.gap - gr) * .05) : 0, wilt = ws > 0;
   if (wilt) {
     const k = ws, I = (a, b) => (a * (1 - k) + b * k).toFixed(3);
     const W = [[.62, .62, .08], [.4, .46, .05], [.16, .2, .03]];   // dry, straw-brown
@@ -6262,12 +6391,13 @@ function openGarden() {
     ${n ? `<div class="gd-grace"><span>If you miss a day</span><b>${graceLabel(sk.grace)} to recover</b></div>` : ''}
     <div class="gd-next"><div class="gd-next-h"><span>Next: <b>${esc(nxt[1])}</b></span><span>${left} day${left === 1 ? '' : 's'} to go</span></div><div class="gd-bar"><i style="width:${(frac * 100).toFixed(1)}%"></i></div></div>
     <div class="gd-steps" data-noswipe>${GARDEN_STEPS.map(([d, l], i) => `<div class="gd-step ${d <= n ? 'on' : ''} ${i === k ? 'cur' : ''}">${plantSVG(d, { size: 46 })}<b>${esc(l)}</b><small>${d === 0 ? 'the start' : 'day ' + d}</small></div>`).join('')}</div>
-    <div class="glass group" style="margin-top:12px"><div class="set-row"><div class="lbl">Warn me before it withers<div class="sub">A notification 6 hours before your streak would end</div></div><button class="switch ${set.plantWarn !== false ? 'on' : ''}" id="gdWarn" aria-label="Warn me before it withers"></button></div></div>
+    <div class="glass group" style="margin-top:12px"><div class="set-row"><div class="lbl">Warn me before it withers<div class="sub">A notification 6 hours before it would start to wither</div></div><button class="switch ${set.plantWarn !== false ? 'on' : ''}" id="gdWarn" aria-label="Warn me before it withers"></button></div><div class="set-row"><div class="lbl">Reset when it withers<div class="sub">Off: your days are kept and the plant recovers whenever you come back. On: a new seed starts after the time to recover runs out</div></div><button class="switch ${set.plantReset ? 'on' : ''}" id="gdReset" aria-label="Reset when it withers"></button></div></div>
     <div class="opt-h">Garden style</div>${gardenStyleHTML()}
     <div class="opt-h">How it grows</div>
-    <div class="about" style="padding:0">Every day you pray, read or listen, your garden grows. A seed sprouts on your first day, becomes a young plant after about 10 days and flowers after about a month. After about six months it becomes a tree; its blossoms turn into fruit, and every full year adds another tree.<br><br>Miss a day and it starts to wilt, but it isn't lost. Come back in time and it recovers. The time you have grows with it: <b>1 day</b> as a seed or sprout, <b>3 days</b> as a young plant, <b>1 week</b> as a tree and <b>2 weeks</b> after a full year. Stay away longer and it withers, and a new seed starts.</div>`);
+    <div class="about" style="padding:0">Every day you pray, read or listen, your garden grows. A seed sprouts on your first day, becomes a young plant after about 10 days and flowers after about a month. After about six months it becomes a tree; its blossoms turn into fruit, and every full year adds another tree.<br><br>Miss a day and it starts to wilt, but it isn't lost. Come back in time and it recovers. The time you have grows with it: <b>1 day</b> as a seed or sprout, <b>3 days</b> as a young plant, <b>1 week</b> as a tree and <b>2 weeks</b> after a full year. Stay away longer and it withers, but your days are kept: come back and it turns green again. (To start over each time instead, switch on <b>Reset when it withers</b>.)</div>`);
 }
 document.addEventListener('click', e => {
+  const rs = e.target.closest('#gdReset'); if (rs) { haptic(); set.plantReset = !set.plantReset; saveSet(); rs.classList.toggle('on', !!set.plantReset); plantAlarmSync(); renderToday && tab === 'today' && renderToday(); toast(set.plantReset ? 'The streak resets if the plant withers' : 'Your days are kept even if it withers'); return; }
   if (!e.target.closest('#gdWarn')) return;
   haptic(); set.plantWarn = set.plantWarn === false; saveSet(); e.target.closest('#gdWarn').classList.toggle('on', set.plantWarn !== false);
   plantAlarmSync(); toast(set.plantWarn !== false ? "You'll get a warning 6 hours before it withers" : 'Garden warning off');
@@ -9992,7 +10122,7 @@ const msJum = q => Object.keys(q || {}).filter(k => /^jum/i.test(k)).sort((a, b)
   .flatMap(k => String(q[k] || '').split(/\s*(?:,|;|&|\band\b|\|)\s*/i)).map(s => s.trim()).filter(s => s && s !== '-');
 const msJumLbl = (k, n) => n > 1 ? `Jumu'ah ${k + 1}` : "Jumu'ah";
 async function msFetchLive(id) {
-  const tz0 = (MS.live[id] && MS.live[id].tz) || ptTz(ptCfg()), y = ptYmd(tz0, Date.now()), y2 = ptYmd(tz0, ptAt(y, 12, 0, tz0), 1);
+  const tz0 = (MS.live[id] && MS.live[id].tz) || ptTz(ptCfg()), y = ptYmd(tz0, Date.now()), y2 = ptYmd(tz0, ptAt(y, 12, 0, tz0), id === msCfg().home ? 6 : 1);   // a week for the widget
   const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
   try {
     const r = await fetch(`https://masjidal.com/api/v1/time/range?masjid_id=${encodeURIComponent(id)}&masjid_detail=yes&from_date=${msYmdStr(y)}&to_date=${msYmdStr(y2)}`, { signal: ctl.signal });
@@ -10005,7 +10135,7 @@ async function msFetchLive(id) {
     MS.live[id] = o; delete MS.err[id];
     const L = msCfg().live; L[id] = o; const ks = Object.keys(L).sort((a, b) => L[b].at - L[a].at); ks.slice(10).forEach(k => { if (k !== msCfg().home) delete L[k]; });
     saveSet();
-    if (id === msCfg().home) msSyncIq();
+    if (id === msCfg().home) { msSyncIq(); msWidgetSync(); }
     return o;
   } catch (e) { MS.err[id] = e.name === 'AbortError' ? 'Masjidal took too long to answer' : navigator.onLine === false ? "You're offline" : (e.message || 'Could not reach Masjidal'); throw e; }
   finally { clearTimeout(to); }
@@ -10110,7 +10240,17 @@ function msRow(x) {
   return `<div class="ms-row"><button class="ms-main" data-ms-open="${esc(x.id)}"><span class="ms-ic">${MS_ICON}</span><span class="ms-t"><b>${esc(x.name)}${home ? ' <i class="ms-tag">My masjid</i>' : ''}</b><small>${esc(x.addr)}</small>${msIqLine(x.id)}</span>${x.km != null ? `<span class="ms-km">${msDist(x.km)}</span>` : ''}</button>
     <button class="icon-btn ms-star ${sv ? 'on' : ''}" data-ms-save="${esc(x.id)}" aria-label="${sv ? 'Remove from saved' : 'Save'} ${esc(x.name)}" aria-pressed="${sv}">${MS_STAR(sv)}</button></div>`;
 }
+/* 3.54: what the My masjid home-screen widget shows (pt.msw); written only when it changes */
+function msWidgetSync() {
+  const m = msCfg(), c = ptCfg(), x = m.home && msGet(m.home), o = x && msLive(m.home);
+  const w = x ? { id: m.home, name: (o && o.name) || x.name, addr: x.addr, lat: x.lat, lon: x.lon, tz: o ? o.tz : ptTz(c), at: o ? o.at : 0,
+    days: (msTimes(o) || []).map(d => ({ fri: d.fri, p: [0, 1, 2, 3, 4, 5].map(i => [d.adhan[i] || 0, d.iq[i] || 0]), j: d.jum.map(j => j.t).filter(Boolean) })) } : null;
+  if (JSON.stringify(w) === JSON.stringify(c.msw || null)) return;
+  if (w) c.msw = w; else delete c.msw;
+  saveSet(); try { B.refreshPrayer(); } catch (e) {}
+}
 function msHomeHTML() {
+  try { msWidgetSync(); } catch (e) {}
   const m = msCfg(); if (!m.home) return '';
   const x = msGet(m.home); if (!x) return '';
   const o = msLive(m.home), T = msTimes(o), now = Date.now(), n = msNextIq(o);
@@ -10133,9 +10273,58 @@ function msActions(id, x, o) {
     + (o && o.web ? `<a class="pill-btn" href="${esc(o.web)}" target="_blank" rel="noopener">Website</a>` : '')
     + `<button class="pill-btn" data-ms-share="${esc(id)}">Share times</button>`;
 }
+/* Distance: 1–50 (mi or km) on a slider that's finer at short distances, with a radar of the masjids around you. */
+const msPos = v => Math.round(Math.sqrt(Math.max(0, v - 1) / 49) * 1000), msVal = p => Math.max(1, Math.min(50, Math.round(1 + 49 * (p / 1000) ** 2)));
+function msSlideHTML(o, rad, unit) {
+  const per = msMi() ? 1.609 : 1, cl = Math.cos(o.lat * Math.PI / 180), home = msCfg().home;
+  MS.dots = msNear(o, 50).slice(0, 120).map(x => { const dx = (x.lon - o.lon) * cl * 111.32, dy = (x.lat - o.lat) * 110.57, d = Math.hypot(dx, dy) || 1e-9;
+    return { ux: dx / d, uy: -dy / d, d: x.km / per, h: x.id === home }; });
+  const p = msPos(rad);
+  return `<div class="glass ms-slide" id="msSlide" style="--p:${p / 10}%"><div class="ms-radar" aria-hidden="true"><span class="ms-sweep"></span><svg viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" class="rg"/><circle cx="50" cy="50" r="30.7" class="rg"/><circle cx="50" cy="50" r="15.3" class="rg"/>
+      ${MS.dots.map(q => `<circle r="${q.h ? 3.6 : 2.4}" class="dot${q.h ? ' hm' : ''}"/>`).join('')}<circle cx="50" cy="50" r="3" class="me"/></svg></div>
+    <div class="ms-sl"><div class="ms-sl-h"><b id="msRv">${rad}</b><span>${unit}</span><small id="msCnt"></small></div>
+      <div class="ms-track"><span class="ms-rail"></span><input type="range" id="msRange" min="0" max="1000" step="1" value="${p}" aria-label="Distance" aria-valuetext="${rad} ${unit}"><span class="ms-bub" id="msBub">${rad} ${unit}</span></div>
+      <div class="ms-ticks">${[1, 5, 10, 25, 50].map(v => `<button data-ms-rad="${v}" style="left:${msPos(v) / 10}%" class="${v <= rad ? 'on' : ''}" aria-label="${v} ${unit}">${v}</button>`).join('')}</div></div></div>`;
+}
+function msSlidePaint(v, raw) {
+  const el = $('#msSlide'), o = msOrigin(); if (!el || !o) return;
+  const unit = msMi() ? 'mi' : 'km', n = msNear(o, v).length;
+  el.style.setProperty('--p', (raw != null ? raw : msPos(v)) / 10 + '%');
+  $('#msRv').textContent = v; $('#msBub').textContent = v + ' ' + unit;
+  $('#msCnt').textContent = n ? `${n} masjid${n === 1 ? '' : 's'}` : 'none yet';
+  $('#msRange').setAttribute('aria-valuetext', v + ' ' + unit);
+  $$('#msSlide .ms-ticks button').forEach(b => b.classList.toggle('on', +b.dataset.msRad <= v));
+  $$('#msSlide .dot').forEach((c, i) => { const q = MS.dots[i]; if (!q) return; const r = q.d / v * 46, out = r > 46.2;
+    c.style.transform = `translate(${(50 + q.ux * Math.min(r, 49)).toFixed(2)}px,${(50 + q.uy * Math.min(r, 49)).toFixed(2)}px)`; c.style.opacity = out ? 0 : 1; });
+  
+}
+let msSlideT = 0, msSlideV = 0;
+document.addEventListener('input', e => {
+  if (e.target.id !== 'msRange') return;
+  const v = msVal(+e.target.value);
+  if (v !== msSlideV && [1, 5, 10, 25, 50].includes(v)) haptic();
+  msSlideV = v; msSlidePaint(v, +e.target.value);
+  clearTimeout(msSlideT); msSlideT = setTimeout(() => { const o = msOrigin(), L = $('#msList'); if (o && L) L.innerHTML = msNearList(o, v); }, 160);
+});
+document.addEventListener('change', e => {
+  if (e.target.id !== 'msRange') return;
+  const v = msVal(+e.target.value); clearTimeout(msSlideT); msCfg().radius = v; saveSet();
+  e.target.value = msPos(v); msSlidePaint(v); const o = msOrigin(), L = $('#msList'); if (o && L) L.innerHTML = msNearList(o, v);
+});
+document.addEventListener('pointerdown', e => { if (e.target.id === 'msRange') $('#msSlide').classList.add('drag'); });
+document.addEventListener('pointerup', () => { const s = $('#msSlide'); if (s) s.classList.remove('drag'); });
+document.addEventListener('pointercancel', () => { const s = $('#msSlide'); if (s) s.classList.remove('drag'); });
+function msNearList(o, rad) {
+  const unit = msMi() ? 'mi' : 'km', near = msNear(o, rad);
+  near.slice(0, 3).forEach(x => msLoad(x.id));
+  if (near.length) return `<div class="glass group ms-list">${near.slice(0, 60).map(msRow).join('')}</div>${near.length > 60 ? '<p class="pt-small" style="text-align:center">Showing the nearest 60</p>' : ''}`;
+  const any = msNear(o, 100000)[0];
+  return `<div class="glass empty"><b>No masjid on Masjidal within ${rad} ${unit}</b>${rad < 50 ? 'Slide further out. ' : ''}Only masjids that publish their times on Masjidal are listed.${any ? `<div style="margin-top:12px"><button class="pill-btn" data-ms-open="${esc(any.id)}">Nearest: ${esc(any.name)} · ${msDist(any.km)}</button></div>` : ''}</div>`;
+}
 function msRender() {
   const el = $('#msBody'); if (!el) return;
-  const m = msCfg(), o = msOrigin(), unit = msMi() ? 'mi' : 'km', rad = m.radius || 10, q = MS.q.trim();
+  const m = msCfg(), o = msOrigin(), unit = msMi() ? 'mi' : 'km', rad = Math.max(1, Math.min(50, m.radius || 10)), q = MS.q.trim();
   const dir = msDir(); msDirUpdate();
   let list = '', head = '';
   if (q) {
@@ -10149,12 +10338,9 @@ function msRender() {
       <button class="pill-btn primary" data-ms-gps>${PT_ICON.pin}Use my location</button><button class="pill-btn" data-ms-loc>Pick a city</button></div>`;
   } else {
     const near = msNear(o, rad);
-    near.slice(0, 3).forEach(x => msLoad(x.id));
-    head = `<div class="ms-near-h"><div class="section-h" style="margin:0">${near.length ? `${near.length} masjid${near.length === 1 ? '' : 's'} within ${rad} ${unit}` : 'Nearby'}</div><span><button class="link-btn" data-ms-loc>${esc(o.name.split(',')[0])}</button><span style="color:var(--text-3)">·</span><button class="link-btn" data-ms-unit aria-label="Show distances in ${unit === 'mi' ? 'kilometres' : 'miles'}">in ${unit === 'mi' ? 'km' : 'miles'}</button></span></div>
-      <div class="ms-rad"><div class="opt-row">${MS_RADII.map(r => `<button data-ms-rad="${r}" class="${r === rad ? 'on' : ''}">${r} ${unit}</button>`).join('')}</div></div>`;
-    if (near.length) list = `<div class="glass group ms-list">${near.slice(0, 60).map(msRow).join('')}</div>${near.length > 60 ? '<p class="pt-small" style="text-align:center">Showing the nearest 60</p>' : ''}`;
-    else { const any = msNear(o, 100000)[0];
-      list = `<div class="glass empty"><b>No masjid on Masjidal within ${rad} ${unit}</b>${rad < 50 ? 'Try a wider circle. ' : ''}Only masjids that publish their times on Masjidal are listed.${any ? `<div style="margin-top:12px"><button class="pill-btn" data-ms-open="${esc(any.id)}">Nearest: ${esc(any.name)} · ${msDist(any.km)}</button></div>` : ''}</div>`; }
+    head = `<div class="ms-near-h"><div class="section-h" id="msHead" style="margin:0">Nearby</div><span><button class="link-btn" data-ms-loc>${esc(o.name.split(',')[0])}</button><span style="color:var(--text-3)">·</span><button class="link-btn" data-ms-unit aria-label="Show distances in ${unit === 'mi' ? 'kilometres' : 'miles'}">in ${unit === 'mi' ? 'km' : 'miles'}</button></span></div>
+      ${msSlideHTML(o, rad, unit)}`;
+    list = msNearList(o, rad);
   }
   const saved = Object.keys(m.saved).filter(id => id !== m.home).map(id => { const x = msGet(id); return x && Object.assign({ km: o ? ptDistKm(o.lat, o.lon, x.lat, x.lon) : null }, x); }).filter(Boolean).sort((a, b) => (a.km ?? 0) - (b.km ?? 0));
   saved.forEach(x => msLoad(x.id));
@@ -10165,10 +10351,11 @@ function msRender() {
       <input id="msQ" type="search" placeholder="Search any masjid by name or town" autocomplete="off" value="${esc(MS.q)}"></label>
     ${q ? '' : msHomeHTML()}
     ${!q && saved.length ? `<div class="section-h">Saved</div><div class="glass group ms-list">${saved.map(msRow).join('')}</div>` : ''}
-    ${head}${list}
+    ${head}<div id="msList">${list}</div>
     ${!q && !m.home && o ? '<p class="pt-small ms-tip">Tap a masjid, then <b>Make it my masjid</b> to keep its iqamah on Today and on your widgets.</p>' : ''}
     <div class="glass pt-priv">${PT_ICON.shield}<div><b>From Masjidal, matched on this phone</b><p>The list of ${dir.list.length.toLocaleString('en-US')} masjids is built into Noor${dir.at ? ' (' + esc(dir.at) + ')' : ''} and distances are worked out here: your location is never sent anywhere. Opening a masjid asks Masjidal for that masjid's times. Times are set by each masjid.</p></div></div>`;
   if (had) { const n = $('#msQ'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
+  if ($('#msSlide')) { msSlideV = rad; msSlidePaint(rad); }
 }
 /* Prayer times: my masjid, saved, the nearest few, and the way to everything else */
 function msSalahHTML() {
@@ -10238,7 +10425,7 @@ document.addEventListener('click', e => {
   if ((b = t.closest('[data-ms-home]'))) { haptic(); msSetHome(b.dataset.msHome); return; }
   if ((b = t.closest('[data-ms-retry]'))) { haptic(); msLoad(b.dataset.msRetry, true); msRefresh(); return; }
   if ((b = t.closest('[data-ms-share]'))) { haptic(); msShare(b.dataset.msShare); return; }
-  if ((b = t.closest('[data-ms-rad]'))) { haptic(); msCfg().radius = +b.dataset.msRad; saveSet(); msRender(); return; }
+  if ((b = t.closest('[data-ms-rad]'))) { haptic(); const v = +b.dataset.msRad; msCfg().radius = v; saveSet(); msSlideV = v; const r = $('#msRange'); if (r) r.value = msPos(v); msSlidePaint(v); const o = msOrigin(), L = $('#msList'); if (o && L) L.innerHTML = msNearList(o, v); return; }
   if (t.closest('[data-ms-unit]')) { haptic(); msCfg().unit = msMi() ? 'km' : 'mi'; saveSet(); msRender(); return; }
   if (t.closest('[data-ms-sync]')) { haptic(); const on = !msCfg().sync; msSetSync(on); toast(on ? 'Prayer times now use your masjid\'s iqamah' : 'Back to your own iqamah times'); msRender(); return; }
   if (t.closest('[data-ms-gps]')) { haptic(); msLocAsk = true; ptUseGps(); return; }
