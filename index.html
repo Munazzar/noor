@@ -2437,7 +2437,7 @@ a.pill-btn{color:inherit;text-decoration:none}
     </div>
     <div class="section-h">Your privacy</div>
     <div id="privFull"></div>
-    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.55</div>
+    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.56</div>
   </section>
 </div></main>
 
@@ -3873,7 +3873,7 @@ function loadQ() {
 }
 loadQ();
 const isRead = i => (Q.bits[i >> 3] & (1 << (i & 7))) !== 0;
-const setBit = (i, on) => { if (on) Q.bits[i >> 3] |= (1 << (i & 7)); else Q.bits[i >> 3] &= ~(1 << (i & 7)); };
+const setBit = (i, on) => { if (on) { Q.bits[i >> 3] |= (1 << (i & 7)); try { qbmAutoLast(i); } catch (e) {} } else Q.bits[i >> 3] &= ~(1 << (i & 7)); };
 function readCount(from = 0, to = QTOTAL) { let n = 0; for (let i = from; i < to; i++) if (isRead(i)) n++; return n; }
 const surahDone = s => readCount(s.start, s.start + s.count);
 const locate = idx => { idx = ((idx % QTOTAL) + QTOTAL) % QTOTAL; let s = QMETA[0]; for (const m of QMETA) if (m.start <= idx) s = m; return [s, idx - s.start + 1]; };
@@ -4177,6 +4177,14 @@ function qbmCss() {
   st.textContent = (sv.length ? sv.join(',') + '{color:#e39a2d;background:color-mix(in srgb,#f0a53a 16%,transparent);box-shadow:none}' + sv.map(x => x + ' svg').join(',') + '{fill:currentColor}' : '') + (sel.length ? sel.join(',') + '{position:relative}' + sel.map(x => x + '::after').join(',') + '{content:"";position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:#f0a53a;box-shadow:0 0 6px rgba(240,165,58,.8)}' : '');
 }
 function qbmChanged() { saveSet(); qbmCss(); if (tab === 'read') renderRead(); }
+// 3.56: marking a verse read moves the Last read bookmark to it (saved a moment later, so Mark all is one save)
+let qbmLastT = 0;
+function qbmAutoLast(g) {
+  const L = qbms(); let e = null;
+  for (let i = L.length - 1; i >= 0; i--) if (L[i].t === QBM_LAST) { if (L[i].g === g && !e) e = L[i]; else L.splice(i, 1); }
+  if (e) e.at = Date.now(); else L.push({ g, t: QBM_LAST, at: Date.now() });
+  clearTimeout(qbmLastT); qbmLastT = setTimeout(() => { saveSet(); qbmCss(); }, 400);
+}
 const QBM_LAST = 'Last read';   // the one label that is on a single verse: giving it to a verse moves it there
 function qbmSheet(g, back) {
   const L = qbms(), old = L.find(m => m.g === g);
@@ -4193,7 +4201,7 @@ function qbmSheet(g, back) {
     if (e.target.closest('#qbmSave')) {
       haptic(); const t = inp.value.trim().slice(0, 40);
       let moved = false;
-      if (t.toLowerCase() === QBM_LAST.toLowerCase()) for (let i = L.length - 1; i >= 0; i--) if (L[i].g !== g && L[i].t === QBM_LAST) { L.splice(i, 1); moved = true; }
+      if (t.toLowerCase() === QBM_LAST.toLowerCase()) for (let i = L.length - 1; i >= 0; i--) if (L[i] !== old && L[i].t === QBM_LAST) { moved = moved || L[i].g !== g; L.splice(i, 1); }
       const lbl = t.toLowerCase() === QBM_LAST.toLowerCase() ? QBM_LAST : t;
       if (old) { old.t = lbl; old.at = Date.now(); } else L.push({ g, t: lbl, at: Date.now() });
       qbmChanged(); if (back) qbmList(); else closeSheet();
@@ -4216,7 +4224,7 @@ function qbmList() {
   openSheet(`<h3>Bookmarks</h3>
     ${here != null ? `<button class="pill-btn qbm-here" data-qbmadd="${here}">${MI(QBM_IC)}${mine ? 'Edit bookmark · ' : 'Bookmark '}${esc(qbmName(here))}</button>` : ''}
     ${L.length ? `<div class="glass qbm-list">${L.map(row).join('')}</div>`
-      : '<div class="about">Tap the bookmark beside a verse, or hold a verse number in any reading mode, to bookmark it with a label like “To memorise”. “Last read” is one place you can move as you go.</div>'}`);
+      : '<div class="about">Tap the bookmark beside a verse, or hold a verse number in any reading mode, to bookmark it with a label like “To memorise”. “Last read” moves by itself to the last verse you mark as read.</div>'}`);
   $('#sheetBody').onclick = e => {
     const a = e.target.closest('[data-qbmadd]'); if (a) { haptic(); qbmSheet(+a.dataset.qbmadd, true); return; }
     const o = e.target.closest('[data-qbmgo]'); if (!o) return; haptic();
