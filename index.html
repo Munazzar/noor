@@ -2416,7 +2416,7 @@ a.pill-btn{color:inherit;text-decoration:none}
     <div class="glass group" id="xfer"></div>
     <div class="section-h">How to add the widgets</div>
     <div class="glass group about">
-      <p>Long-press an empty spot on your home screen → <b>Widgets</b> → <b>Noor</b>. Drag <b>Prayer Times</b>, <b>Prayer Times (row)</b>, <b>Daily Qur'an &amp; Sunnah</b>, <b>My Reminders</b>, <b>Qur'an Reader</b> or <b>Noor Dock</b> onto the screen, then resize it. <b>Noor Dock</b> opens the dock clock with one tap; you can also long-press the Noor icon → <b>Dock</b>.</p>
+      <p>Long-press an empty spot on your home screen → <b>Widgets</b> → <b>Noor</b>. Drag <b>Prayer Times</b>, <b>Prayer Times (row)</b>, <b>My Masjid</b>, <b>Daily Qur'an &amp; Sunnah</b>, <b>My Reminders</b>, <b>Qur'an Reader</b> or <b>Noor Dock</b> onto the screen, then resize it. <b>Noor Dock</b> opens the dock clock with one tap; you can also long-press the Noor icon → <b>Dock</b>.</p>
       <p><b>Qur'an Reader</b> shows one verse at a time. <b>Read ✓</b> (or tapping the right half) marks the verse as read and moves to the next one. Your progress is shared with the Read tab here.</p>
       <p>On a widget, <b>tap the right half</b> of the card (or →) to slide to the next card, and <b>tap the left half</b> (or ←) to go back. ↗ opens the card here in full. Android doesn't let widgets respond to sideways finger swipes, because those are reserved for moving between home screens.</p>
     </div>
@@ -2437,7 +2437,7 @@ a.pill-btn{color:inherit;text-decoration:none}
     </div>
     <div class="section-h">Your privacy</div>
     <div id="privFull"></div>
-    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.56</div>
+    <div class="about" style="text-align:center;color:var(--text-3)">Noor 3.57</div>
   </section>
 </div></main>
 
@@ -2551,9 +2551,9 @@ const B = window.Noor || (() => {
     getQuranMeta: () => { const r = new XMLHttpRequest(); r.open('GET', 'quran/meta.json', false); r.send(); return r.responseText; },
     getSurah: n => { const r = new XMLHttpRequest(); r.open('GET', 'quran/' + n + '.json', false); r.send(); return r.responseText; },
     configTarget: () => +(new URLSearchParams(location.search).get('wid') || -1),
-    listWidgets: () => JSON.stringify([{ id: 11, kind: 'daily', custom: !!JSON.parse(ls('wcfg') || '{}')[11] }, { id: 12, kind: 'quran', custom: false }, { id: 13, kind: 'mine', custom: false }]),
+    listWidgets: () => JSON.stringify([{ id: 11, kind: 'daily', custom: !!JSON.parse(ls('wcfg') || '{}')[11] }, { id: 12, kind: 'quran', custom: false }, { id: 13, kind: 'mine', custom: false }, { id: 14, kind: 'masjid', custom: false }]),
     getWidgetConfig: id => { const all = JSON.parse(ls('wcfg') || '{}'); const st = JSON.parse(ls('settings') || '{}');
-      return JSON.stringify({ id, kind: { 11: 'daily', 12: 'quran', 13: 'mine' }[id] || 'daily', cfg: all[id] || {}, defaults: { glass: st.widgetGlass || 'midnight', opacity: st.widgetOpacity || 100, arSize: st.widgetArSize || 20, enSize: st.widgetEnSize || 14, arabic: st.widgetArabic !== false, source: st.widgetSource || 'all' } }); },
+      return JSON.stringify({ id, kind: { 11: 'daily', 12: 'quran', 13: 'mine', 14: 'masjid' }[id] || 'daily', cfg: all[id] || {}, defaults: { glass: st.widgetGlass || 'midnight', opacity: st.widgetOpacity || 100, arSize: st.widgetArSize || 20, enSize: st.widgetEnSize || 14, arabic: st.widgetArabic !== false, source: st.widgetSource || 'all' } }); },
     saveWidgetConfig: (id, j) => { const all = JSON.parse(ls('wcfg') || '{}'); if (j) all[id] = JSON.parse(j); else delete all[id]; put('wcfg', JSON.stringify(all)); },
     finishConfig: () => { window.__finished = true; },
     notifStatus: () => JSON.stringify({ granted: ls('mockDenied') !== '1', sdk: 34 }),
@@ -3562,6 +3562,7 @@ function renderWidgetPreview() {
     enSize: set.widgetEnSize || 14, arabic: set.widgetArabic !== false }, 'daily');
 }
 function paintPreview(el, o, kind) {
+  if (kind === 'masjid') return paintMasjidPreview(el, o);
   if (kind === 'prayer' || kind === 'prayerrow') return paintPrayerPreview(el, o, kind);
   const st = o.glass, op = o.opacity / 100;
   const light = LIGHT_STYLES.includes(st), col = TEXT_COLORS[st] || (light ? ['#15171C', '#101216'] : ['#fff', '#FFF3D6']);
@@ -3577,6 +3578,32 @@ function paintPreview(el, o, kind) {
   const cv = el.querySelector('canvas'); if (cv) paintBg(cv, st);
 }
 
+// 3.57: the My Masjid widget's preview: the masjid's own iqamahs (Jumu'ah on Friday) with sunrise in the corner
+function paintMasjidPreview(el, o) {
+  const st = o.glass, op = o.opacity / 100, light = LIGHT_STYLES.includes(st), col = (TEXT_COLORS[st] || (light ? ['#15171C'] : ['#fff']))[0];
+  const painted = ['noor', 'paper', 'journal'].includes(st), c = ptCfg(), w = c.msw, now = Date.now();
+  const day = w && (w.days || []).find(d => d.p.some(x => Math.max(x[0], x[1]) > now));
+  const f = t => { try { return new Intl.DateTimeFormat('en-US', { timeZone: w.tz || ptTz(c), hour: 'numeric', minute: '2-digit', hourCycle: ptH24(c) ? 'h23' : 'h12' }).format(new Date(t)).replace(/[  ]/g, ' '); } catch (e) { return ptFmt(c, t); } };
+  const short = s => s.replace(/ (AM|PM)$/, '');
+  let cells, rise = '7:04', name = 'My masjid', nextL = 'Fajr iqamah · 6:15 AM';
+  if (day) {
+    name = w.name; const jum = day.fri && day.j.length;
+    cells = [0, 2, 3, 4, 5].map(i => ({ n: i === 2 && jum ? "Jumu'ah" : PT_NAMES[i], t: i === 2 && jum ? day.j[0] : day.p[i][1] }));
+    const nx = cells.find(x => x.t > now); if (nx) nextL = nx.n + ' iqamah · ' + f(nx.t);
+    if (day.p[1][0]) rise = short(f(day.p[1][0])); else rise = '';
+  } else cells = [['Fajr', '6:15'], ['Dhuhr', '12:30'], ['Asr', '3:00'], ['Maghrib', '4:25'], ['Isha', '6:45']].map(([n, t]) => ({ n, s: t }));
+  const nextIx = day ? cells.findIndex(x => x.t > now) : 0;
+  const hl = light ? 'background:rgba(11,107,71,.1);box-shadow:inset 0 0 0 1px rgba(11,107,71,.2)' : 'background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)';
+  const sec = light ? 'opacity:.65' : 'opacity:.72';
+  const sun = rise && c.wSunrise !== false ? `<span style="display:inline-flex;align-items:center;gap:3px;font-size:11px;${sec};white-space:nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 0 1 10 0M3 18h18M12 3v5M9.5 5.5 12 3l2.5 2.5M4.6 11.6 6 13M19.4 11.6 18 13M5 21h14"/></svg>${esc(rise)}</span>` : '';
+  const head = `<div style="display:flex;align-items:center;gap:8px"><b style="flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(name)}</b>${sun}</div>
+    <div style="display:flex;align-items:center;gap:8px;margin-top:1px"><span style="flex:1;min-width:0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(nextL)}</span><b style="font-size:15px;font-weight:600">1:12:03</b></div>`;
+  const body = `<div class="pw-cols" style="margin-top:6px">${cells.map((x, k) => `<div class="pw-col" style="${k === nextIx ? hl : ''}"><div style="font-size:11px;${sec}">${esc(x.n)}</div><b style="font-size:15px">${esc(x.s || (x.t ? short(f(x.t)) : '–'))}</b></div>`).join('')}</div>`;
+  el.innerHTML = (painted ? `<canvas class="wbg" width="660" height="360" style="opacity:${op}"></canvas>`
+      : `<div class="wbg" style="opacity:${op};background:${GLASS_CSS[st] || GLASS_CSS.midnight};box-shadow:inset 0 0 0 1px rgba(255,255,255,${light ? .8 : .4})"></div>`) +
+    `<div class="wc" style="color:${col}">${head}${body}</div>`;
+  const cv = el.querySelector('canvas'); if (cv) paintBg(cv, st);
+}
 function paintPrayerPreview(el, o, kind) {
   const st = o.glass, op = o.opacity / 100, light = LIGHT_STYLES.includes(st), col = (TEXT_COLORS[st] || (light ? ['#15171C'] : ['#fff']))[0];
   const painted = ['noor', 'paper', 'journal'].includes(st), c = ptCfg(), row = kind === 'prayerrow';
@@ -5128,7 +5155,7 @@ $('#nTest').onclick = () => {
 
 
 /* ---------- per-widget settings ---------- */
-const W_KINDS = { daily: ['Daily Qur\'an & Sunnah', 'quran'], mine: ['My Reminders', 'mine'], quran: ['Qur\'an Reader', 'quran'], prayer: ['Prayer Times', 'quran'], prayerrow: ['Prayer Times (row)', 'quran'] };
+const W_KINDS = { daily: ['Daily Qur\'an & Sunnah', 'quran'], mine: ['My Reminders', 'mine'], quran: ['Qur\'an Reader', 'quran'], prayer: ['Prayer Times', 'quran'], prayerrow: ['Prayer Times (row)', 'quran'], masjid: ['My Masjid', 'quran'] };
 const W_STYLES = [['midnight', 'Midnight'], ['frost', 'Frost'], ['clear', 'Clear'], ['emerald', 'Emerald'], ['ocean', 'Ocean'], ['amethyst', 'Amethyst'],
   ['rose', 'Rose'], ['amber', 'Amber'], ['graphite', 'Graphite'], ['pearl', 'Pearl'], ['mint', 'Mint'], ['noor', 'Noor'], ['paper', 'Mushaf'], ['journal', 'Journal']];
 let wc = null;   // { id, kind, cfg, defaults, activity }
@@ -5173,8 +5200,8 @@ function renderWidgetConfig() {
           ? `<button class="swatch painted ${wcVal('glass') === v ? 'on' : ''}" data-v="${v}"><canvas data-paint="${v}" width="220" height="112"></canvas><span>${l}</span></button>`
           : `<button class="swatch ${v} ${wcVal('glass') === v ? 'on' : ''}" data-v="${v}"><i></i><span>${l}</span></button>`).join('')}</div></div>
         ${slider('wcOp', 'opacity', 15, 100, 5, '%')}
-        ${!['mine', 'prayer', 'prayerrow'].includes(k) ? slider('wcAr', 'arSize', 14, 30, 1, 'sp') : ''}
-        ${slider('wcEn', 'enSize', 10, 20, 1, 'sp')}
+        ${!['mine', 'prayer', 'prayerrow', 'masjid'].includes(k) ? slider('wcAr', 'arSize', 14, 30, 1, 'sp') : ''}
+        ${k !== 'masjid' ? slider('wcEn', 'enSize', 10, 20, 1, 'sp') : ''}
         ${k === 'daily' ? `<div class="set-row"><div class="lbl">Arabic on this widget</div><button class="switch ${wcVal('arabic') !== false ? 'on' : ''}" id="wcArabic"></button></div>` : ''}
       </div>
     </div>
